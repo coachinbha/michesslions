@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,6 +35,11 @@
     
     <!-- AOS CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <!-- If JavaScript is disabled/blocked, AOS can never reveal content — show it -->
+    <noscript>
+        <style>[data-aos] { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
     
     <!-- Local Business Schema -->
     <script type="application/ld+json">
@@ -129,6 +133,13 @@ body {
     backface-visibility: hidden;
     -webkit-perspective: 1000;
     perspective: 1000;
+}
+
+/* AOS failure fallback: if the CDN script never loads, show everything */
+html.no-aos [data-aos] {
+    opacity: 1 !important;
+    -webkit-transform: none !important;
+    transform: none !important;
 }
  
 /* ── Skip-to-content link (desktop accessibility) ────────────── */
@@ -975,7 +986,7 @@ footer:hover { transform: scale(1.02); }
         id="counterscale-script"
         data-site-id="windsorchesslions"
         src="https://counterscale.windsorchesslions.workers.dev/tracker.js"
-        defer
+        async
     ></script>
 </head>
 <body>
@@ -1251,46 +1262,39 @@ footer:hover { transform: scale(1.02); }
                     (navigator.msMaxTouchPoints > 0));
         }
 
-        function isIOS() {
-            return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        }
-
         // ── AOS init ───────────────────────────────────────────────────
+        // Simplify animations on touch BEFORE init (DOM is already parsed here).
         if (isTouchDevice()) {
-            document.addEventListener('DOMContentLoaded', function () {
-                document.querySelectorAll('[data-aos]').forEach(function (el) {
-                    el.setAttribute('data-aos', 'fade');
-                    el.style.willChange = 'opacity';
-                    el.style.webkitTransform = 'translate3d(0,0,0)';
-                    el.style.transform = 'translate3d(0,0,0)';
-                });
+            document.querySelectorAll('[data-aos]').forEach(function (el) {
+                el.setAttribute('data-aos', 'fade');
             });
-
-            AOS.init({
-                duration: 600,
-                once: true,
-                disable: false,
-                startEvent: 'load',
-                offset: 50,
-                delay: 0,
-                easing: 'ease-out',
-                mirror: false,
-                anchorPlacement: 'top-bottom',
-                useClassNames: true,
-                disableMutationObserver: false,
-                debounceDelay: 50,
-                throttleDelay: 99,
-            });
-
-            if (isIOS()) {
-                window.addEventListener('load', function () {
-                    setTimeout(function () { AOS.refresh(); }, 100);
-                });
-            }
-        } else {
-            AOS.init({ duration: 1000, once: true });
         }
+
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: isTouchDevice() ? 600 : 1000,
+                once: true,
+                offset: isTouchDevice() ? 50 : 120,
+                easing: isTouchDevice() ? 'ease-out' : 'ease'
+                // startEvent stays 'DOMContentLoaded' (default) — never 'load',
+                // which would wait for every image on the page to finish.
+            });
+            // Recalculate trigger positions once everything has settled
+            window.addEventListener('load', function () { AOS.refresh(); });
+        } else {
+            // CDN failed: reveal the page instead of leaving it blank,
+            // and don't let it kill the menu/nav code below.
+            document.documentElement.classList.add('no-aos');
+        }
+
+        // Safety net: nothing inside the viewport stays hidden, no matter what
+        setTimeout(function () {
+            document.querySelectorAll('[data-aos]:not(.aos-animate)').forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('aos-animate');
+                }
+            });
+        }, 2000);
 
         // ── Navbar scroll shadow ───────────────────────────────────────
         const navbar = document.getElementById('navbar');
