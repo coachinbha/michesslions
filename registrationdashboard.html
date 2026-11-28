@@ -1188,15 +1188,36 @@ function updateCharts(filteredData) {
     });
 }
 
+/* ── Section classification (used by dashboard flags AND the TXT generator) ── */
+function isUnratedSection(section) {
+    if (section == null) return false;
+    const s = String(section).toLowerCase();
+    if (!s.trim()) return false;
+    const compact = s.replace(/[^a-z0-9]/g, '');            // "Un-Rated" / "un rated" → "unrated"
+    const spaced  = s.replace(/[^a-z0-9]+/g, ' ').trim();
+    if (compact.includes('unrated') || compact.includes('nonrated')) return true;
+    if (/\b(not|never)\s+rated\b/.test(spaced)) return true;
+    if (/\bno\s+(uscf\s+)?(rating|membership)\s+(required|needed)\b/.test(spaced)) return true;
+    return false;
+}
+
 function isRatedSection(section) {
     if (!section) return false;
-    const s = section.toLowerCase().trim();
-    if (s.includes('unrated')) return false;
-    if (/\brated\b/.test(s)) return true;
-    if (s.includes('open')) return true;
-    if (/u\d{3,4}/.test(s)) return true;
-    if (/under\s*\d{3,4}/.test(s)) return true;
+    if (isUnratedSection(section)) return false;            // "unrated" contains "rated" — unrated must win
+    const s = String(section).toLowerCase();
+    const spaced  = s.replace(/[^a-z0-9]+/g, ' ').trim();
+    const compact = s.replace(/[^a-z0-9]/g, '');
+    if (/\brated\b/.test(spaced)) return true;
+    if (/\bopen\b/.test(spaced)) return true;
+    if (/\bu\s*\d{3,4}\b/.test(spaced) || /u\d{3,4}/.test(compact)) return true;
+    if (/\bunder\s*\d{3,4}\b/.test(spaced)) return true;
     return false;
+}
+
+/* TXT rule: unrated → names, rated → IDs.
+   Anything not positively identified as rated defaults to NAMES (safe — no IDs needed). */
+function sectionTxtMode(section) {
+    return (isUnratedSection(section) || !isRatedSection(section)) ? 'names' : 'ids';
 }
 
 function needsUscfId(player) {
@@ -1628,6 +1649,8 @@ function renderBulkResults(container, results, valid, errors, skipped) {
 
 /* ──────────────────────────────────────────
    SECTION TXT GENERATOR LOGIC
+   Rated sections   → one USCF ID per line
+   Unrated sections → one player name per line (exactly as provided)
 ────────────────────────────────────────── */
 function refreshTxtStatus() {
     const statusDiv = document.getElementById('txt-csv-status');
@@ -1638,7 +1661,9 @@ function refreshTxtStatus() {
         statusDiv.innerHTML = `<div class="csv-no-data"><span class="csv-warn-text">No CSV loaded — upload one in the Dashboard tab first</span><button class="goto-dashboard-btn" onclick="switchMain('dashboard', document.querySelectorAll('.nav-tab')[0])">Go to Dashboard</button></div>`;
         btn.disabled = true;
     } else {
-        statusDiv.innerHTML = `<div class="csv-loaded-bar"><div class="csv-info"><div class="csv-dot"></div><span class="csv-label">CSV Loaded</span><span class="csv-meta">${playersData.length} players ready for processing</span></div></div>`;
+        let idSecs = 0, nameSecs = 0;
+        sections.forEach(s => { if (sectionTxtMode(s) === 'names') nameSecs++; else idSecs++; });
+        statusDiv.innerHTML = `<div class="csv-loaded-bar"><div class="csv-info"><div class="csv-dot"></div><span class="csv-label">CSV Loaded</span><span class="csv-meta">${playersData.length} players · ${idSecs} rated section${idSecs === 1 ? '' : 's'} → IDs · ${nameSecs} unrated section${nameSecs === 1 ? '' : 's'} → names</span></div></div>`;
         btn.disabled = false;
     }
 }
@@ -1653,28 +1678,51 @@ function generateSectionTxts() {
 
     setTimeout(() => {
         try {
-            const sections = {};
-            let skippedWithdrawn = 0, skippedInvalid = 0;
+            const groups = {};   // filename → { mode: 'names'|'ids', seen: Set, entries: [] }
+            const stats = { withdrawn: 0, missingId: 0, duplicates: 0, invalid: 0, missingIdNames: [] };
 
-            for (let player of playersData) {
-                if (player.withdraw && player.withdraw.toString().trim() !== '') { skippedWithdrawn++; continue; }
-                let section = player.section?.toString().trim();
-                let uscf = player.uscfId?.toString().trim();
-                if (!section || !uscf) { skippedInvalid++; continue; }
-                uscf = uscf.replace(/\D/g, '');
-                if (uscf.length < 6) { skippedInvalid++; continue; }
-                let cleanName = section.replace(/[^a-z0-9]/gi, '_').toLowerCase().replace(/^_+|_+$/g, '');
-                if (!sections[cleanName]) sections[cleanName] = new Set();
-                sections[cleanName].add(uscf);
+            for (const player of playersData) {
+                if (player.withdraw && player.withdraw.toString().trim() !== '') { stats.withdrawn++; continue; }
+
+                const section = (player.section || '').toString().trim();
+                if (!section) { stats.invalid++; continue; }
+
+                const mode = sectionTxtMode(section);
+                const cleanName = section.replace(/[^a-z0-9]/gi, '_').toLowerCase().replace(/^_+|_+$/g, '') || 'section';
+                if (!groups[cleanName]) groups[cleanName] = { mode, seen: new Set(), entries: [] };
+                const g = groups[cleanName];
+
+                if (mode === 'names') {
+                    /* UNRATED: player name exactly as provided — no reformatting */
+                    const name = (player.playerName || '').toString().trim();
+                    if (!name) { stats.invalid++; continue; }
+                    const key = name.toLowerCase().replace(/\s+/g, ' ');   // dedupe only; first spelling kept
+                    if (g.seen.has(key)) { stats.duplicates++; continue; }
+                    g.seen.add(key);
+                    g.entries.push(name);
+                } else {
+                    /* RATED: USCF IDs, as before */
+                    const digits = (player.uscfId || '').toString().replace(/\D/g, '');
+                    if (digits.length < 6) {
+                        stats.missingId++;
+                        stats.missingIdNames.push(`${player.playerName} (${section})`);
+                        continue;
+                    }
+                    if (g.seen.has(digits)) { stats.duplicates++; continue; }
+                    g.seen.add(digits);
+                    g.entries.push(digits);
+                }
             }
 
-            if (Object.keys(sections).length === 0) {
-                showTxtStatus('No valid USCF IDs found in the file.', 'error');
+            Object.keys(groups).forEach(k => { if (groups[k].entries.length === 0) delete groups[k]; });
+
+            if (Object.keys(groups).length === 0) {
+                showTxtStatus('No valid entries found — nothing to generate.', 'error');
                 btn.disabled = false;
                 btn.innerHTML = 'Generate & Download Section TXT Files';
                 return;
             }
-            generateTxtFiles(sections, skippedWithdrawn, skippedInvalid);
+            generateTxtFiles(groups, stats);
         } catch (err) {
             showTxtStatus('Error processing file: ' + err.message, 'error');
             btn.disabled = false;
@@ -1690,28 +1738,34 @@ function showTxtStatus(msg, type) {
     statusDiv.style.display = 'block';
 }
 
-function generateTxtFiles(sections, skippedWithdrawn, skippedInvalid) {
+function generateTxtFiles(groups, stats) {
     const linksContainer = document.getElementById('txt-links-container');
     const linksDiv = document.getElementById('txt-links');
     linksDiv.style.display = 'block';
     linksContainer.innerHTML = '';
-    
-    let delay = 0, totalIds = 0;
 
-    for (const [name, idsSet] of Object.entries(sections)) {
-        const ids = Array.from(idsSet);
-        totalIds += ids.length;
-        const textContent = ids.join('\n');
-        const blob = new Blob([textContent], { type: 'text/plain' });
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    let delay = 0, totalIds = 0, totalNames = 0, idFiles = 0, nameFiles = 0;
+
+    for (const [name, g] of Object.entries(groups)) {
+        const isNames = g.mode === 'names';
+        const count = g.entries.length;
+        if (isNames) { totalNames += count; nameFiles++; } else { totalIds += count; idFiles++; }
+
+        const blob = new Blob([g.entries.join('\n')], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const filename = `${name}.txt`;
 
+        const badge = isNames
+            ? '<span style="font-size:0.6rem;font-weight:700;letter-spacing:0.08em;padding:0.15rem 0.5rem;border:1px solid var(--gold);color:#8a6000;background:#fff9f0;border-radius:10px;">NAMES</span>'
+            : '<span style="font-size:0.6rem;font-weight:700;letter-spacing:0.08em;padding:0.15rem 0.5rem;border:1px solid var(--fg);color:var(--bg);background:var(--fg);border-radius:10px;">IDs</span>';
+
         const a = document.createElement('a');
         a.href = url; a.download = filename;
-        a.innerHTML = `<span style="font-weight:600">📄 ${filename}</span> <span style="color:var(--muted);font-size:0.75rem">(${ids.length} IDs)</span>`;
-        a.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: var(--bg); color: var(--fg); text-decoration: none; border-radius: 4px; border: 1px solid var(--border); transition: all 0.2s; font-size: 0.85rem;';
+        a.innerHTML = `<span style="font-weight:600">📄 ${filename}</span><span style="display:flex;align-items:center;gap:0.5rem;">${badge}<span style="color:var(--muted);font-size:0.75rem">(${count} ${isNames ? 'names' : 'IDs'})</span></span>`;
+        a.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;background:var(--bg);color:var(--fg);text-decoration:none;border-radius:4px;border:1px solid var(--border);transition:all 0.2s;font-size:0.85rem;';
         a.onmouseover = () => { a.style.background = 'var(--hover)'; a.style.borderColor = 'var(--gold)'; };
-        a.onmouseout = () => { a.style.background = 'var(--bg)'; a.style.borderColor = 'var(--border)'; };
+        a.onmouseout  = () => { a.style.background = 'var(--bg)';    a.style.borderColor = 'var(--border)'; };
         linksContainer.appendChild(a);
 
         setTimeout(() => {
@@ -1722,11 +1776,13 @@ function generateTxtFiles(sections, skippedWithdrawn, skippedInvalid) {
         delay += 400;
     }
 
-    let msg = `Success! Generated ${Object.keys(sections).length} files containing ${totalIds} total IDs.`;
-    if (skippedWithdrawn > 0) msg += ` <br>• Skipped ${skippedWithdrawn} withdrawn players.`;
-    if (skippedInvalid > 0) msg += ` <br>• Skipped ${skippedInvalid} invalid/missing IDs.`;
-    msg += ` <br><small style="opacity:0.8; margin-top: 0.5rem; display: block;">If your browser blocked the auto-downloads, please click the links above.</small>`;
-    
+    let msg = `Success! Generated ${idFiles + nameFiles} files — ${idFiles} rated (${totalIds} IDs) + ${nameFiles} unrated (${totalNames} names).`;
+    if (stats.withdrawn > 0) msg += `<br>• Skipped ${stats.withdrawn} withdrawn player${stats.withdrawn === 1 ? '' : 's'}.`;
+    if (stats.missingId > 0) msg += `<br>• Skipped ${stats.missingId} rated-section player${stats.missingId === 1 ? '' : 's'} with no valid USCF ID: <strong>${esc(stats.missingIdNames.join(', '))}</strong>.`;
+    if (stats.duplicates > 0) msg += `<br>• Removed ${stats.duplicates} duplicate entr${stats.duplicates === 1 ? 'y' : 'ies'}.`;
+    if (stats.invalid > 0) msg += `<br>• Skipped ${stats.invalid} row${stats.invalid === 1 ? '' : 's'} with missing name/section.`;
+    msg += `<br><small style="opacity:0.8;margin-top:0.5rem;display:block;">Unrated TXTs contain player names exactly as submitted. If your browser blocked the auto-downloads, please click the links above.</small>`;
+
     showTxtStatus(msg, 'success');
     const btn = document.getElementById('generateTxtBtn');
     btn.disabled = false;
