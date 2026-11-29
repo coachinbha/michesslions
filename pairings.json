@@ -6,7 +6,7 @@
     "state": "MI",
     "country": "USA",
     "td": "Inbha",
-    "time_stamp": "11/29/2026 - 9:05",
+    "time_stamp": "11/29/2026 - 9:42",
     "affiliate": ""
   },
   "options": {
@@ -101,7 +101,8 @@
         28,
         29,
         30,
-        31
+        31,
+        32
       ],
       "pairings": [
       ],
@@ -134,7 +135,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "MURUGANANDAM, Mugil",
@@ -159,7 +160,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "SINGH, Agastya",
@@ -185,7 +186,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "MURALI SURESH, Mahizha Sanjan",
@@ -211,7 +212,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "KRISHNAKUMAR, Sanjay",
@@ -237,7 +238,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "VIJAISARATH, Tarran Cuddalore",
@@ -263,7 +264,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "WANG, Chris",
@@ -289,7 +290,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "LOGARATHINAM, Varunkrishna",
@@ -315,7 +316,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "SHANMUGAVELU, K S Kishan Chandar",
@@ -341,7 +342,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "GAWALAPU, Raj Alexander",
@@ -367,7 +368,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "VIGNESH, Kaviniral",
@@ -393,7 +394,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "ESQUIVEL, Madison",
@@ -419,7 +420,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "SURESH BALAJI, Deepak Krishna",
@@ -445,7 +446,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "VERDUGO, Emmanuel",
@@ -471,7 +472,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "YILMAZ, Caan",
@@ -497,7 +498,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "SUNDARA RAJAN, Iniya",
@@ -523,7 +524,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "PILETI, Reddijishnu",
@@ -549,7 +550,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "SHANMUGAVELU, K S Prathiksha",
@@ -575,7 +576,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "BALAJI NAGA, Sashireghaa",
@@ -601,7 +602,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "REVATHY DASAN, Mridaksh",
@@ -627,7 +628,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "VIGNESH, Rishabh",
@@ -653,7 +654,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "HOERLEIN, Johanna",
@@ -679,7 +680,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "RAJESHJ, Jithesh",
@@ -705,7 +706,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "MANOJKUMAR, Jovidha",
@@ -731,115 +732,11 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
-        },
-        {
-          "name": "MAHIMAI, Matresh",
-          "pair_number": 25,
-          "id1": "33392671",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-          ],
-          "results": [
-          ],
-          "colors": [
-          ],
-          "ops": [
-          ],
-          "boards": [
-          ],
-          "cumulatives": [
-          ],
-          "score": 0,
-          "place": "1-31"
-        },
-        {
-          "name": "KALAPALA, Aadvik",
-          "pair_number": 26,
-          "id1": "33404129",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-          ],
-          "results": [
-          ],
-          "colors": [
-          ],
-          "ops": [
-          ],
-          "boards": [
-          ],
-          "cumulatives": [
-          ],
-          "score": 0,
-          "place": "1-31"
-        },
-        {
-          "name": "CHEUNG, Ethan",
-          "pair_number": 27,
-          "id1": "33414409",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-          ],
-          "results": [
-          ],
-          "colors": [
-          ],
-          "ops": [
-          ],
-          "boards": [
-          ],
-          "cumulatives": [
-          ],
-          "score": 0,
-          "place": "1-31"
-        },
-        {
-          "name": "MEKALA, Shreya",
-          "pair_number": 28,
-          "id1": "33352465",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-          ],
-          "results": [
-          ],
-          "colors": [
-          ],
-          "ops": [
-          ],
-          "boards": [
-          ],
-          "cumulatives": [
-          ],
-          "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
           "name": "JIANG, Max",
-          "pair_number": 29,
+          "pair_number": 25,
           "id1": "33411757",
           "rating": 0,
           "rating2": 0,
@@ -861,12 +758,12 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
         },
         {
-          "name": "BERRO, Liam",
-          "pair_number": 30,
-          "id1": "33414802",
+          "name": "CHEUNG, Ethan",
+          "pair_number": 26,
+          "id1": "33414409",
           "rating": 0,
           "rating2": 0,
           "exp1": "11/30/2027",
@@ -887,7 +784,111 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
+        },
+        {
+          "name": "KALAPALA, Aadvik",
+          "pair_number": 27,
+          "id1": "33404129",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "11/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-32"
+        },
+        {
+          "name": "DUKKIPATI, Nanda Siddharth",
+          "pair_number": 28,
+          "id1": "33233756",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "08/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-32"
+        },
+        {
+          "name": "MEKALA, Shreya",
+          "pair_number": 29,
+          "id1": "33352465",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "11/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-32"
+        },
+        {
+          "name": "MAHIMAI, Matresh",
+          "pair_number": 30,
+          "id1": "33392671",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "11/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-32"
         },
         {
           "name": "CHEMMALA, Hathim",
@@ -913,7 +914,33 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-31"
+          "place": "1-32"
+        },
+        {
+          "name": "BERRO, Liam",
+          "pair_number": 32,
+          "id1": "33414802",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "11/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-32"
         }
       ],
       "clubs": [
@@ -2299,8 +2326,7 @@
         10,
         11,
         12,
-        13,
-        14
+        13
       ],
       "pairings": [
       ],
@@ -2328,10 +2354,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Nanda Siddharth Dukkipati",
+          "name": "Tavan Lakshminarayanan",
           "pair_number": 2,
           "rating": 0,
           "rating2": 0,
@@ -2349,10 +2375,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Tavan Lakshminarayanan",
+          "name": "Jashwin",
           "pair_number": 3,
           "rating": 0,
           "rating2": 0,
@@ -2370,10 +2396,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Jashwin",
+          "name": "Prathyun Nataraja",
           "pair_number": 4,
           "rating": 0,
           "rating2": 0,
@@ -2391,10 +2417,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Prathyun Nataraja",
+          "name": "Harsanth Viswa Govindaraju",
           "pair_number": 5,
           "rating": 0,
           "rating2": 0,
@@ -2412,10 +2438,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Harsanth Viswa Govindaraju",
+          "name": "ASHWIN Ananth",
           "pair_number": 6,
           "rating": 0,
           "rating2": 0,
@@ -2433,10 +2459,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "ASHWIN Ananth",
+          "name": "Dipin Banka",
           "pair_number": 7,
           "rating": 0,
           "rating2": 0,
@@ -2454,10 +2480,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Dipin Banka",
+          "name": "Nives Manikandan",
           "pair_number": 8,
           "rating": 0,
           "rating2": 0,
@@ -2475,10 +2501,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Nives Manikandan",
+          "name": "Ruthvik",
           "pair_number": 9,
           "rating": 0,
           "rating2": 0,
@@ -2496,10 +2522,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Ruthvik",
+          "name": "Varshith Irujolla",
           "pair_number": 10,
           "rating": 0,
           "rating2": 0,
@@ -2517,10 +2543,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Varshith Irujolla",
+          "name": "Michael Pounds",
           "pair_number": 11,
           "rating": 0,
           "rating2": 0,
@@ -2538,10 +2564,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Michael Pounds",
+          "name": "Ruqaiya",
           "pair_number": 12,
           "rating": 0,
           "rating2": 0,
@@ -2559,10 +2585,10 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         },
         {
-          "name": "Ruqaiya",
+          "name": "Ram Mithun Ramesh",
           "pair_number": 13,
           "rating": 0,
           "rating2": 0,
@@ -2580,28 +2606,7 @@
           "cumulatives": [
           ],
           "score": 0,
-          "place": "1-14"
-        },
-        {
-          "name": "Ram Mithun Ramesh",
-          "pair_number": 14,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-          ],
-          "results": [
-          ],
-          "colors": [
-          ],
-          "ops": [
-          ],
-          "boards": [
-          ],
-          "cumulatives": [
-          ],
-          "score": 0,
-          "place": "1-14"
+          "place": "1-13"
         }
       ],
       "clubs": [
