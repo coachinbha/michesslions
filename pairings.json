@@ -6,7 +6,7 @@
     "state": "MI",
     "country": "USA",
     "td": "Inbha",
-    "time_stamp": "11/29/2026 - 10:03",
+    "time_stamp": "11/29/2026 - 10:11",
     "affiliate": ""
   },
   "options": {
@@ -103,93 +103,94 @@
         30,
         31,
         32,
-        33
+        33,
+        34
       ],
       "pairings": [
         {
-          "white": 17,
-          "black": 1,
+          "white": 18,
+          "black": 2,
           "board": 1
         },
         {
-          "white": 2,
-          "black": 18,
+          "white": 3,
+          "black": 19,
           "board": 2
         },
         {
-          "white": 19,
-          "black": 3,
+          "white": 20,
+          "black": 4,
           "board": 3
         },
         {
-          "white": 4,
-          "black": 20,
+          "white": 5,
+          "black": 21,
           "board": 4
         },
         {
-          "white": 21,
-          "black": 5,
+          "white": 22,
+          "black": 6,
           "board": 5
         },
         {
-          "white": 6,
-          "black": 22,
+          "white": 7,
+          "black": 23,
           "board": 6
         },
         {
-          "white": 23,
-          "black": 7,
+          "white": 24,
+          "black": 8,
           "board": 7
         },
         {
-          "white": 8,
-          "black": 24,
+          "white": 9,
+          "black": 25,
           "board": 8
         },
         {
-          "white": 26,
-          "black": 9,
+          "white": 27,
+          "black": 10,
           "board": 9
         },
         {
-          "white": 10,
-          "black": 27,
+          "white": 11,
+          "black": 28,
           "board": 10
         },
         {
-          "white": 28,
-          "black": 11,
+          "white": 29,
+          "black": 12,
           "board": 11
         },
         {
-          "white": 12,
-          "black": 29,
+          "white": 13,
+          "black": 30,
           "board": 12
         },
         {
-          "white": 30,
-          "black": 13,
+          "white": 31,
+          "black": 14,
           "board": 13
         },
         {
-          "white": 14,
-          "black": 31,
+          "white": 15,
+          "black": 32,
           "board": 14
         },
         {
-          "white": 32,
-          "black": 15,
+          "white": 33,
+          "black": 16,
           "board": 15
         },
         {
-          "white": 16,
-          "black": 33,
+          "white": 17,
+          "black": 34,
           "board": 16
         },
         {
-          "white": 25,
-          "black": 0,
-          "board": 0
+          "white": 1,
+          "black": 26,
+          "board": 17
         }
       ],
       "tiebreaks": [
@@ -198,8 +199,39 @@
       ],
       "players": [
         {
-          "name": "MAO, Evan",
+          "name": "PRADEEP, Viyan Durai",
           "pair_number": 1,
+          "id1": "31147626",
+          "rating": 797,
+          "rating2": 747,
+          "exp1": "01/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+            " "
+          ],
+          "colors": [
+            "W"
+          ],
+          "ops": [
+            26
+          ],
+          "boards": [
+            17
+          ],
+          "cumulatives": [
+            0
+          ],
+          "score": 0,
+          "place": "1-34"
+        },
+        {
+          "name": "MAO, Evan",
+          "pair_number": 2,
           "id1": "31984588",
           "rating": 758,
           "rating2": 712,
@@ -217,7 +249,7 @@
             "B"
           ],
           "ops": [
-            17
+            18
           ],
           "boards": [
             1
@@ -226,11 +258,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "MURUGANANDAM, Mugil",
-          "pair_number": 2,
+          "pair_number": 3,
           "id1": "17258794",
           "rating": 728,
           "rating2": 700,
@@ -247,7 +279,7 @@
             "W"
           ],
           "ops": [
-            18
+            19
           ],
           "boards": [
             2
@@ -256,11 +288,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "SINGH, Agastya",
-          "pair_number": 3,
+          "pair_number": 4,
           "id1": "32843031",
           "rating": 723,
           "rating2": 691,
@@ -278,7 +310,7 @@
             "B"
           ],
           "ops": [
-            19
+            20
           ],
           "boards": [
             3
@@ -287,11 +319,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "MURALI SURESH, Mahizha Sanjan",
-          "pair_number": 4,
+          "pair_number": 5,
           "id1": "33242064",
           "rating": 707,
           "rating2": 681,
@@ -309,7 +341,7 @@
             "W"
           ],
           "ops": [
-            20
+            21
           ],
           "boards": [
             4
@@ -318,11 +350,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "KRISHNAKUMAR, Sanjay",
-          "pair_number": 5,
+          "pair_number": 6,
           "id1": "30421767",
           "rating": 684,
           "rating2": 651,
@@ -340,7 +372,7 @@
             "B"
           ],
           "ops": [
-            21
+            22
           ],
           "boards": [
             5
@@ -349,11 +381,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "VIJAISARATH, Tarran Cuddalore",
-          "pair_number": 6,
+          "pair_number": 7,
           "id1": "30991272",
           "rating": 681,
           "rating2": 638,
@@ -371,7 +403,7 @@
             "W"
           ],
           "ops": [
-            22
+            23
           ],
           "boards": [
             6
@@ -380,11 +412,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "WANG, Chris",
-          "pair_number": 7,
+          "pair_number": 8,
           "id1": "32117122",
           "rating": 671,
           "rating2": 646,
@@ -402,7 +434,7 @@
             "B"
           ],
           "ops": [
-            23
+            24
           ],
           "boards": [
             7
@@ -411,11 +443,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "LOGARATHINAM, Varunkrishna",
-          "pair_number": 8,
+          "pair_number": 9,
           "id1": "32695970",
           "rating": 645,
           "rating2": 635,
@@ -433,7 +465,7 @@
             "W"
           ],
           "ops": [
-            24
+            25
           ],
           "boards": [
             8
@@ -442,11 +474,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "SHANMUGAVELU, K S Kishan Chandar",
-          "pair_number": 9,
+          "pair_number": 10,
           "id1": "32889459",
           "rating": 633,
           "rating2": 665,
@@ -464,7 +496,7 @@
             "B"
           ],
           "ops": [
-            26
+            27
           ],
           "boards": [
             9
@@ -473,11 +505,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "GAWALAPU, Raj Alexander",
-          "pair_number": 10,
+          "pair_number": 11,
           "id1": "32687206",
           "rating": 624,
           "rating2": 585,
@@ -495,7 +527,7 @@
             "W"
           ],
           "ops": [
-            27
+            28
           ],
           "boards": [
             10
@@ -504,11 +536,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "VIGNESH, Kaviniral",
-          "pair_number": 11,
+          "pair_number": 12,
           "id1": "32074926",
           "rating": 612,
           "rating2": 571,
@@ -526,7 +558,7 @@
             "B"
           ],
           "ops": [
-            28
+            29
           ],
           "boards": [
             11
@@ -535,11 +567,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "ESQUIVEL, Madison",
-          "pair_number": 12,
+          "pair_number": 13,
           "id1": "32585768",
           "rating": 589,
           "rating2": 535,
@@ -557,7 +589,7 @@
             "W"
           ],
           "ops": [
-            29
+            30
           ],
           "boards": [
             12
@@ -566,11 +598,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "SURESH BALAJI, Deepak Krishna",
-          "pair_number": 13,
+          "pair_number": 14,
           "id1": "32305608",
           "rating": 574,
           "rating2": 553,
@@ -588,7 +620,7 @@
             "B"
           ],
           "ops": [
-            30
+            31
           ],
           "boards": [
             13
@@ -597,11 +629,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "VERDUGO, Emmanuel",
-          "pair_number": 14,
+          "pair_number": 15,
           "id1": "32803517",
           "rating": 558,
           "rating2": 505,
@@ -619,7 +651,7 @@
             "W"
           ],
           "ops": [
-            31
+            32
           ],
           "boards": [
             14
@@ -628,11 +660,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "YILMAZ, Caan",
-          "pair_number": 15,
+          "pair_number": 16,
           "id1": "33302196",
           "rating": 556,
           "rating2": 535,
@@ -650,7 +682,7 @@
             "B"
           ],
           "ops": [
-            32
+            33
           ],
           "boards": [
             15
@@ -659,11 +691,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "SUNDARA RAJAN, Iniya",
-          "pair_number": 16,
+          "pair_number": 17,
           "id1": "32198515",
           "rating": 555,
           "rating2": 510,
@@ -681,7 +713,7 @@
             "W"
           ],
           "ops": [
-            33
+            34
           ],
           "boards": [
             16
@@ -690,11 +722,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "PILETI, Reddijishnu",
-          "pair_number": 17,
+          "pair_number": 18,
           "id1": "33157117",
           "rating": 537,
           "rating2": 501,
@@ -712,7 +744,7 @@
             "W"
           ],
           "ops": [
-            1
+            2
           ],
           "boards": [
             1
@@ -721,11 +753,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "SHANMUGAVELU, K S Prathiksha",
-          "pair_number": 18,
+          "pair_number": 19,
           "id1": "32889575",
           "rating": 492,
           "rating2": 491,
@@ -743,7 +775,7 @@
             "B"
           ],
           "ops": [
-            2
+            3
           ],
           "boards": [
             2
@@ -752,11 +784,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "AUSTIN, Kasey",
-          "pair_number": 19,
+          "pair_number": 20,
           "id1": "32120989",
           "rating": 474,
           "rating2": 439,
@@ -774,7 +806,7 @@
             "W"
           ],
           "ops": [
-            3
+            4
           ],
           "boards": [
             3
@@ -783,11 +815,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "BALAJI NAGA, Sashireghaa",
-          "pair_number": 20,
+          "pair_number": 21,
           "id1": "33201814",
           "rating": 437,
           "rating2": 415,
@@ -805,7 +837,7 @@
             "B"
           ],
           "ops": [
-            4
+            5
           ],
           "boards": [
             4
@@ -814,11 +846,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "REVATHY DASAN, Mridaksh",
-          "pair_number": 21,
+          "pair_number": 22,
           "id1": "32221268",
           "rating": 358,
           "rating2": 343,
@@ -836,7 +868,7 @@
             "W"
           ],
           "ops": [
-            5
+            6
           ],
           "boards": [
             5
@@ -845,11 +877,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "VIGNESH, Rishabh",
-          "pair_number": 22,
+          "pair_number": 23,
           "id1": "33110791",
           "rating": 294,
           "rating2": 283,
@@ -867,7 +899,7 @@
             "B"
           ],
           "ops": [
-            6
+            7
           ],
           "boards": [
             6
@@ -876,11 +908,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "HOERLEIN, Johanna",
-          "pair_number": 23,
+          "pair_number": 24,
           "id1": "33232605",
           "rating": 272,
           "rating2": 247,
@@ -898,7 +930,7 @@
             "W"
           ],
           "ops": [
-            7
+            8
           ],
           "boards": [
             7
@@ -907,11 +939,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "RAJESHJ, Jithesh",
-          "pair_number": 24,
+          "pair_number": 25,
           "id1": "33109649",
           "rating": 253,
           "rating2": 225,
@@ -929,7 +961,7 @@
             "B"
           ],
           "ops": [
-            8
+            9
           ],
           "boards": [
             8
@@ -938,11 +970,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "MANOJKUMAR, Jovidha",
-          "pair_number": 25,
+          "pair_number": 26,
           "id1": "33266850",
           "rating": 231,
           "rating2": 209,
@@ -954,26 +986,26 @@
           "tiebreaks": [
           ],
           "results": [
-            "B"
+            " "
           ],
           "colors": [
-            "-"
+            "B"
           ],
           "ops": [
-            0
-          ],
-          "boards": [
-            0
-          ],
-          "cumulatives": [
             1
           ],
+          "boards": [
+            17
+          ],
+          "cumulatives": [
+            0
+          ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "JIANG, Max",
-          "pair_number": 26,
+          "pair_number": 27,
           "id1": "33411757",
           "rating": 0,
           "rating2": 0,
@@ -991,7 +1023,7 @@
             "W"
           ],
           "ops": [
-            9
+            10
           ],
           "boards": [
             9
@@ -1000,11 +1032,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "CHEUNG, Ethan",
-          "pair_number": 27,
+          "pair_number": 28,
           "id1": "33414409",
           "rating": 0,
           "rating2": 0,
@@ -1022,7 +1054,7 @@
             "B"
           ],
           "ops": [
-            10
+            11
           ],
           "boards": [
             10
@@ -1031,11 +1063,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "KALAPALA, Aadvik",
-          "pair_number": 28,
+          "pair_number": 29,
           "id1": "33404129",
           "rating": 0,
           "rating2": 0,
@@ -1053,7 +1085,7 @@
             "W"
           ],
           "ops": [
-            11
+            12
           ],
           "boards": [
             11
@@ -1062,11 +1094,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "DUKKIPATI, Nanda Siddharth",
-          "pair_number": 29,
+          "pair_number": 30,
           "id1": "33233756",
           "rating": 0,
           "rating2": 0,
@@ -1084,7 +1116,7 @@
             "B"
           ],
           "ops": [
-            12
+            13
           ],
           "boards": [
             12
@@ -1093,11 +1125,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "MEKALA, Shreya",
-          "pair_number": 30,
+          "pair_number": 31,
           "id1": "33352465",
           "rating": 0,
           "rating2": 0,
@@ -1115,7 +1147,7 @@
             "W"
           ],
           "ops": [
-            13
+            14
           ],
           "boards": [
             13
@@ -1124,11 +1156,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "MAHIMAI, Matresh",
-          "pair_number": 31,
+          "pair_number": 32,
           "id1": "33392671",
           "rating": 0,
           "rating2": 0,
@@ -1146,7 +1178,7 @@
             "B"
           ],
           "ops": [
-            14
+            15
           ],
           "boards": [
             14
@@ -1155,11 +1187,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "CHEMMALA, Hathim",
-          "pair_number": 32,
+          "pair_number": 33,
           "id1": "33414367",
           "rating": 0,
           "rating2": 0,
@@ -1177,7 +1209,7 @@
             "W"
           ],
           "ops": [
-            15
+            16
           ],
           "boards": [
             15
@@ -1186,11 +1218,11 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         },
         {
           "name": "BERRO, Liam",
-          "pair_number": 33,
+          "pair_number": 34,
           "id1": "33414802",
           "rating": 0,
           "rating2": 0,
@@ -1208,7 +1240,7 @@
             "B"
           ],
           "ops": [
-            16
+            17
           ],
           "boards": [
             16
@@ -1217,7 +1249,7 @@
             0
           ],
           "score": 0,
-          "place": "1-33"
+          "place": "1-34"
         }
       ],
       "clubs": [
@@ -2104,76 +2136,88 @@
         24,
         25,
         26,
-        27
+        27,
+        28,
+        29
       ],
       "pairings": [
         {
-          "white": 14,
+          "white": 16,
           "black": 1,
           "board": 31
         },
         {
           "white": 2,
-          "black": 15,
+          "black": 17,
           "board": 32
         },
         {
-          "white": 16,
+          "white": 18,
           "black": 3,
           "board": 33
         },
         {
           "white": 4,
-          "black": 17,
+          "black": 19,
           "board": 34
         },
         {
-          "white": 18,
+          "white": 20,
           "black": 5,
           "board": 35
         },
         {
           "white": 6,
-          "black": 19,
+          "black": 21,
           "board": 36
         },
         {
-          "white": 20,
+          "white": 22,
           "black": 7,
           "board": 37
         },
         {
           "white": 8,
-          "black": 21,
+          "black": 23,
           "board": 38
         },
         {
-          "white": 22,
+          "white": 24,
           "black": 9,
           "board": 39
         },
         {
           "white": 10,
-          "black": 23,
+          "black": 25,
           "board": 40
         },
         {
-          "white": 24,
+          "white": 26,
           "black": 11,
           "board": 41
         },
         {
           "white": 12,
-          "black": 25,
+          "black": 27,
           "board": 42
         },
         {
-          "white": 26,
-          "black": 13,
+          "white": 28,
+          "black": 15,
           "board": 43
         },
         {
-          "white": 27,
+          "white": 29,
+          "black": 0,
+          "board": 0
+        },
+        {
+          "white": 13,
+          "black": 0,
+          "board": 0
+        },
+        {
+          "white": 14,
           "black": 0,
           "board": 0
         }
@@ -2198,7 +2242,7 @@
             "B"
           ],
           "ops": [
-            14
+            16
           ],
           "boards": [
             31
@@ -2207,7 +2251,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Tanay Yogesh",
@@ -2224,7 +2268,7 @@
             "W"
           ],
           "ops": [
-            15
+            17
           ],
           "boards": [
             32
@@ -2233,7 +2277,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Mukil Nandhan Selvaraj Kajendrakumar",
@@ -2250,7 +2294,7 @@
             "B"
           ],
           "ops": [
-            16
+            18
           ],
           "boards": [
             33
@@ -2259,7 +2303,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Ramanathan Nelliyan",
@@ -2276,7 +2320,7 @@
             "W"
           ],
           "ops": [
-            17
+            19
           ],
           "boards": [
             34
@@ -2285,7 +2329,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Darun Magizhan",
@@ -2302,7 +2346,7 @@
             "B"
           ],
           "ops": [
-            18
+            20
           ],
           "boards": [
             35
@@ -2311,7 +2355,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Hakshay mithran Shankar",
@@ -2328,7 +2372,7 @@
             "W"
           ],
           "ops": [
-            19
+            21
           ],
           "boards": [
             36
@@ -2337,7 +2381,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Prasanna Boopathi",
@@ -2354,7 +2398,7 @@
             "B"
           ],
           "ops": [
-            20
+            22
           ],
           "boards": [
             37
@@ -2363,7 +2407,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Anvi Kandhamoorthi",
@@ -2380,7 +2424,7 @@
             "W"
           ],
           "ops": [
-            21
+            23
           ],
           "boards": [
             38
@@ -2389,7 +2433,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Mythili Maruthupandian",
@@ -2406,7 +2450,7 @@
             "B"
           ],
           "ops": [
-            22
+            24
           ],
           "boards": [
             39
@@ -2415,7 +2459,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Avyukth Mohan",
@@ -2432,7 +2476,7 @@
             "W"
           ],
           "ops": [
-            23
+            25
           ],
           "boards": [
             40
@@ -2441,7 +2485,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Gokul",
@@ -2458,7 +2502,7 @@
             "B"
           ],
           "ops": [
-            24
+            26
           ],
           "boards": [
             41
@@ -2467,7 +2511,7 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "PREKSHA, Prasath",
@@ -2484,7 +2528,7 @@
             "W"
           ],
           "ops": [
-            25
+            27
           ],
           "boards": [
             42
@@ -2493,11 +2537,63 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
+        },
+        {
+          "name": "ALAN, Berro",
+          "pair_number": 13,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+            "U"
+          ],
+          "colors": [
+            "-"
+          ],
+          "ops": [
+            0
+          ],
+          "boards": [
+            0
+          ],
+          "cumulatives": [
+            0
+          ],
+          "score": 0,
+          "place": "1-29"
+        },
+        {
+          "name": "DAKSHAN, Subramani",
+          "pair_number": 14,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+            "U"
+          ],
+          "colors": [
+            "-"
+          ],
+          "ops": [
+            0
+          ],
+          "boards": [
+            0
+          ],
+          "cumulatives": [
+            0
+          ],
+          "score": 0,
+          "place": "1-29"
         },
         {
           "name": "Laya Balamurugan",
-          "pair_number": 13,
+          "pair_number": 15,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2510,7 +2606,7 @@
             "B"
           ],
           "ops": [
-            26
+            28
           ],
           "boards": [
             43
@@ -2519,11 +2615,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Naghulvarshan",
-          "pair_number": 14,
+          "pair_number": 16,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2545,11 +2641,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Naresh Ramesh",
-          "pair_number": 15,
+          "pair_number": 17,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2571,11 +2667,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Arjunaditya",
-          "pair_number": 16,
+          "pair_number": 18,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2597,11 +2693,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Navneeth Sheshri",
-          "pair_number": 17,
+          "pair_number": 19,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2623,11 +2719,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Dakshan Subramani",
-          "pair_number": 18,
+          "pair_number": 20,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2649,11 +2745,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Adhvik",
-          "pair_number": 19,
+          "pair_number": 21,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2675,11 +2771,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Dhiyan Saranraj",
-          "pair_number": 20,
+          "pair_number": 22,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2701,11 +2797,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Arshanya Arjun",
-          "pair_number": 21,
+          "pair_number": 23,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2727,11 +2823,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Kaneshka Moorthy",
-          "pair_number": 22,
+          "pair_number": 24,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2753,11 +2849,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Rashmitha Ramesh",
-          "pair_number": 23,
+          "pair_number": 25,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2779,11 +2875,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Rithanya Suresh",
-          "pair_number": 24,
+          "pair_number": 26,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2805,11 +2901,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Mugilan Sundararajan",
-          "pair_number": 25,
+          "pair_number": 27,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2831,11 +2927,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Preksha Prasath",
-          "pair_number": 26,
+          "pair_number": 28,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2848,7 +2944,7 @@
             "W"
           ],
           "ops": [
-            13
+            15
           ],
           "boards": [
             43
@@ -2857,11 +2953,11 @@
             0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         },
         {
           "name": "Sheshanand Balaji",
-          "pair_number": 27,
+          "pair_number": 29,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2883,7 +2979,7 @@
             1
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-29"
         }
       ],
       "clubs": [
@@ -2929,37 +3025,37 @@
         {
           "white": 8,
           "black": 1,
-          "board": 45
+          "board": 46
         },
         {
           "white": 2,
           "black": 9,
-          "board": 46
+          "board": 47
         },
         {
           "white": 10,
           "black": 3,
-          "board": 47
+          "board": 48
         },
         {
           "white": 4,
           "black": 11,
-          "board": 48
+          "board": 49
         },
         {
           "white": 12,
           "black": 5,
-          "board": 49
+          "board": 50
         },
         {
           "white": 6,
           "black": 13,
-          "board": 50
+          "board": 51
         },
         {
           "white": 14,
           "black": 7,
-          "board": 51
+          "board": 52
         }
       ],
       "tiebreaks": [
@@ -2985,7 +3081,7 @@
             8
           ],
           "boards": [
-            45
+            46
           ],
           "cumulatives": [
             0
@@ -3011,7 +3107,7 @@
             9
           ],
           "boards": [
-            46
+            47
           ],
           "cumulatives": [
             0
@@ -3037,7 +3133,7 @@
             10
           ],
           "boards": [
-            47
+            48
           ],
           "cumulatives": [
             0
@@ -3063,7 +3159,7 @@
             11
           ],
           "boards": [
-            48
+            49
           ],
           "cumulatives": [
             0
@@ -3089,7 +3185,7 @@
             12
           ],
           "boards": [
-            49
+            50
           ],
           "cumulatives": [
             0
@@ -3115,7 +3211,7 @@
             13
           ],
           "boards": [
-            50
+            51
           ],
           "cumulatives": [
             0
@@ -3141,7 +3237,7 @@
             14
           ],
           "boards": [
-            51
+            52
           ],
           "cumulatives": [
             0
@@ -3167,7 +3263,7 @@
             1
           ],
           "boards": [
-            45
+            46
           ],
           "cumulatives": [
             0
@@ -3193,7 +3289,7 @@
             2
           ],
           "boards": [
-            46
+            47
           ],
           "cumulatives": [
             0
@@ -3219,7 +3315,7 @@
             3
           ],
           "boards": [
-            47
+            48
           ],
           "cumulatives": [
             0
@@ -3245,7 +3341,7 @@
             4
           ],
           "boards": [
-            48
+            49
           ],
           "cumulatives": [
             0
@@ -3271,7 +3367,7 @@
             5
           ],
           "boards": [
-            49
+            50
           ],
           "cumulatives": [
             0
@@ -3297,7 +3393,7 @@
             6
           ],
           "boards": [
-            50
+            51
           ],
           "cumulatives": [
             0
@@ -3323,7 +3419,7 @@
             7
           ],
           "boards": [
-            51
+            52
           ],
           "cumulatives": [
             0
