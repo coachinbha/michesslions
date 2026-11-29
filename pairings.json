@@ -6,7 +6,7 @@
     "state": "MI",
     "country": "USA",
     "td": "Inbha",
-    "time_stamp": "11/29/2026 - 13:58",
+    "time_stamp": "11/29/2026 - 14:45",
     "affiliate": ""
   },
   "options": {
@@ -26,7 +26,7 @@
     "standings_id": false,
     "standings_age": false,
     "standings_grade": false,
-    "standings_prize": false,
+    "standings_prize": true,
     "pchart_pairnums": false,
     "pchart_boardnums": true,
     "pchart_team": false,
@@ -2430,21 +2430,17 @@
     {
       "section": "Unrated K-3",
       "rounds_paired": 4,
-      "rounds_played": 3,
-      "final_round": false,
+      "rounds_played": 4,
+      "final_round": true,
       "reportStatus": {
-        "kind": "hidden",
-        "roundsPlayed": 3,
+        "kind": "final",
+        "roundsPlayed": 4,
         "finalRound": 4,
         "gamesRemaining": 0,
         "prizesClinched": 0,
         "prizesPending": 0,
-        "bannerText": "",
+        "bannerText": "FINAL RESULTS",
         "warnings": [
-          {
-            "kind": "notFinal",
-            "text": "PARTIAL RESULTS - tournament in progress; prizes are NOT final. Section Unrated K-3 uses team-restricted pairings. Clinch detection does not support this, so prizes appear once every result is entered."
-          }
         ]
       },
       "prizeAwards": [
@@ -2454,20 +2450,20 @@
       "standings": [
         12,
         13,
-        2,
-        5,
         9,
         15,
         16,
-        7,
-        14,
-        3,
+        5,
         4,
-        8,
-        10,
+        2,
+        7,
+        3,
+        14,
         11,
-        1,
-        6
+        8,
+        6,
+        10,
+        1
       ],
       "pairings": [
         {
@@ -2512,8 +2508,20 @@
         }
       ],
       "tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
       ],
       "team_tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
       ],
       "players": [
         {
@@ -2523,12 +2531,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            6.5,
+            0,
+            0,
+            2,
+            0
           ],
           "results": [
             "L",
             "L",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -2555,7 +2569,8 @@
             0
           ],
           "score": 0,
-          "place": "15-16"
+          "place": "16",
+          "post_tiebreak_place": "16"
         },
         {
           "name": "PRAJITH Veerendar",
@@ -2564,12 +2579,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4.5,
+            8.5,
+            6,
+            0,
+            2,
+            2.5
           ],
           "results": [
             "W",
             "L",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -2596,7 +2617,8 @@
             2
           ],
           "score": 2,
-          "place": "3-7"
+          "place": "6-9",
+          "post_tiebreak_place": "8"
         },
         {
           "name": "SIDHAARTH Krishnakumar",
@@ -2605,12 +2627,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            6,
+            9.5,
+            2.5,
+            0,
+            1,
+            2
           ],
           "results": [
             "L",
             "L",
             "W",
-            " "
+            "D"
           ],
           "colors": [
             "W",
@@ -2634,10 +2662,11 @@
             0,
             0,
             1,
-            1
+            1.5
           ],
-          "score": 1,
-          "place": "10-14"
+          "score": 1.5,
+          "place": "10-13",
+          "post_tiebreak_place": "10"
         },
         {
           "name": "Porvel Gnanaprakash",
@@ -2646,12 +2675,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4.5,
+            9,
+            4,
+            0,
+            2,
+            2.5
           ],
           "results": [
             "L",
             "W",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -2675,10 +2710,11 @@
             0,
             1,
             1,
-            1
+            2
           ],
-          "score": 1,
-          "place": "10-14"
+          "score": 2,
+          "place": "6-9",
+          "post_tiebreak_place": "7"
         },
         {
           "name": "MagizhMithran Yogaraj",
@@ -2687,12 +2723,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4.5,
+            9.5,
+            6,
+            0,
+            2,
+            3
           ],
           "results": [
             "W",
             "L",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -2719,7 +2761,8 @@
             2
           ],
           "score": 2,
-          "place": "3-7"
+          "place": "6-9",
+          "post_tiebreak_place": "6"
         },
         {
           "name": "Shalva Shinde",
@@ -2728,12 +2771,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4.5,
+            7.5,
+            1,
+            0,
+            3,
+            0
           ],
           "results": [
             "L",
             "L",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -2757,10 +2806,11 @@
             0,
             0,
             0,
-            0
+            1
           ],
-          "score": 0,
-          "place": "15-16"
+          "score": 1,
+          "place": "14-15",
+          "post_tiebreak_place": "14"
         },
         {
           "name": "MYTHILI Maruthupandian",
@@ -2770,12 +2820,18 @@
           "class": " ",
           "byes": "1,2",
           "tiebreaks": [
+            1.5,
+            3,
+            4,
+            0,
+            1,
+            3.5
           ],
           "results": [
             "H",
             "H",
             "D",
-            " "
+            "D"
           ],
           "colors": [
             "-",
@@ -2799,10 +2855,11 @@
             0.5,
             1,
             1.5,
-            1.5
+            2
           ],
-          "score": 1.5,
-          "place": "8-9"
+          "score": 2,
+          "place": "6-9",
+          "post_tiebreak_place": "9"
         },
         {
           "name": "PRATHYUN Nataraja",
@@ -2812,12 +2869,18 @@
           "class": " ",
           "byes": "1,2",
           "tiebreaks": [
+            1.5,
+            3.5,
+            3,
+            0,
+            1,
+            2.25
           ],
           "results": [
             "H",
             "H",
             "L",
-            " "
+            "D"
           ],
           "colors": [
             "-",
@@ -2841,10 +2904,11 @@
             0.5,
             1,
             1,
-            1
+            1.5
           ],
-          "score": 1,
-          "place": "10-14"
+          "score": 1.5,
+          "place": "10-13",
+          "post_tiebreak_place": "13"
         },
         {
           "name": "Ved Madhusudan",
@@ -2853,12 +2917,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            7.5,
+            9,
+            8,
+            0,
+            2,
+            5.5
           ],
           "results": [
             "W",
             "W",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -2882,10 +2952,11 @@
             1,
             2,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "3-7"
+          "score": 3,
+          "place": "3-5",
+          "post_tiebreak_place": "3"
         },
         {
           "name": "NILAN Manoj",
@@ -2894,12 +2965,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            5.5,
+            2,
+            0,
+            2,
+            0
           ],
           "results": [
             "L",
             "L",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -2926,7 +3003,8 @@
             1
           ],
           "score": 1,
-          "place": "10-14"
+          "place": "14-15",
+          "post_tiebreak_place": "15"
         },
         {
           "name": "SHRI Skand Arunachalam",
@@ -2935,12 +3013,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            5.5,
+            4.5,
+            0,
+            2,
+            0.75
           ],
           "results": [
             "W",
             "L",
             "L",
-            " "
+            "D"
           ],
           "colors": [
             "W",
@@ -2964,10 +3048,11 @@
             1,
             1,
             1,
-            1
+            1.5
           ],
-          "score": 1,
-          "place": "10-14"
+          "score": 1.5,
+          "place": "10-13",
+          "post_tiebreak_place": "12"
         },
         {
           "name": "ASHWANTH Ramani",
@@ -2976,12 +3061,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            9.5,
+            11.5,
+            9.5,
+            0.5,
+            2,
+            9.75
           ],
           "results": [
             "W",
             "W",
             "W",
-            " "
+            "D"
           ],
           "colors": [
             "B",
@@ -3005,10 +3096,11 @@
             1,
             2,
             3,
-            3
+            3.5
           ],
-          "score": 3,
-          "place": "1-2"
+          "score": 3.5,
+          "place": "1-2",
+          "post_tiebreak_place": "1"
         },
         {
           "name": "Karthik Nambu",
@@ -3017,12 +3109,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            8.5,
+            10,
+            9.5,
+            0.5,
+            2,
+            8.25
           ],
           "results": [
             "W",
             "W",
             "W",
-            " "
+            "D"
           ],
           "colors": [
             "W",
@@ -3046,10 +3144,11 @@
             1,
             2,
             3,
-            3
+            3.5
           ],
-          "score": 3,
-          "place": "1-2"
+          "score": 3.5,
+          "place": "1-2",
+          "post_tiebreak_place": "2"
         },
         {
           "name": "Dhruv Krishna",
@@ -3058,12 +3157,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5,
+            8,
+            4,
+            0,
+            2,
+            2
           ],
           "results": [
             "L",
             "W",
             "D",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -3090,7 +3195,8 @@
             1.5
           ],
           "score": 1.5,
-          "place": "8-9"
+          "place": "10-13",
+          "post_tiebreak_place": "11"
         },
         {
           "name": "PRANITH Veerendar",
@@ -3099,12 +3205,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            7.5,
+            8.5,
+            6,
+            0,
+            2,
+            5
           ],
           "results": [
             "L",
             "W",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "W",
@@ -3128,10 +3240,11 @@
             0,
             1,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "3-7"
+          "score": 3,
+          "place": "3-5",
+          "post_tiebreak_place": "4"
         },
         {
           "name": "Dhruv Deepak",
@@ -3140,12 +3253,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            6,
+            6,
+            8,
+            0,
+            2,
+            2.5
           ],
           "results": [
             "W",
             "W",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "W",
@@ -3169,10 +3288,11 @@
             1,
             2,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "3-7"
+          "score": 3,
+          "place": "3-5",
+          "post_tiebreak_place": "5"
         }
       ],
       "clubs": [
@@ -3181,21 +3301,17 @@
     {
       "section": "Unrated K-6",
       "rounds_paired": 4,
-      "rounds_played": 3,
-      "final_round": false,
+      "rounds_played": 4,
+      "final_round": true,
       "reportStatus": {
-        "kind": "hidden",
-        "roundsPlayed": 3,
+        "kind": "final",
+        "roundsPlayed": 4,
         "finalRound": 4,
         "gamesRemaining": 0,
         "prizesClinched": 0,
         "prizesPending": 0,
-        "bannerText": "",
+        "bannerText": "FINAL RESULTS",
         "warnings": [
-          {
-            "kind": "notFinal",
-            "text": "PARTIAL RESULTS - tournament in progress; prizes are NOT final. Section Unrated K-6 uses team-restricted pairings. Clinch detection does not support this, so prizes appear once every result is entered."
-          }
         ]
       },
       "prizeAwards": [
@@ -3204,28 +3320,28 @@
       ],
       "standings": [
         1,
-        9,
         16,
-        6,
+        9,
+        14,
+        23,
+        12,
+        15,
         7,
         11,
-        12,
-        14,
-        15,
         18,
-        23,
-        19,
-        2,
         3,
-        4,
-        5,
-        10,
-        13,
+        6,
         17,
-        21,
+        4,
         22,
-        8,
-        20
+        2,
+        19,
+        10,
+        5,
+        21,
+        13,
+        20,
+        8
       ],
       "pairings": [
         {
@@ -3290,8 +3406,20 @@
         }
       ],
       "tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
       ],
       "team_tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
       ],
       "players": [
         {
@@ -3301,12 +3429,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            8,
+            9,
+            10,
+            0,
+            2,
+            9
           ],
           "results": [
             "W",
             "W",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -3330,10 +3464,11 @@
             1,
             2,
             3,
-            3
+            4
           ],
-          "score": 3,
-          "place": "1-3"
+          "score": 4,
+          "place": "1-2",
+          "post_tiebreak_place": "1"
         },
         {
           "name": "Tanay Yogesh",
@@ -3342,12 +3477,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4.5,
+            8.5,
+            3.5,
+            0,
+            2,
+            2.25
           ],
           "results": [
             "X",
             "L",
             "L",
-            " "
+            "D"
           ],
           "colors": [
             "-",
@@ -3371,10 +3512,11 @@
             1,
             1,
             1,
-            1
+            1.5
           ],
-          "score": 1,
-          "place": "13-21"
+          "score": 1.5,
+          "place": "16-18",
+          "post_tiebreak_place": "16"
         },
         {
           "name": "Mukil Nandhan Selvaraj Kajendrakumar",
@@ -3383,12 +3525,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5.5,
+            9.5,
+            4,
+            0,
+            2,
+            4
           ],
           "results": [
             "L",
             "W",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -3412,10 +3560,11 @@
             0,
             1,
             1,
-            1
+            2
           ],
-          "score": 1,
-          "place": "13-21"
+          "score": 2,
+          "place": "9-15",
+          "post_tiebreak_place": "11"
         },
         {
           "name": "Ramanathan Nelliyan",
@@ -3424,12 +3573,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3,
+            6,
+            3,
+            0,
+            2,
+            1.5
           ],
           "results": [
             "L",
             "L",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "W",
@@ -3453,10 +3608,11 @@
             0,
             0,
             1,
-            1
+            2
           ],
-          "score": 1,
-          "place": "13-21"
+          "score": 2,
+          "place": "9-15",
+          "post_tiebreak_place": "14"
         },
         {
           "name": "Darun Magizhan",
@@ -3465,12 +3621,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            6,
+            10,
+            3,
+            0,
+            2,
+            1
           ],
           "results": [
             "L",
             "W",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -3497,7 +3659,8 @@
             1
           ],
           "score": 1,
-          "place": "13-21"
+          "place": "19-22",
+          "post_tiebreak_place": "19"
         },
         {
           "name": "Hakshay mithran Shankar",
@@ -3506,12 +3669,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5,
+            9,
+            6,
+            0,
+            1,
+            4
           ],
           "results": [
             "W",
             "X",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -3538,7 +3707,8 @@
             2
           ],
           "score": 2,
-          "place": "4-11"
+          "place": "9-15",
+          "post_tiebreak_place": "12"
         },
         {
           "name": "Prasanna Boopathi",
@@ -3547,12 +3717,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            6.5,
+            7,
+            5.5,
+            0.5,
+            2,
+            4.25
           ],
           "results": [
             "L",
             "W",
             "W",
-            " "
+            "D"
           ],
           "colors": [
             "B",
@@ -3576,10 +3752,11 @@
             0,
             1,
             2,
-            2
+            2.5
           ],
-          "score": 2,
-          "place": "4-11"
+          "score": 2.5,
+          "place": "7-8",
+          "post_tiebreak_place": "8"
         },
         {
           "name": "Anvi Kandhamoorthi",
@@ -3588,12 +3765,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4,
+            6,
+            1.5,
+            0,
+            2,
+            0.5
           ],
           "results": [
             "L",
             "D",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -3620,7 +3803,8 @@
             0.5
           ],
           "score": 0.5,
-          "place": "22"
+          "place": "23",
+          "post_tiebreak_place": "23"
         },
         {
           "name": "Avyukth Mohan",
@@ -3629,12 +3813,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            8.5,
+            9.5,
+            9,
+            0,
+            2,
+            5.5
           ],
           "results": [
             "W",
             "W",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -3661,7 +3851,8 @@
             3
           ],
           "score": 3,
-          "place": "1-3"
+          "place": "3-6",
+          "post_tiebreak_place": "3"
         },
         {
           "name": "Gokul",
@@ -3670,12 +3861,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            6.5,
+            4.5,
+            0,
+            2,
+            1.75
           ],
           "results": [
             "W",
             "L",
             "L",
-            " "
+            "D"
           ],
           "colors": [
             "B",
@@ -3699,10 +3896,11 @@
             1,
             1,
             1,
-            1
+            1.5
           ],
-          "score": 1,
-          "place": "13-21"
+          "score": 1.5,
+          "place": "16-18",
+          "post_tiebreak_place": "18"
         },
         {
           "name": "PREKSHA, Prasath",
@@ -3711,12 +3909,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5.5,
+            11,
+            7,
+            0,
+            2,
+            3.5
           ],
           "results": [
             "W",
             "W",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -3743,7 +3947,8 @@
             2
           ],
           "score": 2,
-          "place": "4-11"
+          "place": "9-15",
+          "post_tiebreak_place": "9"
         },
         {
           "name": "ALAN, Berro",
@@ -3752,12 +3957,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            6.5,
+            7.5,
+            6,
+            0,
+            2,
+            5.5
           ],
           "results": [
             "L",
             "W",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -3781,10 +3992,11 @@
             0,
             1,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "4-11"
+          "score": 3,
+          "place": "3-6",
+          "post_tiebreak_place": "6"
         },
         {
           "name": "Naghulvarshan",
@@ -3793,12 +4005,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            7.5,
+            2,
+            0,
+            2,
+            1
           ],
           "results": [
             "L",
             "L",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -3825,7 +4043,8 @@
             1
           ],
           "score": 1,
-          "place": "13-21"
+          "place": "19-22",
+          "post_tiebreak_place": "21"
         },
         {
           "name": "Arjunaditya",
@@ -3834,12 +4053,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            7.5,
+            8.5,
+            7,
+            0,
+            1,
+            5
           ],
           "results": [
             "W",
             "L",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "W",
@@ -3863,10 +4088,11 @@
             1,
             1,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "4-11"
+          "score": 3,
+          "place": "3-6",
+          "post_tiebreak_place": "4"
         },
         {
           "name": "Navneeth Sheshri",
@@ -3875,12 +4101,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            7.5,
+            9.5,
+            6.5,
+            0.5,
+            2,
+            5.25
           ],
           "results": [
             "W",
             "L",
             "W",
-            " "
+            "D"
           ],
           "colors": [
             "B",
@@ -3904,10 +4136,11 @@
             1,
             1,
             2,
-            2
+            2.5
           ],
-          "score": 2,
-          "place": "4-11"
+          "score": 2.5,
+          "place": "7-8",
+          "post_tiebreak_place": "7"
         },
         {
           "name": "Dakshan Subramani",
@@ -3916,12 +4149,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4.5,
+            5.5,
+            10,
+            0,
+            2,
+            6.5
           ],
           "results": [
             "W",
             "W",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "W",
@@ -3945,10 +4184,11 @@
             1,
             2,
             3,
-            3
+            4
           ],
-          "score": 3,
-          "place": "1-3"
+          "score": 4,
+          "place": "1-2",
+          "post_tiebreak_place": "2"
         },
         {
           "name": "Adhvik",
@@ -3957,12 +4197,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            7,
+            4,
+            0,
+            2,
+            3
           ],
           "results": [
             "L",
             "W",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -3986,10 +4232,11 @@
             0,
             1,
             1,
-            1
+            2
           ],
-          "score": 1,
-          "place": "13-21"
+          "score": 2,
+          "place": "9-15",
+          "post_tiebreak_place": "13"
         },
         {
           "name": "Dhiyan Saranraj",
@@ -3998,12 +4245,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5.5,
+            10,
+            7,
+            0,
+            2,
+            4
           ],
           "results": [
             "W",
             "W",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -4030,7 +4283,8 @@
             2
           ],
           "score": 2,
-          "place": "4-11"
+          "place": "9-15",
+          "post_tiebreak_place": "10"
         },
         {
           "name": "Arshanya Arjun",
@@ -4039,12 +4293,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            6.5,
+            5,
+            0,
+            2,
+            1
           ],
           "results": [
             "W",
             "L",
             "D",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -4071,7 +4331,8 @@
             1.5
           ],
           "score": 1.5,
-          "place": "12"
+          "place": "16-18",
+          "post_tiebreak_place": "17"
         },
         {
           "name": "Kaneshka Moorthy",
@@ -4080,6 +4341,12 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            2.5,
+            5,
+            0,
+            0,
+            2,
+            1
           ],
           "results": [
             "L",
@@ -4111,8 +4378,9 @@
             0,
             1
           ],
-          "score": 0,
-          "place": "23"
+          "score": 1,
+          "place": "19-22",
+          "post_tiebreak_place": "22"
         },
         {
           "name": "Rashmitha Ramesh",
@@ -4121,12 +4389,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4,
+            7,
+            2.5,
+            0,
+            2,
+            1
           ],
           "results": [
             "L",
             "D",
             "D",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -4153,7 +4427,8 @@
             1
           ],
           "score": 1,
-          "place": "13-21"
+          "place": "19-22",
+          "post_tiebreak_place": "20"
         },
         {
           "name": "Mugilan Sundararajan",
@@ -4162,12 +4437,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            2.5,
+            5.5,
+            2,
+            0,
+            2,
+            2.5
           ],
           "results": [
             "L",
             "L",
             "B",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -4191,10 +4472,11 @@
             0,
             0,
             1,
-            1
+            2
           ],
-          "score": 1,
-          "place": "13-21"
+          "score": 2,
+          "place": "9-15",
+          "post_tiebreak_place": "15"
         },
         {
           "name": "Sheshanand Balaji",
@@ -4203,12 +4485,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            6.5,
+            8,
+            7,
+            0,
+            2,
+            6
           ],
           "results": [
             "W",
             "L",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "W",
@@ -4232,10 +4520,11 @@
             1,
             1,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "4-11"
+          "score": 3,
+          "place": "3-6",
+          "post_tiebreak_place": "5"
         }
       ],
       "clubs": [
@@ -4244,21 +4533,17 @@
     {
       "section": "Unrated K-12",
       "rounds_paired": 4,
-      "rounds_played": 3,
-      "final_round": false,
+      "rounds_played": 4,
+      "final_round": true,
       "reportStatus": {
-        "kind": "hidden",
-        "roundsPlayed": 3,
+        "kind": "final",
+        "roundsPlayed": 4,
         "finalRound": 4,
         "gamesRemaining": 0,
         "prizesClinched": 0,
         "prizesPending": 0,
-        "bannerText": "",
+        "bannerText": "FINAL RESULTS",
         "warnings": [
-          {
-            "kind": "notFinal",
-            "text": "PARTIAL RESULTS - tournament in progress; prizes are NOT final. Section Unrated K-12 uses team-restricted pairings. Clinch detection does not support this, so prizes appear once every result is entered."
-          }
         ]
       },
       "prizeAwards": [
@@ -4267,16 +4552,16 @@
       ],
       "standings": [
         6,
+        5,
+        9,
+        7,
         2,
         4,
-        5,
-        7,
-        9,
-        11,
         1,
+        11,
         10,
-        3,
-        8
+        8,
+        3
       ],
       "pairings": [
         {
@@ -4306,8 +4591,20 @@
         }
       ],
       "tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
       ],
       "team_tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
       ],
       "players": [
         {
@@ -4317,12 +4614,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            3.5,
+            6.5,
+            4,
+            0,
+            2,
+            2
           ],
           "results": [
             "L",
             "W",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -4346,10 +4649,11 @@
             0,
             1,
             1,
-            1
+            2
           ],
-          "score": 1,
-          "place": "8-9"
+          "score": 2,
+          "place": "4-9",
+          "post_tiebreak_place": "7"
         },
         {
           "name": "Jashwin",
@@ -4358,12 +4662,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5,
+            9,
+            7,
+            0,
+            2,
+            2
           ],
           "results": [
             "W",
             "W",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -4390,7 +4700,8 @@
             2
           ],
           "score": 2,
-          "place": "2-7"
+          "place": "4-9",
+          "post_tiebreak_place": "5"
         },
         {
           "name": "Prathyun Nataraja",
@@ -4399,6 +4710,12 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            2,
+            5,
+            0,
+            0,
+            1,
+            0
           ],
           "results": [
             "L",
@@ -4431,7 +4748,8 @@
             0
           ],
           "score": 0,
-          "place": "10-11"
+          "place": "10-11",
+          "post_tiebreak_place": "11"
         },
         {
           "name": "Harsanth Viswa Govindaraju",
@@ -4440,12 +4758,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            4.5,
+            9.5,
+            5,
+            0,
+            2,
+            3
           ],
           "results": [
             "L",
             "W",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "B",
@@ -4472,7 +4796,8 @@
             2
           ],
           "score": 2,
-          "place": "2-7"
+          "place": "4-9",
+          "post_tiebreak_place": "6"
         },
         {
           "name": "ASHWIN Ananth",
@@ -4481,12 +4806,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            7,
+            9,
+            7,
+            0,
+            2,
+            6
           ],
           "results": [
             "W",
             "L",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "W",
@@ -4510,10 +4841,11 @@
             1,
             1,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "2-7"
+          "score": 3,
+          "place": "2-3",
+          "post_tiebreak_place": "2"
         },
         {
           "name": "SHANMUGA, Aarya",
@@ -4522,12 +4854,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5.5,
+            7,
+            10,
+            0,
+            2,
+            8
           ],
           "results": [
             "W",
             "W",
             "W",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -4551,10 +4889,11 @@
             1,
             2,
             3,
-            3
+            4
           ],
-          "score": 3,
-          "place": "1"
+          "score": 4,
+          "place": "1",
+          "post_tiebreak_place": "1"
         },
         {
           "name": "Dipin Banka",
@@ -4563,12 +4902,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5,
+            10,
+            6,
+            0,
+            1,
+            5
           ],
           "results": [
             "W",
             "L",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -4595,7 +4940,8 @@
             2
           ],
           "score": 2,
-          "place": "2-7"
+          "place": "4-9",
+          "post_tiebreak_place": "4"
         },
         {
           "name": "Nives Manikandan",
@@ -4604,12 +4950,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            5,
+            7,
+            0,
+            0,
+            2,
+            0
           ],
           "results": [
             "L",
             "L",
             "L",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -4636,7 +4988,8 @@
             0
           ],
           "score": 0,
-          "place": "10-11"
+          "place": "10-11",
+          "post_tiebreak_place": "10"
         },
         {
           "name": "Varshith Irujolla",
@@ -4645,12 +4998,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            7,
+            8,
+            8,
+            1,
+            3,
+            6
           ],
           "results": [
             "W",
             "W",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "B",
@@ -4674,10 +5033,11 @@
             1,
             2,
             2,
-            2
+            3
           ],
-          "score": 2,
-          "place": "2-7"
+          "score": 3,
+          "place": "2-3",
+          "post_tiebreak_place": "3"
         },
         {
           "name": "Michael Pounds",
@@ -4686,12 +5046,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            2,
+            6,
+            4,
+            0,
+            1,
+            2
           ],
           "results": [
             "B",
             "L",
             "L",
-            " "
+            "W"
           ],
           "colors": [
             "-",
@@ -4715,10 +5081,11 @@
             1,
             1,
             1,
-            1
+            2
           ],
-          "score": 1,
-          "place": "8-9"
+          "score": 2,
+          "place": "4-9",
+          "post_tiebreak_place": "9"
         },
         {
           "name": "Ram Mithun Ramesh",
@@ -4727,12 +5094,18 @@
           "rating2": 0,
           "class": " ",
           "tiebreaks": [
+            2,
+            6,
+            4,
+            0,
+            2,
+            2
           ],
           "results": [
             "L",
             "B",
             "W",
-            " "
+            "L"
           ],
           "colors": [
             "W",
@@ -4759,7 +5132,8 @@
             2
           ],
           "score": 2,
-          "place": "2-7"
+          "place": "4-9",
+          "post_tiebreak_place": "8"
         }
       ],
       "clubs": [
