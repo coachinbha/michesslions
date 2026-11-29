@@ -6,7 +6,7 @@
     "state": "MI",
     "country": "USA",
     "td": "Inbha",
-    "time_stamp": "11/29/2026 - 11:26",
+    "time_stamp": "11/29/2026 - 11:44",
     "affiliate": ""
   },
   "options": {
@@ -128,13 +128,13 @@
           "board": 4
         },
         {
-          "white": 13,
+          "white": 18,
           "black": 8,
           "board": 5
         },
         {
           "white": 9,
-          "black": 18,
+          "black": 13,
           "board": 6
         },
         {
@@ -473,7 +473,7 @@
           ],
           "ops": [
             24,
-            13
+            18
           ],
           "boards": [
             8,
@@ -493,6 +493,7 @@
           "rating": 633,
           "rating2": 665,
           "exp1": "02/28/2027",
+          "team": "KS",
           "state": "MI",
           "org1": "USCF",
           "org2": "USCF",
@@ -509,7 +510,7 @@
           ],
           "ops": [
             27,
-            18
+            13
           ],
           "boards": [
             9,
@@ -649,15 +650,15 @@
           ],
           "colors": [
             "B",
-            "W"
+            "B"
           ],
           "ops": [
             31,
-            8
+            9
           ],
           "boards": [
             13,
-            5
+            6
           ],
           "cumulatives": [
             1,
@@ -817,6 +818,7 @@
           "rating": 492,
           "rating2": 491,
           "exp1": "02/28/2027",
+          "team": "KS",
           "state": "MI",
           "org1": "USCF",
           "org2": "USCF",
@@ -829,15 +831,15 @@
           ],
           "colors": [
             "B",
-            "B"
+            "W"
           ],
           "ops": [
             25,
-            9
+            8
           ],
           "boards": [
             2,
-            6
+            5
           ],
           "cumulatives": [
             1,
@@ -1423,6 +1425,30 @@
           "place": "18-34"
         }
       ],
+      "teams": [
+        {
+          "code": "KS",
+          "team": "KS1",
+          "rating": "562.5",
+          "score": 2,
+          "team_tiebreaks": [
+          ],
+          "members": [
+            {
+              "pair_number": 9,
+              "name": "SHANMUGAVELU, K S Kishan Chandar",
+              "rating": 633,
+              "score": 1
+            },
+            {
+              "pair_number": 18,
+              "name": "SHANMUGAVELU, K S Prathiksha",
+              "rating": 492,
+              "score": 1
+            }
+          ]
+        }
+      ],
       "clubs": [
       ]
     },
@@ -1957,53 +1983,59 @@
         2,
         4,
         5,
-        7,
-        9,
+        8,
         10,
-        14,
+        11,
+        15,
+        7,
         1,
         3,
         6,
-        8,
-        11,
+        9,
         12,
-        13
+        13,
+        14
       ],
       "pairings": [
         {
           "white": 2,
-          "black": 7,
+          "black": 8,
           "board": 24
         },
         {
           "white": 4,
-          "black": 9,
+          "black": 10,
           "board": 25
         },
         {
-          "white": 10,
+          "white": 11,
           "black": 5,
           "board": 26
         },
         {
           "white": 1,
-          "black": 14,
+          "black": 15,
           "board": 27
         },
         {
-          "white": 11,
+          "white": 12,
           "black": 3,
           "board": 28
         },
         {
           "white": 6,
-          "black": 13,
+          "black": 14,
           "board": 29
         },
         {
-          "white": 12,
-          "black": 8,
+          "white": 13,
+          "black": 9,
           "board": 30
+        },
+        {
+          "white": 7,
+          "black": 0,
+          "board": 0
         }
       ],
       "tiebreaks": [
@@ -2028,8 +2060,8 @@
             "W"
           ],
           "ops": [
-            9,
-            14
+            10,
+            15
           ],
           "boards": [
             24,
@@ -2040,7 +2072,7 @@
             0
           ],
           "score": 0,
-          "place": "8-14"
+          "place": "9-15"
         },
         {
           "name": "PRAJITH Veerendar",
@@ -2059,8 +2091,8 @@
             "W"
           ],
           "ops": [
-            8,
-            7
+            9,
+            8
           ],
           "boards": [
             30,
@@ -2090,8 +2122,8 @@
             "B"
           ],
           "ops": [
-            7,
-            11
+            8,
+            12
           ],
           "boards": [
             25,
@@ -2102,7 +2134,7 @@
             0
           ],
           "score": 0,
-          "place": "8-14"
+          "place": "9-15"
         },
         {
           "name": "Porvel Gnanaprakash",
@@ -2121,8 +2153,8 @@
             "W"
           ],
           "ops": [
-            11,
-            9
+            12,
+            10
           ],
           "boards": [
             26,
@@ -2152,8 +2184,8 @@
             "B"
           ],
           "ops": [
-            12,
-            10
+            13,
+            11
           ],
           "boards": [
             27,
@@ -2183,8 +2215,8 @@
             "W"
           ],
           "ops": [
-            14,
-            13
+            15,
+            14
           ],
           "boards": [
             28,
@@ -2195,11 +2227,43 @@
             0
           ],
           "score": 0,
-          "place": "8-14"
+          "place": "9-15"
+        },
+        {
+          "name": "MYTHILI Maruthupandian",
+          "pair_number": 7,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "byes": "1,2",
+          "tiebreaks": [
+          ],
+          "results": [
+            "H",
+            "H"
+          ],
+          "colors": [
+            "-",
+            "-"
+          ],
+          "ops": [
+            0,
+            0
+          ],
+          "boards": [
+            0,
+            0
+          ],
+          "cumulatives": [
+            0.5,
+            1
+          ],
+          "score": 0.5,
+          "place": "8"
         },
         {
           "name": "Ved Madhusudan",
-          "pair_number": 7,
+          "pair_number": 8,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2230,7 +2294,7 @@
         },
         {
           "name": "NILAN Manoj",
-          "pair_number": 8,
+          "pair_number": 9,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2246,7 +2310,7 @@
           ],
           "ops": [
             2,
-            12
+            13
           ],
           "boards": [
             30,
@@ -2257,11 +2321,11 @@
             0
           ],
           "score": 0,
-          "place": "8-14"
+          "place": "9-15"
         },
         {
           "name": "SHRI Skand Arunachalam",
-          "pair_number": 9,
+          "pair_number": 10,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2292,7 +2356,7 @@
         },
         {
           "name": "ASHWANTH Ramani",
-          "pair_number": 10,
+          "pair_number": 11,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2307,7 +2371,7 @@
             "W"
           ],
           "ops": [
-            13,
+            14,
             5
           ],
           "boards": [
@@ -2323,7 +2387,7 @@
         },
         {
           "name": "Karthik Nambu",
-          "pair_number": 11,
+          "pair_number": 12,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2350,11 +2414,11 @@
             0
           ],
           "score": 0,
-          "place": "8-14"
+          "place": "9-15"
         },
         {
           "name": "Dhruv Krishna",
-          "pair_number": 12,
+          "pair_number": 13,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2370,7 +2434,7 @@
           ],
           "ops": [
             5,
-            8
+            9
           ],
           "boards": [
             27,
@@ -2381,11 +2445,11 @@
             0
           ],
           "score": 0,
-          "place": "8-14"
+          "place": "9-15"
         },
         {
           "name": "PRANITH Veerendar",
-          "pair_number": 13,
+          "pair_number": 14,
           "rating": 0,
           "rating2": 0,
           "class": " ",
@@ -2400,7 +2464,7 @@
             "B"
           ],
           "ops": [
-            10,
+            11,
             6
           ],
           "boards": [
@@ -2412,11 +2476,11 @@
             0
           ],
           "score": 0,
-          "place": "8-14"
+          "place": "9-15"
         },
         {
           "name": "Dhruv Deepak",
-          "pair_number": 14,
+          "pair_number": 15,
           "rating": 0,
           "rating2": 0,
           "class": " ",
