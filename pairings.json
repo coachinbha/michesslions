@@ -1,12 +1,12 @@
 {
   "event": {
-    "name": "4th Annual MTS Chess Tournament",
-    "date": "2026/11/28",
+    "name": "Chess Lions September Open",
+    "date": "2026/9/19",
     "city": "Farmington Hills",
     "state": "MI",
     "country": "USA",
     "td": "Inbha",
-    "time_stamp": "11/29/2026 - 15:05",
+    "time_stamp": "12/2/2026 - 21:00",
     "affiliate": ""
   },
   "options": {
@@ -26,7 +26,7 @@
     "standings_id": false,
     "standings_age": false,
     "standings_grade": false,
-    "standings_prize": false,
+    "standings_prize": true,
     "pchart_pairnums": false,
     "pchart_boardnums": true,
     "pchart_team": false,
@@ -51,7 +51,7 @@
   },
   "sections": [
     {
-      "section": "Rated U800",
+      "section": "Upper/U1400+",
       "rounds_paired": 4,
       "rounds_played": 4,
       "final_round": true,
@@ -71,3680 +71,58 @@
       "pendingPrizes": [
       ],
       "standings": [
-        5,
-        8,
         6,
-        7,
-        32,
-        2,
-        11,
-        22,
-        33,
-        15,
-        1,
-        16,
-        19,
-        9,
-        17,
-        10,
-        26,
-        4,
-        20,
-        23,
-        27,
-        21,
-        25,
-        3,
-        18,
-        12,
-        34,
-        24,
         13,
-        30,
-        14,
-        28,
-        29,
-        31
+        2,
+        4,
+        5,
+        12,
+        9,
+        1,
+        8,
+        11,
+        7,
+        3,
+        10
       ],
       "pairings": [
         {
-          "white": 5,
+          "white": 13,
           "black": 6,
           "board": 1
         },
         {
-          "white": 7,
-          "black": 8,
+          "white": 1,
+          "black": 4,
           "board": 2
         },
         {
-          "white": 1,
-          "black": 15,
+          "white": 2,
+          "black": 5,
           "board": 3
         },
         {
-          "white": 2,
-          "black": 19,
+          "white": 9,
+          "black": 8,
           "board": 4
         },
         {
-          "white": 32,
-          "black": 4,
+          "white": 11,
+          "black": 12,
           "board": 5
         },
         {
-          "white": 9,
-          "black": 33,
-          "board": 6
-        },
-        {
-          "white": 22,
-          "black": 10,
-          "board": 7
-        },
-        {
-          "white": 11,
-          "black": 25,
-          "board": 8
-        },
-        {
-          "white": 16,
-          "black": 26,
-          "board": 9
-        },
-        {
-          "white": 21,
-          "black": 12,
-          "board": 10
-        },
-        {
-          "white": 13,
-          "black": 23,
-          "board": 11
-        },
-        {
-          "white": 30,
-          "black": 17,
-          "board": 12
-        },
-        {
-          "white": 18,
-          "black": 27,
-          "board": 13
-        },
-        {
-          "white": 20,
-          "black": 34,
-          "board": 14
-        },
-        {
-          "white": 3,
-          "black": 24,
-          "board": 15
-        },
-        {
-          "white": 14,
-          "black": 29,
-          "board": 16
-        },
-        {
-          "white": 28,
-          "black": 31,
-          "board": 17
-        }
-      ],
-      "tiebreaks": [
-        "Mod. Med",
-        "Solk",
-        "Cumul.",
-        "1-on-1",
-        "BPG",
-        "SB"
-      ],
-      "team_tiebreaks": [
-        "Mod. Med",
-        "Solk",
-        "Cumul.",
-        "1-on-1",
-        "BPG",
-        "SB"
-      ],
-      "players": [
-        {
-          "name": "PRADEEP, Viyan Durai",
-          "pair_number": 1,
-          "id1": "31147626",
-          "rating": 797,
-          "rating2": 747,
-          "exp1": "01/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            8,
-            9,
-            7.5,
-            0,
-            2,
-            4.25
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "D"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            26,
-            12,
-            8,
-            15
-          ],
-          "boards": [
-            17,
-            1,
-            1,
-            3
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            2.5
-          ],
-          "score": 2.5,
-          "place": "10-12",
-          "post_tiebreak_place": "11"
-        },
-        {
-          "name": "MAO, Evan",
-          "pair_number": 2,
-          "id1": "31984588",
-          "rating": 758,
-          "rating2": 712,
-          "exp1": "10/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            6.5,
-            8.5,
-            6,
-            0,
-            2,
-            6.5
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "B",
-            "W",
-            "W"
-          ],
-          "ops": [
-            17,
-            20,
-            16,
-            19
-          ],
-          "boards": [
-            1,
-            9,
-            5,
-            4
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-9",
-          "post_tiebreak_place": "6"
-        },
-        {
-          "name": "SINGH, Agastya",
-          "pair_number": 3,
-          "id1": "32843031",
-          "rating": 723,
-          "rating2": 691,
-          "exp1": "01/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            5.5,
-            2,
-            0,
-            2,
-            1.25
-          ],
-          "results": [
-            "L",
-            "L",
-            "D",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            19,
-            27,
-            29,
-            24
-          ],
-          "boards": [
-            3,
-            10,
-            14,
-            15
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0.5,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "24",
-          "post_tiebreak_place": "24"
-        },
-        {
-          "name": "MURALI SURESH, Mahizha Sanjan",
-          "pair_number": 4,
-          "id1": "33242064",
-          "rating": 707,
-          "rating2": 681,
-          "exp1": "08/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4,
-            8,
-            5,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            20,
-            28,
-            21,
-            32
-          ],
-          "boards": [
-            4,
-            11,
-            6,
-            5
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "18-19"
-        },
-        {
-          "name": "KRISHNAKUMAR, Sanjay",
-          "pair_number": 5,
-          "id1": "30421767",
-          "rating": 684,
-          "rating2": 651,
-          "exp1": "04/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            7,
-            9,
-            10,
-            0,
-            2,
-            9
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            21,
-            17,
-            9,
-            6
-          ],
-          "boards": [
-            5,
-            2,
-            2,
-            1
-          ],
-          "cumulatives": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "score": 4,
-          "place": "1",
-          "post_tiebreak_place": "1"
-        },
-        {
-          "name": "VIJAISARATH, Tarran Cuddalore",
-          "pair_number": 6,
-          "id1": "30991272",
-          "rating": 681,
-          "rating2": 638,
-          "exp1": "02/28/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            10,
-            12.5,
-            9,
-            0,
-            2,
-            8.5
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            22,
-            15,
-            32,
-            5
-          ],
-          "boards": [
-            6,
-            3,
-            3,
-            1
-          ],
-          "cumulatives": [
-            1,
-            2,
-            3,
-            3
-          ],
-          "score": 3,
-          "place": "3-9",
-          "post_tiebreak_place": "3"
-        },
-        {
-          "name": "WANG, Chris",
-          "pair_number": 7,
-          "id1": "32117122",
-          "rating": 671,
-          "rating2": 646,
-          "exp1": "10/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            8,
-            10,
-            8,
-            0,
-            2,
-            7
-          ],
-          "results": [
-            "W",
-            "D",
-            "W",
-            "D"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            23,
-            16,
-            19,
-            8
-          ],
-          "boards": [
-            7,
-            4,
-            4,
-            2
-          ],
-          "cumulatives": [
-            1,
-            1.5,
-            2.5,
-            3
-          ],
-          "score": 3,
-          "place": "3-9",
-          "post_tiebreak_place": "4"
-        },
-        {
-          "name": "LOGARATHINAM, Varunkrishna",
-          "pair_number": 8,
-          "id1": "32695970",
-          "rating": 645,
-          "rating2": 635,
-          "exp1": "11/30/2026",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            6.5,
-            7.5,
-            9.5,
-            0,
-            2,
-            6
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "D"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            24,
-            18,
-            1,
-            7
-          ],
-          "boards": [
-            8,
-            5,
-            1,
-            2
-          ],
-          "cumulatives": [
-            1,
-            2,
-            3,
-            3.5
-          ],
-          "score": 3.5,
-          "place": "2",
-          "post_tiebreak_place": "2"
-        },
-        {
-          "name": "SHANMUGAVELU, K S Kishan Chandar",
-          "pair_number": 9,
-          "id1": "32889459",
-          "rating": 633,
-          "rating2": 665,
-          "exp1": "02/28/2027",
-          "team": "KS",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5,
-            10,
-            7,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "B",
-            "W",
-            "W"
-          ],
-          "ops": [
-            27,
-            13,
-            5,
-            33
-          ],
-          "boards": [
-            9,
-            6,
-            2,
-            6
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "14"
-        },
-        {
-          "name": "GAWALAPU, Raj Alexander",
-          "pair_number": 10,
-          "id1": "32687206",
-          "rating": 624,
-          "rating2": 585,
-          "exp1": "11/30/2026",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5,
-            9,
-            6,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "W",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            28,
-            32,
-            20,
-            22
-          ],
-          "boards": [
-            10,
-            7,
-            7,
-            7
-          ],
-          "cumulatives": [
-            1,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "16"
-        },
-        {
-          "name": "VIGNESH, Kaviniral",
-          "pair_number": 11,
-          "id1": "32074926",
-          "rating": 612,
-          "rating2": 571,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            6,
-            6.5,
-            7,
-            0,
-            2,
-            4.5
-          ],
-          "results": [
-            "W",
-            "L",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            29,
-            19,
-            23,
-            25
-          ],
-          "boards": [
-            11,
-            8,
-            8,
-            8
-          ],
-          "cumulatives": [
-            1,
-            1,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-9",
-          "post_tiebreak_place": "7"
-        },
-        {
-          "name": "ESQUIVEL, Madison",
-          "pair_number": 12,
-          "id1": "32585768",
-          "rating": 589,
-          "rating2": 535,
-          "exp1": "09/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5.5,
-            8.5,
-            4,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "W",
-            "L",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            30,
-            1,
-            22,
-            21
-          ],
-          "boards": [
-            12,
-            1,
-            9,
-            10
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "26"
-        },
-        {
-          "name": "SURESH BALAJI, Deepak Krishna",
-          "pair_number": 13,
-          "id1": "32305608",
-          "rating": 574,
-          "rating2": 553,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4,
-            6,
-            4,
-            0,
-            2,
-            0
-          ],
-          "results": [
-            "W",
-            "L",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            31,
-            9,
-            25,
-            23
-          ],
-          "boards": [
-            13,
-            6,
-            10,
-            11
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "29"
-        },
-        {
-          "name": "VERDUGO, Emmanuel",
-          "pair_number": 14,
-          "id1": "32803517",
-          "rating": 558,
-          "rating2": 505,
-          "exp1": "01/31/2028",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            6.5,
-            1,
-            0,
-            1,
-            0.5
-          ],
-          "results": [
-            "L",
-            "L",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "W"
-          ],
-          "ops": [
-            32,
-            26,
-            30,
-            29
-          ],
-          "boards": [
-            14,
-            12,
-            15,
-            16
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "31"
-        },
-        {
-          "name": "YILMAZ, Caan",
-          "pair_number": 15,
-          "id1": "33302196",
-          "rating": 556,
-          "rating2": 535,
-          "exp1": "10/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            8.5,
-            10.5,
-            6.5,
-            0,
-            3,
-            6.25
-          ],
-          "results": [
-            "W",
-            "L",
-            "W",
-            "D"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "B"
-          ],
-          "ops": [
-            33,
-            6,
-            27,
-            1
-          ],
-          "boards": [
-            15,
-            3,
-            11,
-            3
-          ],
-          "cumulatives": [
-            1,
-            1,
-            2,
-            2.5
-          ],
-          "score": 2.5,
-          "place": "10-12",
-          "post_tiebreak_place": "10"
-        },
-        {
-          "name": "SUNDARA RAJAN, Iniya",
-          "pair_number": 16,
-          "id1": "32198515",
-          "rating": 555,
-          "rating2": 510,
-          "exp1": "12/31/2028",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            8,
-            9,
-            6.5,
-            0,
-            2,
-            4.5
-          ],
-          "results": [
-            "W",
-            "D",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "B",
-            "W"
-          ],
-          "ops": [
-            34,
-            7,
-            2,
-            26
-          ],
-          "boards": [
-            16,
-            4,
-            5,
-            9
-          ],
-          "cumulatives": [
-            1,
-            1.5,
-            1.5,
-            2.5
-          ],
-          "score": 2.5,
-          "place": "10-12",
-          "post_tiebreak_place": "12"
-        },
-        {
-          "name": "PILETI, Reddijishnu",
-          "pair_number": 17,
-          "id1": "33157117",
-          "rating": 537,
-          "rating2": 501,
-          "exp1": "06/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5,
-            10,
-            5,
-            0,
-            2,
-            4
-          ],
-          "results": [
-            "W",
-            "L",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            2,
-            5,
-            26,
-            30
-          ],
-          "boards": [
-            1,
-            2,
-            12,
-            12
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "15"
-        },
-        {
-          "name": "SHANMUGAVELU, K S Prathiksha",
-          "pair_number": 18,
-          "id1": "32889575",
-          "rating": 492,
-          "rating2": 491,
-          "exp1": "02/28/2027",
-          "team": "KS",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            7,
-            10.5,
-            4,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "W",
-            "L",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            25,
-            8,
-            33,
-            27
-          ],
-          "boards": [
-            2,
-            5,
-            13,
-            13
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "25"
-        },
-        {
-          "name": "AUSTIN, Kasey",
-          "pair_number": 19,
-          "id1": "32120989",
-          "rating": 474,
-          "rating2": 439,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            6,
-            10.5,
-            7,
-            0,
-            2,
-            4.5
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            3,
-            11,
-            7,
-            2
-          ],
-          "boards": [
-            3,
-            8,
-            4,
-            4
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "13"
-        },
-        {
-          "name": "BALAJI NAGA, Sashireghaa",
-          "pair_number": 20,
-          "id1": "33201814",
-          "rating": 437,
-          "rating2": 415,
-          "exp1": "07/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4,
-            8,
-            5,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "W",
-            "L",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            4,
-            2,
-            10,
-            34
-          ],
-          "boards": [
-            4,
-            9,
-            7,
-            14
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "18-19"
-        },
-        {
-          "name": "REVATHY DASAN, Mridaksh",
-          "pair_number": 21,
-          "id1": "32221268",
-          "rating": 358,
-          "rating2": 343,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3,
-            8,
-            4,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "B",
-            "W"
-          ],
-          "ops": [
-            5,
-            30,
-            4,
-            12
-          ],
-          "boards": [
-            5,
-            13,
-            6,
-            10
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "22"
-        },
-        {
-          "name": "VIGNESH, Rishabh",
-          "pair_number": 22,
-          "id1": "33110791",
-          "rating": 294,
-          "rating2": 283,
-          "exp1": "04/30/2028",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            6,
-            6.5,
-            6,
-            0,
-            2,
-            3.5
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            6,
-            29,
-            12,
-            10
-          ],
-          "boards": [
-            6,
-            14,
-            9,
-            7
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-9",
-          "post_tiebreak_place": "8"
-        },
-        {
-          "name": "HOERLEIN, Johanna",
-          "pair_number": 23,
-          "id1": "33232605",
-          "rating": 272,
-          "rating2": 247,
-          "exp1": "08/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4,
-            7,
-            4,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            7,
-            31,
-            11,
-            13
-          ],
-          "boards": [
-            7,
-            15,
-            8,
-            11
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "20"
-        },
-        {
-          "name": "RAJESHJ, Jithesh",
-          "pair_number": 24,
-          "id1": "33109649",
-          "rating": 253,
-          "rating2": 225,
-          "exp1": "04/30/2028",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            8,
-            2,
-            0,
-            2,
-            0
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "W",
-            "B"
-          ],
-          "ops": [
-            8,
-            33,
-            31,
-            3
-          ],
-          "boards": [
-            8,
-            16,
-            16,
-            15
-          ],
-          "cumulatives": [
-            0,
-            0,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "28"
-        },
-        {
-          "name": "ARYA, Asmi",
-          "pair_number": 25,
-          "id1": "32813417",
-          "rating": 243,
-          "rating2": 223,
-          "exp1": "01/31/2028",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            2,
-            6,
-            5,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            18,
-            34,
-            13,
-            11
-          ],
-          "boards": [
-            2,
-            17,
-            10,
-            8
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "23"
-        },
-        {
-          "name": "MANOJKUMAR, Jovidha",
-          "pair_number": 26,
-          "id1": "33266850",
-          "rating": 231,
-          "rating2": 209,
-          "exp1": "09/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            8,
-            5,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "W",
-            "B",
-            "B"
-          ],
-          "ops": [
-            1,
-            14,
-            17,
-            16
-          ],
-          "boards": [
-            17,
-            12,
-            12,
-            9
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "17"
-        },
-        {
-          "name": "JIANG, Max",
-          "pair_number": 27,
-          "id1": "33411757",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            7,
-            4,
-            0,
-            2,
-            2.5
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            9,
-            3,
-            15,
-            18
-          ],
-          "boards": [
-            9,
-            10,
-            11,
-            13
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "13-23",
-          "post_tiebreak_place": "21"
-        },
-        {
-          "name": "CHEUNG, Ethan",
-          "pair_number": 28,
-          "id1": "33414409",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3,
-            5,
-            1,
-            0,
-            2,
-            0
-          ],
-          "results": [
-            "L",
-            "L",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            10,
-            4,
-            34,
-            31
-          ],
-          "boards": [
-            10,
-            11,
-            17,
-            17
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "32"
-        },
-        {
-          "name": "KALAPALA, Aadvik",
-          "pair_number": 29,
-          "id1": "33404129",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5.5,
-            8.5,
-            1,
-            0,
-            2,
-            0.75
-          ],
-          "results": [
-            "L",
-            "L",
-            "D",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            11,
-            22,
-            3,
-            14
-          ],
-          "boards": [
-            11,
-            14,
-            14,
-            16
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0.5,
-            0.5
-          ],
-          "score": 0.5,
-          "place": "33",
-          "post_tiebreak_place": "33"
-        },
-        {
-          "name": "DUKKIPATI, Nanda Siddharth",
-          "pair_number": 30,
-          "id1": "33233756",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "08/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4,
-            6,
-            2,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            12,
-            21,
-            14,
-            17
-          ],
-          "boards": [
-            12,
-            13,
-            15,
-            12
-          ],
-          "cumulatives": [
-            0,
-            0,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "30"
-        },
-        {
-          "name": "MEKALA, Shreya",
-          "pair_number": 31,
-          "id1": "33352465",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3,
-            5,
-            0,
-            0,
-            2,
-            0
-          ],
-          "results": [
-            "L",
-            "L",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "W",
-            "B",
-            "B"
-          ],
-          "ops": [
-            13,
-            23,
-            24,
-            28
-          ],
-          "boards": [
-            13,
-            15,
-            16,
-            17
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "score": 0,
-          "place": "34",
-          "post_tiebreak_place": "34"
-        },
-        {
-          "name": "MAHIMAI, Matresh",
-          "pair_number": 32,
-          "id1": "33392671",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            7,
-            8,
-            8,
-            0,
-            2,
-            5
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            14,
-            10,
-            6,
-            4
-          ],
-          "boards": [
-            14,
-            7,
-            3,
-            5
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-9",
-          "post_tiebreak_place": "5"
-        },
-        {
-          "name": "CHEMMALA, Hathim",
-          "pair_number": 33,
-          "id1": "33414367",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5.5,
-            6.5,
-            6,
-            0,
-            2,
-            4
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            15,
-            24,
-            18,
-            9
-          ],
-          "boards": [
-            15,
-            16,
-            13,
-            6
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-9",
-          "post_tiebreak_place": "9"
-        },
-        {
-          "name": "BERRO, Liam",
-          "pair_number": 34,
-          "id1": "33414802",
-          "rating": 0,
-          "rating2": 0,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5,
-            7.5,
-            2,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "W",
-            "B"
-          ],
-          "ops": [
-            16,
-            25,
-            28,
-            20
-          ],
-          "boards": [
-            16,
-            17,
-            17,
-            14
-          ],
-          "cumulatives": [
-            0,
-            0,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "25-32",
-          "post_tiebreak_place": "27"
-        }
-      ],
-      "teams": [
-        {
-          "code": "KS",
-          "team": "KS1",
-          "rating": "562.5",
-          "score": 3,
-          "team_tiebreaks": [
-            "12",
-            "20.5",
-            "11",
-            "0",
-            "4",
-            "5"
-          ],
-          "members": [
-            {
-              "pair_number": 9,
-              "name": "SHANMUGAVELU, K S Kishan Chandar",
-              "rating": 633,
-              "score": 2
-            },
-            {
-              "pair_number": 18,
-              "name": "SHANMUGAVELU, K S Prathiksha",
-              "rating": 492,
-              "score": 1
-            }
-          ]
-        }
-      ],
-      "clubs": [
-      ]
-    },
-    {
-      "section": "Rated U1400",
-      "rounds_paired": 4,
-      "rounds_played": 4,
-      "final_round": true,
-      "reportStatus": {
-        "kind": "final",
-        "roundsPlayed": 4,
-        "finalRound": 4,
-        "gamesRemaining": 0,
-        "prizesClinched": 0,
-        "prizesPending": 0,
-        "bannerText": "FINAL RESULTS",
-        "warnings": [
-        ]
-      },
-      "prizeAwards": [
-      ],
-      "pendingPrizes": [
-      ],
-      "standings": [
-        1,
-        3,
-        4,
-        8,
-        6,
-        5,
-        7,
-        2,
-        11,
-        10,
-        12,
-        9
-      ],
-      "pairings": [
-        {
-          "white": 6,
-          "black": 1,
-          "board": 18
-        },
-        {
-          "white": 3,
-          "black": 5,
-          "board": 19
-        },
-        {
-          "white": 4,
-          "black": 2,
-          "board": 20
-        },
-        {
           "white": 7,
-          "black": 11,
-          "board": 21
-        },
-        {
-          "white": 12,
-          "black": 8,
-          "board": 22
-        },
-        {
-          "white": 9,
-          "black": 10,
-          "board": 23
-        }
-      ],
-      "tiebreaks": [
-        "Mod. Med",
-        "Solk",
-        "Cumul.",
-        "1-on-1",
-        "BPG",
-        "SB"
-      ],
-      "team_tiebreaks": [
-        "Mod. Med",
-        "Solk",
-        "Cumul.",
-        "1-on-1",
-        "BPG",
-        "SB"
-      ],
-      "players": [
-        {
-          "name": "NGUYEN, Linh",
-          "pair_number": 1,
-          "id1": "31960317",
-          "rating": 1381,
-          "rating2": 1290,
-          "exp1": "11/30/2028",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            8,
-            9,
-            10,
-            0,
-            2,
-            9
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            12,
-            4,
-            3,
-            6
-          ],
-          "boards": [
-            23,
-            18,
-            18,
-            18
-          ],
-          "cumulatives": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "score": 4,
-          "place": "1",
-          "post_tiebreak_place": "1"
-        },
-        {
-          "name": "BURLA, Vihaan",
-          "pair_number": 2,
-          "id1": "32192154",
-          "rating": 1093,
-          "rating2": 1050,
-          "exp1": "12/31/2026",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            7,
-            10,
-            5,
-            0,
-            3,
-            3
-          ],
-          "results": [
-            "W",
-            "L",
-            "D",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "B"
-          ],
-          "ops": [
-            7,
-            3,
-            5,
-            4
-          ],
-          "boards": [
-            18,
-            19,
-            19,
-            20
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1.5,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "8-9",
-          "post_tiebreak_place": "8"
-        },
-        {
-          "name": "KRISHNA, Pavan",
-          "pair_number": 3,
-          "id1": "32265844",
-          "rating": 1073,
-          "rating2": 1008,
-          "exp1": "01/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            8,
-            9.5,
-            8,
-            0,
-            2,
-            5.5
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "B",
-            "W"
-          ],
-          "ops": [
-            8,
-            2,
-            1,
-            5
-          ],
-          "boards": [
-            19,
-            19,
-            18,
-            19
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "2-3",
-          "post_tiebreak_place": "2"
-        },
-        {
-          "name": "BANSOD, Saish Pritam",
-          "pair_number": 4,
-          "id1": "32111855",
-          "rating": 1070,
-          "rating2": 984,
-          "exp1": "04/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            7.5,
-            8.5,
-            7,
-            0,
-            2,
-            4.5
-          ],
-          "results": [
-            "W",
-            "L",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            9,
-            1,
-            8,
-            2
-          ],
-          "boards": [
-            20,
-            18,
-            20,
-            20
-          ],
-          "cumulatives": [
-            1,
-            1,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "2-3",
-          "post_tiebreak_place": "3"
-        },
-        {
-          "name": "HOERLEIN, Benjamin",
-          "pair_number": 5,
-          "id1": "32316237",
-          "rating": 959,
-          "rating2": 909,
-          "exp1": "02/28/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            7.5,
-            6.5,
-            0,
-            2,
-            2.75
-          ],
-          "results": [
-            "W",
-            "D",
-            "D",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            10,
-            6,
-            2,
-            3
-          ],
-          "boards": [
-            21,
-            20,
-            19,
-            19
-          ],
-          "cumulatives": [
-            1,
-            1.5,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "4-7",
-          "post_tiebreak_place": "6"
-        },
-        {
-          "name": "SOTELO, Salvador",
-          "pair_number": 6,
-          "id1": "32576291",
-          "rating": 929,
-          "rating2": 857,
-          "exp1": "09/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            8.5,
-            5.5,
-            0,
-            2,
-            2.75
-          ],
-          "results": [
-            "D",
-            "D",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            11,
-            5,
-            10,
-            1
-          ],
-          "boards": [
-            22,
-            20,
-            21,
-            18
-          ],
-          "cumulatives": [
-            0.5,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "4-7",
-          "post_tiebreak_place": "5"
-        },
-        {
-          "name": "DE ALWIS, Kaushi Yashodha Adambarage",
-          "pair_number": 7,
-          "id1": "32586189",
-          "rating": 918,
-          "rating2": 863,
-          "exp1": "09/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            2.5,
-            5,
-            3,
-            0,
-            1,
-            2.5
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "W"
-          ],
-          "ops": [
-            2,
-            10,
-            9,
-            11
-          ],
-          "boards": [
-            18,
-            22,
-            23,
-            21
-          ],
-          "cumulatives": [
-            0,
-            0,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "4-7",
-          "post_tiebreak_place": "7"
-        },
-        {
-          "name": "GARCIA, Addison",
-          "pair_number": 8,
-          "id1": "32576361",
-          "rating": 850,
-          "rating2": 796,
-          "exp1": "09/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            8.5,
-            4,
-            0,
-            2,
-            2.5
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "W",
-            "B"
-          ],
-          "ops": [
-            3,
-            11,
-            4,
-            12
-          ],
-          "boards": [
-            19,
-            21,
-            20,
-            22
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "4-7",
-          "post_tiebreak_place": "4"
-        },
-        {
-          "name": "RAHANGDALE, Praveer Sharma",
-          "pair_number": 9,
-          "id1": "31810779",
-          "rating": 816,
-          "rating2": 771,
-          "exp1": "01/31/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4,
-            7,
-            1,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "L",
-            "L",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "B",
-            "W"
-          ],
-          "ops": [
-            4,
-            12,
-            7,
-            10
-          ],
-          "boards": [
-            20,
-            23,
-            23,
-            23
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "score": 1,
-          "place": "10-12",
-          "post_tiebreak_place": "12"
-        },
-        {
-          "name": "KARTHICK, Viyan",
-          "pair_number": 10,
-          "id1": "33267815",
-          "rating": 804,
-          "rating2": 779,
-          "exp1": "09/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5,
-            7,
-            3,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "W",
-            "B"
-          ],
-          "ops": [
-            5,
-            7,
-            6,
-            9
-          ],
-          "boards": [
-            21,
-            22,
-            21,
-            23
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "10-12",
-          "post_tiebreak_place": "10"
-        },
-        {
-          "name": "SATHISH, Dhanvanth",
-          "pair_number": 11,
-          "id1": "32885062",
-          "rating": 799,
-          "rating2": 770,
-          "exp1": "02/28/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            5,
-            7,
-            4,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "D",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            6,
-            8,
-            12,
-            7
-          ],
-          "boards": [
-            22,
-            21,
-            22,
-            21
-          ],
-          "cumulatives": [
-            0.5,
-            0.5,
-            1.5,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "8-9",
-          "post_tiebreak_place": "9"
-        },
-        {
-          "name": "SHINDE, Shaurya",
-          "pair_number": 12,
-          "id1": "32124838",
-          "rating": 791,
-          "rating2": 730,
-          "exp1": "11/30/2027",
-          "state": "MI",
-          "org1": "USCF",
-          "org2": "USCF",
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            8.5,
-            3,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            1,
-            9,
-            11,
-            8
-          ],
-          "boards": [
-            23,
-            23,
-            22,
-            22
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "10-12",
-          "post_tiebreak_place": "11"
-        }
-      ],
-      "clubs": [
-      ]
-    },
-    {
-      "section": "Unrated K-3",
-      "rounds_paired": 4,
-      "rounds_played": 4,
-      "final_round": true,
-      "reportStatus": {
-        "kind": "final",
-        "roundsPlayed": 4,
-        "finalRound": 4,
-        "gamesRemaining": 0,
-        "prizesClinched": 0,
-        "prizesPending": 0,
-        "bannerText": "FINAL RESULTS",
-        "warnings": [
-        ]
-      },
-      "prizeAwards": [
-      ],
-      "pendingPrizes": [
-      ],
-      "standings": [
-        12,
-        13,
-        9,
-        15,
-        16,
-        5,
-        4,
-        2,
-        7,
-        3,
-        14,
-        11,
-        8,
-        6,
-        10,
-        1
-      ],
-      "pairings": [
-        {
-          "white": 12,
-          "black": 13,
-          "board": 24
-        },
-        {
-          "white": 2,
-          "black": 15,
-          "board": 25
-        },
-        {
-          "white": 9,
-          "black": 5,
-          "board": 26
-        },
-        {
-          "white": 14,
-          "black": 16,
-          "board": 27
+          "black": 0,
+          "board": 0
         },
         {
           "white": 3,
-          "black": 7,
-          "board": 28
-        },
-        {
-          "white": 4,
-          "black": 10,
-          "board": 29
-        },
-        {
-          "white": 8,
-          "black": 11,
-          "board": 30
-        },
-        {
-          "white": 1,
-          "black": 6,
-          "board": 31
-        }
-      ],
-      "tiebreaks": [
-        "Mod. Med",
-        "Solk",
-        "Cumul.",
-        "1-on-1",
-        "BPG",
-        "SB"
-      ],
-      "team_tiebreaks": [
-        "Mod. Med",
-        "Solk",
-        "Cumul.",
-        "1-on-1",
-        "BPG",
-        "SB"
-      ],
-      "players": [
-        {
-          "name": "Nilan Kandhamoorthi",
-          "pair_number": 1,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            6.5,
-            0,
-            0,
-            2,
-            0
-          ],
-          "results": [
-            "L",
-            "L",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            11,
-            16,
-            10,
-            6
-          ],
-          "boards": [
-            24,
-            27,
-            30,
-            31
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "score": 0,
-          "place": "16",
-          "post_tiebreak_place": "16"
-        },
-        {
-          "name": "PRAJITH Veerendar",
-          "pair_number": 2,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            8.5,
-            6,
-            0,
-            2,
-            2.5
-          ],
-          "results": [
-            "W",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            10,
-            9,
-            11,
-            15
-          ],
-          "boards": [
-            30,
-            24,
-            26,
-            25
-          ],
-          "cumulatives": [
-            1,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "6-9",
-          "post_tiebreak_place": "8"
-        },
-        {
-          "name": "SIDHAARTH Krishnakumar",
-          "pair_number": 3,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            6,
-            9.5,
-            2.5,
-            0,
-            1,
-            2
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "D"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "W"
-          ],
-          "ops": [
-            9,
-            13,
-            6,
-            7
-          ],
-          "boards": [
-            25,
-            28,
-            31,
-            28
-          ],
-          "cumulatives": [
-            0,
-            0,
-            1,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "10-13",
-          "post_tiebreak_place": "10"
-        },
-        {
-          "name": "Porvel Gnanaprakash",
-          "pair_number": 4,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            9,
-            4,
-            0,
-            2,
-            2.5
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            13,
-            11,
-            15,
-            10
-          ],
-          "boards": [
-            26,
-            25,
-            27,
-            29
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "6-9",
-          "post_tiebreak_place": "7"
-        },
-        {
-          "name": "MagizhMithran Yogaraj",
-          "pair_number": 5,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            9.5,
-            6,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "W",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            14,
-            12,
-            8,
-            9
-          ],
-          "boards": [
-            27,
-            26,
-            28,
-            26
-          ],
-          "cumulatives": [
-            1,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "6-9",
-          "post_tiebreak_place": "6"
-        },
-        {
-          "name": "Shalva Shinde",
-          "pair_number": 6,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            7.5,
-            1,
-            0,
-            3,
-            0
-          ],
-          "results": [
-            "L",
-            "L",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "B"
-          ],
-          "ops": [
-            16,
-            15,
-            3,
-            1
-          ],
-          "boards": [
-            28,
-            29,
-            31,
-            31
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "score": 1,
-          "place": "14-15",
-          "post_tiebreak_place": "14"
-        },
-        {
-          "name": "MYTHILI Maruthupandian",
-          "pair_number": 7,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "byes": "1,2",
-          "tiebreaks": [
-            1.5,
-            3,
-            4,
-            0,
-            1,
-            3.5
-          ],
-          "results": [
-            "H",
-            "H",
-            "D",
-            "D"
-          ],
-          "colors": [
-            "-",
-            "-",
-            "W",
-            "B"
-          ],
-          "ops": [
-            0,
-            0,
-            14,
-            3
-          ],
-          "boards": [
-            0,
-            0,
-            29,
-            28
-          ],
-          "cumulatives": [
-            0.5,
-            1,
-            1.5,
-            2
-          ],
-          "score": 2,
-          "place": "6-9",
-          "post_tiebreak_place": "9"
-        },
-        {
-          "name": "PRATHYUN Nataraja",
-          "pair_number": 8,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "byes": "1,2",
-          "tiebreaks": [
-            1.5,
-            3.5,
-            3,
-            0,
-            1,
-            2.25
-          ],
-          "results": [
-            "H",
-            "H",
-            "L",
-            "D"
-          ],
-          "colors": [
-            "-",
-            "-",
-            "B",
-            "W"
-          ],
-          "ops": [
-            0,
-            0,
-            5,
-            11
-          ],
-          "boards": [
-            0,
-            0,
-            28,
-            30
-          ],
-          "cumulatives": [
-            0.5,
-            1,
-            1,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "10-13",
-          "post_tiebreak_place": "13"
-        },
-        {
-          "name": "Ved Madhusudan",
-          "pair_number": 9,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            7.5,
-            9,
-            8,
-            0,
-            2,
-            5.5
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "B",
-            "W",
-            "W"
-          ],
-          "ops": [
-            3,
-            2,
-            13,
-            5
-          ],
-          "boards": [
-            25,
-            24,
-            24,
-            26
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-5",
-          "post_tiebreak_place": "3"
-        },
-        {
-          "name": "NILAN Manoj",
-          "pair_number": 10,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            5.5,
-            2,
-            0,
-            2,
-            0
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            2,
-            14,
-            1,
-            4
-          ],
-          "boards": [
-            30,
-            30,
-            30,
-            29
-          ],
-          "cumulatives": [
-            0,
-            0,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "14-15",
-          "post_tiebreak_place": "15"
-        },
-        {
-          "name": "SHRI Skand Arunachalam",
-          "pair_number": 11,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            5.5,
-            4.5,
-            0,
-            2,
-            0.75
-          ],
-          "results": [
-            "W",
-            "L",
-            "L",
-            "D"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            1,
-            4,
-            2,
-            8
-          ],
-          "boards": [
-            24,
-            25,
-            26,
-            30
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "10-13",
-          "post_tiebreak_place": "12"
-        },
-        {
-          "name": "ASHWANTH Ramani",
-          "pair_number": 12,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            9.5,
-            11.5,
-            9.5,
-            0.5,
-            2,
-            9.75
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "D"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            15,
-            5,
-            16,
-            13
-          ],
-          "boards": [
-            31,
-            26,
-            25,
-            24
-          ],
-          "cumulatives": [
-            1,
-            2,
-            3,
-            3.5
-          ],
-          "score": 3.5,
-          "place": "1-2",
-          "post_tiebreak_place": "1"
-        },
-        {
-          "name": "Karthik Nambu",
-          "pair_number": 13,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            8.5,
-            10,
-            9.5,
-            0.5,
-            2,
-            8.25
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "D"
-          ],
-          "colors": [
-            "W",
-            "W",
-            "B",
-            "B"
-          ],
-          "ops": [
-            4,
-            3,
-            9,
-            12
-          ],
-          "boards": [
-            26,
-            28,
-            24,
-            24
-          ],
-          "cumulatives": [
-            1,
-            2,
-            3,
-            3.5
-          ],
-          "score": 3.5,
-          "place": "1-2",
-          "post_tiebreak_place": "2"
-        },
-        {
-          "name": "Dhruv Krishna",
-          "pair_number": 14,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            5,
-            8,
-            4,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "L",
-            "W",
-            "D",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            5,
-            10,
-            7,
-            16
-          ],
-          "boards": [
-            27,
-            30,
-            29,
-            27
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1.5,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "10-13",
-          "post_tiebreak_place": "11"
-        },
-        {
-          "name": "PRANITH Veerendar",
-          "pair_number": 15,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            7.5,
-            8.5,
-            6,
-            0,
-            2,
-            5
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            12,
-            6,
-            4,
-            2
-          ],
-          "boards": [
-            31,
-            29,
-            27,
-            25
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-5",
-          "post_tiebreak_place": "4"
-        },
-        {
-          "name": "Dhruv Deepak",
-          "pair_number": 16,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            6,
-            6,
-            8,
-            0,
-            2,
-            2.5
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            6,
-            1,
-            12,
-            14
-          ],
-          "boards": [
-            28,
-            27,
-            25,
-            27
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-5",
-          "post_tiebreak_place": "5"
-        }
-      ],
-      "clubs": [
-      ]
-    },
-    {
-      "section": "Unrated K-6",
-      "rounds_paired": 4,
-      "rounds_played": 4,
-      "final_round": true,
-      "reportStatus": {
-        "kind": "final",
-        "roundsPlayed": 4,
-        "finalRound": 4,
-        "gamesRemaining": 0,
-        "prizesClinched": 0,
-        "prizesPending": 0,
-        "bannerText": "FINAL RESULTS",
-        "warnings": [
-        ]
-      },
-      "prizeAwards": [
-      ],
-      "pendingPrizes": [
-      ],
-      "standings": [
-        1,
-        16,
-        9,
-        14,
-        23,
-        12,
-        15,
-        7,
-        11,
-        18,
-        3,
-        6,
-        17,
-        4,
-        22,
-        2,
-        19,
-        10,
-        5,
-        21,
-        13,
-        20,
-        8
-      ],
-      "pairings": [
-        {
-          "white": 1,
-          "black": 9,
-          "board": 32
-        },
-        {
-          "white": 16,
-          "black": 11,
-          "board": 33
-        },
-        {
-          "white": 14,
-          "black": 6,
-          "board": 34
-        },
-        {
-          "white": 7,
-          "black": 15,
-          "board": 35
-        },
-        {
-          "white": 18,
-          "black": 12,
-          "board": 36
-        },
-        {
-          "white": 19,
-          "black": 23,
-          "board": 37
+          "black": 0,
+          "board": 0
         },
         {
           "white": 10,
-          "black": 2,
-          "board": 38
-        },
-        {
-          "white": 3,
-          "black": 13,
-          "board": 39
-        },
-        {
-          "white": 4,
-          "black": 21,
-          "board": 40
-        },
-        {
-          "white": 5,
-          "black": 17,
-          "board": 41
-        },
-        {
-          "white": 22,
-          "black": 8,
-          "board": 42
-        },
-        {
-          "white": 20,
           "black": 0,
           "board": 0
         }
@@ -3767,696 +145,247 @@
       ],
       "players": [
         {
-          "name": "Sarvaa Shankarkumar",
+          "name": "DAVIDOVICH, Manis",
           "pair_number": 1,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            8,
-            9,
-            10,
-            0,
-            2,
-            9
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            13,
-            14,
-            11,
-            9
-          ],
-          "boards": [
-            31,
-            31,
-            32,
-            32
-          ],
-          "cumulatives": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "score": 4,
-          "place": "1-2",
-          "post_tiebreak_place": "1"
-        },
-        {
-          "name": "Tanay Yogesh",
-          "pair_number": 2,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            8.5,
-            3.5,
-            0,
-            2,
-            2.25
-          ],
-          "results": [
-            "X",
-            "L",
-            "L",
-            "D"
-          ],
-          "colors": [
-            "-",
-            "W",
-            "B",
-            "B"
-          ],
-          "ops": [
-            0,
-            16,
-            12,
-            10
-          ],
-          "boards": [
-            0,
-            32,
-            35,
-            38
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "16-18",
-          "post_tiebreak_place": "16"
-        },
-        {
-          "name": "Mukil Nandhan Selvaraj Kajendrakumar",
-          "pair_number": 3,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            5.5,
-            9.5,
-            4,
-            0,
-            2,
-            4
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            14,
-            23,
-            15,
-            13
-          ],
-          "boards": [
-            33,
-            37,
-            36,
-            39
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "9-15",
-          "post_tiebreak_place": "11"
-        },
-        {
-          "name": "Ramanathan Nelliyan",
-          "pair_number": 4,
-          "rating": 0,
-          "rating2": 0,
+          "id1": "12744534",
+          "rating": 2200,
+          "rating2": 1947,
+          "exp1": "01/31/2027",
+          "state": "MI",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
             3,
-            6,
-            3,
-            0,
-            2,
-            1.5
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "W"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "B",
-            "W"
-          ],
-          "ops": [
-            15,
-            17,
-            8,
-            21
-          ],
-          "boards": [
-            34,
-            38,
-            41,
-            40
-          ],
-          "cumulatives": [
-            0,
-            0,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "9-15",
-          "post_tiebreak_place": "14"
-        },
-        {
-          "name": "Darun Magizhan",
-          "pair_number": 5,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            6,
-            10,
-            3,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            16,
-            13,
-            14,
-            17
-          ],
-          "boards": [
-            35,
-            39,
-            37,
-            41
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            1
-          ],
-          "score": 1,
-          "place": "19-22",
-          "post_tiebreak_place": "19"
-        },
-        {
-          "name": "Hakshay mithran Shankar",
-          "pair_number": 6,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            5,
-            9,
-            6,
-            0,
-            1,
-            4
-          ],
-          "results": [
-            "W",
-            "X",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "-",
-            "W",
-            "B"
-          ],
-          "ops": [
-            17,
-            0,
-            16,
-            14
-          ],
-          "boards": [
-            36,
-            0,
-            33,
-            34
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "9-15",
-          "post_tiebreak_place": "12"
-        },
-        {
-          "name": "Prasanna Boopathi",
-          "pair_number": 7,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            6.5,
             7,
-            5.5,
-            0.5,
-            2,
-            4.25
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "D"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            18,
-            20,
-            17,
-            15
-          ],
-          "boards": [
-            37,
-            40,
-            38,
-            35
-          ],
-          "cumulatives": [
+            5,
             0,
-            1,
             2,
             2.5
           ],
-          "score": 2.5,
-          "place": "7-8",
+          "results": [
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "B",
+            "W",
+            "W"
+          ],
+          "ops": [
+            8,
+            3,
+            11,
+            4
+          ],
+          "boards": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "cumulatives": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "5-8",
           "post_tiebreak_place": "8"
         },
         {
-          "name": "Anvi Kandhamoorthi",
-          "pair_number": 8,
-          "rating": 0,
-          "rating2": 0,
+          "name": "TRIPATHI, Amogh",
+          "pair_number": 2,
+          "id1": "16700200",
+          "rating": 2188,
+          "rating2": 2172,
+          "exp1": "08/31/2027",
+          "state": "OH",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            4,
+            7.5,
+            7.5,
             6,
-            1.5,
             0,
-            2,
-            0.5
+            1,
+            7
           ],
           "results": [
+            "X",
             "L",
-            "D",
-            "L",
-            "L"
+            "W",
+            "W"
           ],
           "colors": [
+            "-",
             "W",
             "B",
-            "W",
-            "B"
+            "W"
           ],
           "ops": [
-            19,
-            21,
+            0,
+            6,
+            12,
+            5
+          ],
+          "boards": [
+            0,
+            1,
             4,
-            22
-          ],
-          "boards": [
-            38,
-            41,
-            41,
-            42
-          ],
-          "cumulatives": [
-            0,
-            0.5,
-            0.5,
-            0.5
-          ],
-          "score": 0.5,
-          "place": "23",
-          "post_tiebreak_place": "23"
-        },
-        {
-          "name": "Avyukth Mohan",
-          "pair_number": 9,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            8.5,
-            9.5,
-            9,
-            0,
-            2,
-            5.5
-          ],
-          "results": [
-            "W",
-            "W",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            21,
-            15,
-            18,
-            1
-          ],
-          "boards": [
-            40,
-            34,
-            34,
-            32
+            3
           ],
           "cumulatives": [
             1,
+            1,
             2,
-            3,
             3
           ],
           "score": 3,
-          "place": "3-6",
+          "place": "2-4",
           "post_tiebreak_place": "3"
         },
         {
-          "name": "Gokul",
-          "pair_number": 10,
-          "rating": 0,
-          "rating2": 0,
+          "name": "SUNDARA RAJAN, Inbhavenkat",
+          "pair_number": 3,
+          "id1": "16487601",
+          "rating": 2064,
+          "rating2": 1930,
+          "exp1": "10/31/2027",
+          "state": "MI",
+          "federation": "CAN",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
+          "byes": "3,4z",
           "tiebreaks": [
-            3.5,
-            6.5,
-            4.5,
-            0,
             2,
-            1.75
-          ],
-          "results": [
-            "W",
-            "L",
-            "L",
-            "D"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            20,
-            18,
-            23,
-            2
-          ],
-          "boards": [
-            39,
-            35,
-            39,
-            38
-          ],
-          "cumulatives": [
-            1,
-            1,
+            4,
+            2.5,
+            0,
             1,
             1.5
           ],
-          "score": 1.5,
-          "place": "16-18",
-          "post_tiebreak_place": "18"
-        },
-        {
-          "name": "PREKSHA, Prasath",
-          "pair_number": 11,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            5.5,
-            11,
-            7,
-            0,
-            2,
-            3.5
-          ],
           "results": [
-            "W",
-            "W",
+            "D",
             "L",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            22,
-            19,
-            1,
-            16
-          ],
-          "boards": [
-            42,
-            36,
-            32,
-            33
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "9-15",
-          "post_tiebreak_place": "9"
-        },
-        {
-          "name": "ALAN, Berro",
-          "pair_number": 12,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            6.5,
-            7.5,
-            6,
-            0,
-            2,
-            5.5
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "W"
+            "H",
+            "U"
           ],
           "colors": [
             "B",
             "W",
-            "W",
-            "B"
+            "-",
+            "-"
           ],
           "ops": [
-            23,
-            22,
-            2,
-            18
+            9,
+            1,
+            0,
+            0
           ],
           "boards": [
-            44,
-            42,
-            35,
-            36
+            3,
+            4,
+            0,
+            0
           ],
           "cumulatives": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "score": 3,
-          "place": "3-6",
-          "post_tiebreak_place": "6"
-        },
-        {
-          "name": "Naghulvarshan",
-          "pair_number": 13,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            7.5,
-            2,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "L",
-            "L",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "W",
-            "B"
-          ],
-          "ops": [
-            1,
-            5,
-            20,
-            3
-          ],
-          "boards": [
-            31,
-            39,
-            42,
-            39
-          ],
-          "cumulatives": [
-            0,
-            0,
+            0.5,
+            0.5,
             1,
             1
           ],
           "score": 1,
-          "place": "19-22",
-          "post_tiebreak_place": "21"
+          "place": "10-13",
+          "post_tiebreak_place": "12"
         },
         {
-          "name": "Arjunaditya",
-          "pair_number": 14,
-          "rating": 0,
-          "rating2": 0,
+          "name": "GANI, Neil",
+          "pair_number": 4,
+          "id1": "30216006",
+          "rating": 2044,
+          "rating2": 1794,
+          "exp1": "10/31/2026",
+          "state": "IL",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            7.5,
-            8.5,
-            7,
+            6.5,
+            8,
+            8,
             0,
-            1,
+            2,
             5
           ],
           "results": [
             "W",
-            "L",
             "W",
+            "L",
             "W"
           ],
           "colors": [
             "W",
             "B",
             "W",
-            "W"
+            "B"
           ],
           "ops": [
-            3,
-            1,
-            5,
-            6
+            10,
+            8,
+            13,
+            1
           ],
           "boards": [
-            33,
-            31,
-            37,
-            34
+            4,
+            2,
+            1,
+            2
           ],
           "cumulatives": [
             1,
-            1,
+            2,
             2,
             3
           ],
           "score": 3,
-          "place": "3-6",
+          "place": "2-4",
           "post_tiebreak_place": "4"
         },
         {
-          "name": "Navneeth Sheshri",
-          "pair_number": 15,
-          "rating": 0,
-          "rating2": 0,
+          "name": "GABBARA, Faris F",
+          "pair_number": 5,
+          "id1": "12187800",
+          "rating": 2000,
+          "rating2": 1900,
+          "exp1": "07/31/2027",
+          "state": "MI",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            7.5,
-            9.5,
-            6.5,
-            0.5,
+            4,
+            8,
+            6,
+            0,
             2,
-            5.25
+            2.5
           ],
           "results": [
             "W",
             "L",
             "W",
-            "D"
+            "L"
           ],
           "colors": [
             "B",
@@ -4465,40 +394,46 @@
             "B"
           ],
           "ops": [
-            4,
-            9,
-            3,
-            7
+            11,
+            13,
+            8,
+            2
           ],
           "boards": [
-            34,
-            34,
-            36,
-            35
+            5,
+            3,
+            5,
+            3
           ],
           "cumulatives": [
             1,
             1,
             2,
-            2.5
+            2
           ],
-          "score": 2.5,
-          "place": "7-8",
-          "post_tiebreak_place": "7"
+          "score": 2,
+          "place": "5-8",
+          "post_tiebreak_place": "5"
         },
         {
-          "name": "Dakshan Subramani",
-          "pair_number": 16,
-          "rating": 0,
-          "rating2": 0,
+          "name": "RAMASWAMY, Rohit",
+          "pair_number": 6,
+          "id1": "14856853",
+          "rating": 1940,
+          "rating2": 1756,
+          "exp1": "09/30/2026",
+          "state": "FL",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            4.5,
-            5.5,
+            7.5,
+            9,
             10,
             0,
             2,
-            6.5
+            10
           ],
           "results": [
             "W",
@@ -4509,20 +444,20 @@
           "colors": [
             "W",
             "B",
-            "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            5,
+            12,
             2,
-            6,
-            11
+            9,
+            13
           ],
           "boards": [
-            35,
-            32,
-            33,
-            33
+            6,
+            1,
+            2,
+            1
           ],
           "cumulatives": [
             1,
@@ -4531,162 +466,23 @@
             4
           ],
           "score": 4,
-          "place": "1-2",
-          "post_tiebreak_place": "2"
+          "place": "1",
+          "post_tiebreak_place": "1"
         },
         {
-          "name": "Adhvik",
-          "pair_number": 17,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            3.5,
-            7,
-            4,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "W",
-            "B"
-          ],
-          "ops": [
-            6,
-            4,
-            7,
-            5
-          ],
-          "boards": [
-            36,
-            38,
-            38,
-            41
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "9-15",
-          "post_tiebreak_place": "13"
-        },
-        {
-          "name": "Dhiyan Saranraj",
-          "pair_number": 18,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            5.5,
-            10,
-            7,
-            0,
-            2,
-            4
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "B",
-            "W"
-          ],
-          "ops": [
-            7,
-            10,
-            9,
-            12
-          ],
-          "boards": [
-            37,
-            35,
-            34,
-            36
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "9-15",
-          "post_tiebreak_place": "10"
-        },
-        {
-          "name": "Arshanya Arjun",
-          "pair_number": 19,
-          "rating": 0,
-          "rating2": 0,
+          "name": "JIANG, Derrick",
+          "pair_number": 7,
+          "id1": "30187584",
+          "rating": 1733,
+          "rating2": 1564,
+          "exp1": "12/31/2026",
+          "state": "IL",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
             3.5,
             6.5,
-            5,
-            0,
-            2,
-            1
-          ],
-          "results": [
-            "W",
-            "L",
-            "D",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            8,
-            11,
-            21,
-            23
-          ],
-          "boards": [
-            38,
-            36,
-            40,
-            37
-          ],
-          "cumulatives": [
-            1,
-            1,
-            1.5,
-            1.5
-          ],
-          "score": 1.5,
-          "place": "16-18",
-          "post_tiebreak_place": "17"
-        },
-        {
-          "name": "Kaneshka Moorthy",
-          "pair_number": 20,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            2.5,
-            5,
             0,
             0,
             2,
@@ -4699,21 +495,21 @@
             "B"
           ],
           "colors": [
-            "W",
             "B",
+            "W",
             "B",
             "-"
           ],
           "ops": [
-            10,
-            7,
             13,
+            9,
+            10,
             0
           ],
           "boards": [
-            39,
-            40,
-            42,
+            7,
+            5,
+            6,
             0
           ],
           "cumulatives": [
@@ -4723,159 +519,336 @@
             1
           ],
           "score": 1,
-          "place": "19-22",
-          "post_tiebreak_place": "22"
+          "place": "10-13",
+          "post_tiebreak_place": "11"
         },
         {
-          "name": "Rashmitha Ramesh",
-          "pair_number": 21,
-          "rating": 0,
-          "rating2": 0,
+          "name": "GONG, Zhaomingyang",
+          "pair_number": 8,
+          "id1": "30907267",
+          "rating": 1684,
+          "rating2": 1513,
+          "exp1": "01/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            4,
-            7,
-            2.5,
+            6,
+            9,
+            4.5,
             0,
             2,
-            1
+            3
           ],
           "results": [
+            "W",
             "L",
-            "D",
-            "D",
-            "L"
+            "L",
+            "D"
           ],
           "colors": [
+            "W",
+            "W",
             "B",
-            "W",
-            "W",
             "B"
           ],
           "ops": [
-            9,
-            8,
-            19,
-            4
+            1,
+            4,
+            5,
+            9
           ],
           "boards": [
-            40,
-            41,
-            40,
-            40
+            1,
+            2,
+            5,
+            4
           ],
           "cumulatives": [
-            0,
-            0.5,
             1,
-            1
+            1,
+            1,
+            1.5
           ],
-          "score": 1,
-          "place": "19-22",
-          "post_tiebreak_place": "20"
+          "score": 1.5,
+          "place": "9",
+          "post_tiebreak_place": "9"
         },
         {
-          "name": "Mugilan Sundararajan",
-          "pair_number": 22,
-          "rating": 0,
-          "rating2": 0,
+          "name": "GONG, Zhaoqijun",
+          "pair_number": 9,
+          "id1": "30864300",
+          "rating": 1608,
+          "rating2": 1354,
+          "exp1": "01/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            2.5,
+            3,
+            7.5,
             5.5,
-            2,
             0,
             2,
             2.5
           ],
           "results": [
+            "D",
+            "W",
             "L",
-            "L",
-            "B",
-            "W"
+            "D"
           ],
           "colors": [
+            "W",
             "B",
             "B",
-            "-",
             "W"
           ],
           "ops": [
-            11,
-            12,
-            0,
+            3,
+            7,
+            6,
             8
           ],
           "boards": [
-            42,
-            42,
+            3,
+            5,
+            2,
+            4
+          ],
+          "cumulatives": [
+            0.5,
+            1.5,
+            1.5,
+            2
+          ],
+          "score": 2,
+          "place": "5-8",
+          "post_tiebreak_place": "7"
+        },
+        {
+          "name": "HAAKONSTAD, Olaf",
+          "pair_number": 10,
+          "id1": "12406916",
+          "rating": 1600,
+          "rating2": 1500,
+          "exp1": "04/30/2027",
+          "state": "MI",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "byes": "4z",
+          "tiebreaks": [
+            1.5,
+            4.5,
+            2,
             0,
-            42
+            1,
+            1
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "U"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "-"
+          ],
+          "ops": [
+            4,
+            11,
+            7,
+            0
+          ],
+          "boards": [
+            4,
+            6,
+            6,
+            0
           ],
           "cumulatives": [
             0,
             0,
             1,
+            1
+          ],
+          "score": 1,
+          "place": "10-13",
+          "post_tiebreak_place": "13"
+        },
+        {
+          "name": "WEIDIG, Garrett Spencer",
+          "pair_number": 11,
+          "id1": "30630578",
+          "rating": 1581,
+          "rating2": 1544,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5,
+            7,
+            3,
+            0,
+            2,
+            1.5
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            5,
+            10,
+            1,
+            12
+          ],
+          "boards": [
+            5,
+            6,
+            3,
+            5
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "10-13",
+          "post_tiebreak_place": "10"
+        },
+        {
+          "name": "SHAJI, Madhav",
+          "pair_number": 12,
+          "id1": "32215606",
+          "rating": 1522,
+          "rating2": 1345,
+          "exp1": "01/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3.5,
+            7.5,
+            3,
+            0,
+            2,
+            3
+          ],
+          "results": [
+            "L",
+            "B",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "-",
+            "W",
+            "B"
+          ],
+          "ops": [
+            6,
+            0,
+            2,
+            11
+          ],
+          "boards": [
+            6,
+            0,
+            4,
+            5
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
             2
           ],
           "score": 2,
-          "place": "9-15",
-          "post_tiebreak_place": "15"
+          "place": "5-8",
+          "post_tiebreak_place": "6"
         },
         {
-          "name": "Sheshanand Balaji",
-          "pair_number": 23,
+          "name": "SASIDHARAN, Kishoredev",
+          "pair_number": 13,
+          "id1": "32379490",
           "rating": 0,
           "rating2": 0,
+          "exp1": "08/31/2027",
+          "state": "MI",
+          "federation": "IND",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            6.5,
-            8,
-            7,
+            9,
+            9.5,
+            9,
             0,
             2,
             6
           ],
           "results": [
             "W",
-            "L",
             "W",
-            "W"
+            "W",
+            "L"
           ],
           "colors": [
             "W",
             "B",
-            "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            12,
-            3,
-            10,
-            19
+            7,
+            5,
+            4,
+            6
           ],
           "boards": [
-            44,
-            37,
-            39,
-            37
+            7,
+            3,
+            1,
+            1
           ],
           "cumulatives": [
             1,
-            1,
             2,
+            3,
             3
           ],
           "score": 3,
-          "place": "3-6",
-          "post_tiebreak_place": "5"
+          "place": "2-4",
+          "post_tiebreak_place": "2"
         }
       ],
       "clubs": [
       ]
     },
     {
-      "section": "Unrated K-12",
+      "section": "U1400",
       "rounds_paired": 4,
       "rounds_played": 4,
       "final_round": true,
@@ -4895,43 +868,84 @@
       "pendingPrizes": [
       ],
       "standings": [
-        6,
-        5,
-        9,
-        7,
         2,
-        4,
         1,
-        11,
-        10,
+        13,
+        16,
+        15,
         8,
-        3
+        3,
+        9,
+        14,
+        6,
+        11,
+        21,
+        20,
+        10,
+        17,
+        5,
+        4,
+        12,
+        7,
+        22,
+        19,
+        18
       ],
       "pairings": [
         {
-          "white": 4,
-          "black": 6,
-          "board": 44
+          "white": 2,
+          "black": 1,
+          "board": 8
         },
         {
-          "white": 2,
-          "black": 9,
-          "board": 45
+          "white": 13,
+          "black": 6,
+          "board": 9
+        },
+        {
+          "white": 14,
+          "black": 8,
+          "board": 10
+        },
+        {
+          "white": 16,
+          "black": 10,
+          "board": 11
+        },
+        {
+          "white": 11,
+          "black": 15,
+          "board": 12
+        },
+        {
+          "white": 3,
+          "black": 5,
+          "board": 13
+        },
+        {
+          "white": 4,
+          "black": 20,
+          "board": 14
         },
         {
           "white": 7,
-          "black": 5,
-          "board": 46
+          "black": 17,
+          "board": 15
         },
         {
-          "white": 1,
-          "black": 11,
-          "board": 47
+          "white": 9,
+          "black": 22,
+          "board": 16
         },
         {
-          "white": 10,
-          "black": 8,
-          "board": 48
+          "white": 12,
+          "black": 21,
+          "board": 17
+        },
+        {
+          "white": 18,
+          "black": 19,
+          "board": 18
         }
       ],
       "tiebreaks": [
@@ -4952,216 +966,30 @@
       ],
       "players": [
         {
-          "name": "Balaadithyan Muthuvalayudam",
+          "name": "DAI, Ethan",
           "pair_number": 1,
-          "rating": 0,
-          "rating2": 0,
+          "id1": "32332225",
+          "rating": 1272,
+          "rating2": 1064,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            3.5,
-            6.5,
-            4,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            7,
-            8,
-            5,
-            11
-          ],
-          "boards": [
-            46,
-            49,
-            46,
-            47
-          ],
-          "cumulatives": [
-            0,
-            1,
-            1,
-            2
-          ],
-          "score": 2,
-          "place": "4-9",
-          "post_tiebreak_place": "7"
-        },
-        {
-          "name": "Jashwin",
-          "pair_number": 2,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            5,
             9,
-            7,
-            0,
-            2,
-            2
-          ],
-          "results": [
-            "W",
-            "W",
-            "L",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            8,
-            7,
-            6,
-            9
-          ],
-          "boards": [
-            47,
-            46,
-            44,
-            45
-          ],
-          "cumulatives": [
-            1,
-            2,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "4-9",
-          "post_tiebreak_place": "5"
-        },
-        {
-          "name": "Prathyun Nataraja",
-          "pair_number": 3,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            2,
-            5,
-            0,
-            0,
-            1,
-            0
-          ],
-          "results": [
-            "L",
-            "L",
-            "U",
-            "U"
-          ],
-          "colors": [
-            "W",
-            "B",
-            "-",
-            "-"
-          ],
-          "ops": [
-            9,
-            4,
-            0,
-            0
-          ],
-          "boards": [
-            49,
-            50,
-            0,
-            0
-          ],
-          "cumulatives": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "score": 0,
-          "place": "10-11",
-          "post_tiebreak_place": "11"
-        },
-        {
-          "name": "Harsanth Viswa Govindaraju",
-          "pair_number": 4,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            4.5,
-            9.5,
-            5,
-            0,
-            2,
-            3
-          ],
-          "results": [
-            "L",
-            "W",
-            "W",
-            "L"
-          ],
-          "colors": [
-            "B",
-            "W",
-            "B",
-            "W"
-          ],
-          "ops": [
-            5,
-            3,
             10,
-            6
-          ],
-          "boards": [
-            50,
-            50,
-            47,
-            44
-          ],
-          "cumulatives": [
-            0,
-            1,
-            2,
-            2
-          ],
-          "score": 2,
-          "place": "4-9",
-          "post_tiebreak_place": "6"
-        },
-        {
-          "name": "ASHWIN Ananth",
-          "pair_number": 5,
-          "rating": 0,
-          "rating2": 0,
-          "class": " ",
-          "tiebreaks": [
-            7,
             9,
-            7,
             0,
             2,
             6
           ],
           "results": [
             "W",
-            "L",
             "W",
-            "W"
+            "W",
+            "L"
           ],
           "colors": [
             "W",
@@ -5170,40 +998,44 @@
             "B"
           ],
           "ops": [
-            4,
+            12,
             9,
-            1,
-            7
+            16,
+            2
           ],
           "boards": [
-            50,
-            47,
-            46,
-            46
+            8,
+            8,
+            8,
+            8
           ],
           "cumulatives": [
             1,
-            1,
             2,
+            3,
             3
           ],
           "score": 3,
-          "place": "2-3",
+          "place": "2-6",
           "post_tiebreak_place": "2"
         },
         {
-          "name": "SHANMUGA, Aarya",
-          "pair_number": 6,
-          "rating": 0,
-          "rating2": 0,
+          "name": "SULE, Avneesh Anupam",
+          "pair_number": 2,
+          "id1": "30451451",
+          "rating": 1230,
+          "rating2": 1131,
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            5.5,
-            7,
+            9,
+            11,
             10,
             0,
             2,
-            8
+            11
           ],
           "results": [
             "W",
@@ -5214,20 +1046,20 @@
           "colors": [
             "B",
             "W",
-            "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
+            13,
             11,
-            10,
-            2,
-            4
+            15,
+            1
           ],
           "boards": [
-            52,
-            48,
-            44,
-            44
+            9,
+            9,
+            9,
+            8
           ],
           "cumulatives": [
             1,
@@ -5240,18 +1072,450 @@
           "post_tiebreak_place": "1"
         },
         {
-          "name": "Dipin Banka",
+          "name": "YADAV, Ved",
+          "pair_number": 3,
+          "id1": "32282637",
+          "rating": 1223,
+          "rating2": 1044,
+          "exp1": "02/28/2027",
+          "state": "MI",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            6,
+            7.5,
+            5,
+            0,
+            2,
+            4.5
+          ],
+          "results": [
+            "L",
+            "W",
+            "D",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            14,
+            21,
+            6,
+            5
+          ],
+          "boards": [
+            10,
+            13,
+            10,
+            13
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1.5,
+            2.5
+          ],
+          "score": 2.5,
+          "place": "7",
+          "post_tiebreak_place": "7"
+        },
+        {
+          "name": "HILLAKER, Daniel",
+          "pair_number": 4,
+          "id1": "12824547",
+          "rating": 1213,
+          "rating2": 1018,
+          "exp1": "06/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            6,
+            9,
+            3,
+            0,
+            2,
+            2
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            15,
+            17,
+            10,
+            20
+          ],
+          "boards": [
+            11,
+            14,
+            12,
+            14
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "17-21",
+          "post_tiebreak_place": "17"
+        },
+        {
+          "name": "KURUDUMALE, Yashwin Srinivasa",
+          "pair_number": 5,
+          "id1": "31916152",
+          "rating": 1199,
+          "rating2": 1102,
+          "exp1": "10/31/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4.5,
+            7.5,
+            4,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "W",
+            "D",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            16,
+            18,
+            14,
+            3
+          ],
+          "boards": [
+            12,
+            15,
+            11,
+            13
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1.5,
+            1.5
+          ],
+          "score": 1.5,
+          "place": "16",
+          "post_tiebreak_place": "16"
+        },
+        {
+          "name": "SINGH, Arjun",
+          "pair_number": 6,
+          "id1": "32320964",
+          "rating": 1174,
+          "rating2": 943,
+          "exp1": "02/29/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4.5,
+            7.5,
+            6.5,
+            0,
+            2,
+            2.25
+          ],
+          "results": [
+            "W",
+            "D",
+            "D",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            18,
+            14,
+            3,
+            13
+          ],
+          "boards": [
+            14,
+            10,
+            10,
+            9
+          ],
+          "cumulatives": [
+            1,
+            1.5,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "8-15",
+          "post_tiebreak_place": "10"
+        },
+        {
+          "name": "HOERLEIN, Benjamin",
           "pair_number": 7,
-          "rating": 0,
-          "rating2": 0,
+          "id1": "32316237",
+          "rating": 1077,
+          "rating2": 1021,
+          "exp1": "02/28/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
             5,
-            10,
-            6,
+            8,
+            4,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "W",
+            "L",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            19,
+            15,
+            11,
+            17
+          ],
+          "boards": [
+            15,
+            11,
+            13,
+            15
+          ],
+          "cumulatives": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "17-21",
+          "post_tiebreak_place": "19"
+        },
+        {
+          "name": "PILLAI, Arya",
+          "pair_number": 8,
+          "id1": "32062433",
+          "rating": 1039,
+          "rating2": 680,
+          "exp1": "10/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            7,
+            8,
+            7,
+            0,
+            2,
+            5
+          ],
+          "results": [
+            "W",
+            "L",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            20,
+            16,
+            12,
+            14
+          ],
+          "boards": [
+            16,
+            12,
+            14,
+            10
+          ],
+          "cumulatives": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "2-6",
+          "post_tiebreak_place": "6"
+        },
+        {
+          "name": "BURDZINSKI, Jan Raymond",
+          "pair_number": 9,
+          "id1": "12583552",
+          "rating": 998,
+          "rating2": 868,
+          "exp1": "05/31/2027",
+          "state": "MI",
+          "federation": "USA",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5,
+            9,
+            5,
+            0,
+            2,
+            3
+          ],
+          "results": [
+            "W",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            17,
+            1,
+            13,
+            22
+          ],
+          "boards": [
+            17,
+            8,
+            15,
+            16
+          ],
+          "cumulatives": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "8-15",
+          "post_tiebreak_place": "8"
+        },
+        {
+          "name": "SUMESH, Isabella Cecily",
+          "pair_number": 10,
+          "id1": "31929572",
+          "rating": 984,
+          "rating2": 915,
+          "exp1": "05/31/2028",
+          "team": "SUMESH",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3,
+            7,
+            5,
+            0,
+            2,
+            2
+          ],
+          "results": [
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            21,
+            19,
+            4,
+            16
+          ],
+          "boards": [
+            18,
+            16,
+            12,
+            11
+          ],
+          "cumulatives": [
             0,
             1,
-            5
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "8-15",
+          "post_tiebreak_place": "14"
+        },
+        {
+          "name": "JIMENEZ, Iker",
+          "pair_number": 11,
+          "id1": "31550774",
+          "rating": 974,
+          "rating2": 940,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            9,
+            6,
+            0,
+            2,
+            2
           ],
           "results": [
             "W",
@@ -5260,22 +1524,22 @@
             "L"
           ],
           "colors": [
-            "W",
+            "B",
             "B",
             "W",
             "W"
           ],
           "ops": [
-            1,
+            22,
             2,
-            9,
-            5
+            7,
+            15
           ],
           "boards": [
-            46,
-            46,
-            45,
-            46
+            19,
+            9,
+            13,
+            12
           ],
           "cumulatives": [
             1,
@@ -5284,18 +1548,343 @@
             2
           ],
           "score": 2,
-          "place": "4-9",
+          "place": "8-15",
+          "post_tiebreak_place": "11"
+        },
+        {
+          "name": "DONNELLY, Erin Andrew",
+          "pair_number": 12,
+          "id1": "33242118",
+          "rating": 935,
+          "rating2": 0,
+          "exp1": "08/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            6,
+            9,
+            3,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            1,
+            22,
+            8,
+            21
+          ],
+          "boards": [
+            8,
+            17,
+            14,
+            17
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "17-21",
+          "post_tiebreak_place": "18"
+        },
+        {
+          "name": "METTELA, Sambasiva Rao",
+          "pair_number": 13,
+          "id1": "33252718",
+          "rating": 913,
+          "rating2": 775,
+          "exp1": "09/30/2028",
+          "state": "MI",
+          "federation": "IND",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            8,
+            10,
+            6,
+            0,
+            1,
+            6
+          ],
+          "results": [
+            "L",
+            "W",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "W"
+          ],
+          "ops": [
+            2,
+            20,
+            9,
+            6
+          ],
+          "boards": [
+            9,
+            18,
+            15,
+            9
+          ],
+          "cumulatives": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "2-6",
+          "post_tiebreak_place": "3"
+        },
+        {
+          "name": "SOTELO, Salvador",
+          "pair_number": 14,
+          "id1": "32576291",
+          "rating": 910,
+          "rating2": 856,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4.5,
+            9,
+            6.5,
+            0,
+            2,
+            4.25
+          ],
+          "results": [
+            "W",
+            "D",
+            "D",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            3,
+            6,
+            5,
+            8
+          ],
+          "boards": [
+            10,
+            10,
+            11,
+            10
+          ],
+          "cumulatives": [
+            1,
+            1.5,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "8-15",
+          "post_tiebreak_place": "9"
+        },
+        {
+          "name": "LENTINE, Charlie",
+          "pair_number": 15,
+          "id1": "33213403",
+          "rating": 881,
+          "rating2": 859,
+          "exp1": "08/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            7,
+            8,
+            8,
+            0,
+            2,
+            4
+          ],
+          "results": [
+            "W",
+            "W",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            4,
+            7,
+            2,
+            11
+          ],
+          "boards": [
+            11,
+            11,
+            9,
+            12
+          ],
+          "cumulatives": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "2-6",
+          "post_tiebreak_place": "5"
+        },
+        {
+          "name": "ZHANG, Joseph",
+          "pair_number": 16,
+          "id1": "33124943",
+          "rating": 843,
+          "rating2": 780,
+          "exp1": "05/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            8,
+            9.5,
+            8,
+            0,
+            2,
+            6.5
+          ],
+          "results": [
+            "W",
+            "W",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            5,
+            8,
+            1,
+            10
+          ],
+          "boards": [
+            12,
+            12,
+            8,
+            11
+          ],
+          "cumulatives": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "2-6",
           "post_tiebreak_place": "4"
         },
         {
-          "name": "Nives Manikandan",
-          "pair_number": 8,
-          "rating": 0,
-          "rating2": 0,
+          "name": "TIME, Milo",
+          "pair_number": 17,
+          "id1": "32299324",
+          "rating": 843,
+          "rating2": 808,
+          "exp1": "02/28/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            5,
-            7,
+            3,
+            6,
+            3,
+            0,
+            2,
+            3
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            9,
+            4,
+            21,
+            7
+          ],
+          "boards": [
+            17,
+            14,
+            16,
+            15
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "8-15",
+          "post_tiebreak_place": "15"
+        },
+        {
+          "name": "SUMESH, Immanuel Abraham",
+          "pair_number": 18,
+          "id1": "32496247",
+          "rating": 836,
+          "rating2": 778,
+          "exp1": "07/31/2027",
+          "team": "SUMESH",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4.5,
+            6.5,
             0,
             0,
             2,
@@ -5304,6 +1893,530 @@
           "results": [
             "L",
             "L",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            6,
+            5,
+            20,
+            19
+          ],
+          "boards": [
+            14,
+            15,
+            17,
+            18
+          ],
+          "cumulatives": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "score": 0,
+          "place": "22",
+          "post_tiebreak_place": "22"
+        },
+        {
+          "name": "GALLOWAY, Tristan",
+          "pair_number": 19,
+          "id1": "31566804",
+          "rating": 834,
+          "rating2": 785,
+          "exp1": "02/28/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            2,
+            4,
+            1,
+            0,
+            2,
+            0
+          ],
+          "results": [
+            "L",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            7,
+            10,
+            22,
+            18
+          ],
+          "boards": [
+            15,
+            16,
+            18,
+            18
+          ],
+          "cumulatives": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "score": 1,
+          "place": "17-21",
+          "post_tiebreak_place": "21"
+        },
+        {
+          "name": "LIAN, Peter",
+          "pair_number": 20,
+          "id1": "32338161",
+          "rating": 828,
+          "rating2": 756,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            7,
+            3,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            8,
+            13,
+            18,
+            4
+          ],
+          "boards": [
+            16,
+            18,
+            17,
+            14
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "8-15",
+          "post_tiebreak_place": "13"
+        },
+        {
+          "name": "GARCIA, Addison",
+          "pair_number": 21,
+          "id1": "32576361",
+          "rating": 793,
+          "rating2": 752,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            7.5,
+            5,
+            0,
+            3,
+            3
+          ],
+          "results": [
+            "W",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            10,
+            3,
+            17,
+            12
+          ],
+          "boards": [
+            18,
+            13,
+            16,
+            17
+          ],
+          "cumulatives": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "8-15",
+          "post_tiebreak_place": "12"
+        },
+        {
+          "name": "ABRAHAM, Sumesh",
+          "pair_number": 22,
+          "id1": "32455229",
+          "rating": 606,
+          "rating2": 553,
+          "exp1": "06/30/2027",
+          "team": "SUMESH",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            6,
+            2,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            11,
+            12,
+            19,
+            9
+          ],
+          "boards": [
+            19,
+            17,
+            18,
+            16
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "17-21",
+          "post_tiebreak_place": "20"
+        }
+      ],
+      "teams": [
+        {
+          "code": "SUMESH",
+          "team": "SUMESH",
+          "rating": "984.0",
+          "score": 2,
+          "team_tiebreaks": [
+            "3",
+            "7",
+            "5",
+            "0",
+            "2",
+            "2"
+          ],
+          "members": [
+            {
+              "pair_number": 10,
+              "name": "SUMESH, Isabella Cecily",
+              "rating": 984,
+              "score": 2
+            },
+            {
+              "pair_number": 18,
+              "name": "SUMESH, Immanuel Abraham",
+              "rating": 836,
+              "score": 0
+            },
+            {
+              "pair_number": 22,
+              "name": "ABRAHAM, Sumesh",
+              "rating": 606,
+              "score": 1
+            }
+          ]
+        }
+      ],
+      "clubs": [
+      ]
+    },
+    {
+      "section": "U800",
+      "rounds_paired": 4,
+      "rounds_played": 4,
+      "final_round": true,
+      "reportStatus": {
+        "kind": "final",
+        "roundsPlayed": 4,
+        "finalRound": 4,
+        "gamesRemaining": 0,
+        "prizesClinched": 0,
+        "prizesPending": 0,
+        "bannerText": "FINAL RESULTS",
+        "warnings": [
+        ]
+      },
+      "prizeAwards": [
+      ],
+      "pendingPrizes": [
+      ],
+      "standings": [
+        6,
+        10,
+        4,
+        32,
+        8,
+        21,
+        30,
+        5,
+        13,
+        34,
+        9,
+        2,
+        17,
+        3,
+        16,
+        20,
+        1,
+        23,
+        7,
+        11,
+        18,
+        33,
+        19,
+        27,
+        12,
+        24,
+        22,
+        25,
+        31,
+        14,
+        29,
+        28,
+        26,
+        15
+      ],
+      "pairings": [
+        {
+          "white": 10,
+          "black": 4,
+          "board": 20
+        },
+        {
+          "white": 6,
+          "black": 21,
+          "board": 21
+        },
+        {
+          "white": 32,
+          "black": 2,
+          "board": 22
+        },
+        {
+          "white": 3,
+          "black": 13,
+          "board": 23
+        },
+        {
+          "white": 5,
+          "black": 20,
+          "board": 24
+        },
+        {
+          "white": 8,
+          "black": 17,
+          "board": 25
+        },
+        {
+          "white": 11,
+          "black": 30,
+          "board": 26
+        },
+        {
+          "white": 9,
+          "black": 23,
+          "board": 27
+        },
+        {
+          "white": 19,
+          "black": 34,
+          "board": 28
+        },
+        {
+          "white": 27,
+          "black": 1,
+          "board": 29
+        },
+        {
+          "white": 7,
+          "black": 24,
+          "board": 30
+        },
+        {
+          "white": 25,
+          "black": 16,
+          "board": 31
+        },
+        {
+          "white": 31,
+          "black": 18,
+          "board": 32
+        },
+        {
+          "white": 33,
+          "black": 22,
+          "board": 33
+        },
+        {
+          "white": 15,
+          "black": 12,
+          "board": 34
+        },
+        {
+          "white": 28,
+          "black": 26,
+          "board": 35
+        },
+        {
+          "white": 29,
+          "black": 0,
+          "board": 0
+        },
+        {
+          "white": 14,
+          "black": 0,
+          "board": 0
+        }
+      ],
+      "tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
+      ],
+      "team_tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
+      ],
+      "players": [
+        {
+          "name": "YADAV, Ayansh",
+          "pair_number": 1,
+          "id1": "32282621",
+          "rating": 808,
+          "rating2": 748,
+          "exp1": "02/28/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3.5,
+            8.5,
+            5,
+            0,
+            3,
+            3
+          ],
+          "results": [
+            "W",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            19,
+            10,
+            17,
+            27
+          ],
+          "boards": [
+            20,
+            20,
+            25,
+            29
+          ],
+          "cumulatives": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "17"
+        },
+        {
+          "name": "SATHISH, Dhanvanth",
+          "pair_number": 2,
+          "id1": "32885062",
+          "rating": 807,
+          "rating2": 777,
+          "exp1": "02/28/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5.5,
+            11.5,
+            7,
+            0,
+            2,
+            4
+          ],
+          "results": [
+            "W",
+            "W",
             "L",
             "L"
           ],
@@ -5314,39 +2427,150 @@
             "B"
           ],
           "ops": [
-            2,
-            1,
+            20,
             11,
-            10
+            6,
+            32
           ],
           "boards": [
-            47,
-            49,
-            48,
-            48
+            21,
+            21,
+            20,
+            22
+          ],
+          "cumulatives": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "12"
+        },
+        {
+          "name": "GARCIA, Aiden",
+          "pair_number": 3,
+          "id1": "32576340",
+          "rating": 778,
+          "rating2": 735,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5,
+            9.5,
+            5,
+            0,
+            2,
+            3.5
+          ],
+          "results": [
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            21,
+            12,
+            18,
+            13
+          ],
+          "boards": [
+            22,
+            28,
+            26,
+            23
           ],
           "cumulatives": [
             0,
-            0,
-            0,
-            0
+            1,
+            2,
+            2
           ],
-          "score": 0,
-          "place": "10-11",
-          "post_tiebreak_place": "10"
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "14"
         },
         {
-          "name": "Varshith Irujolla",
-          "pair_number": 9,
-          "rating": 0,
-          "rating2": 0,
+          "name": "DACHARAJU, Anika",
+          "pair_number": 4,
+          "id1": "32299479",
+          "rating": 759,
+          "rating2": 729,
+          "exp1": "03/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            7,
             8,
+            9,
+            9.5,
+            0,
+            2,
+            7.25
+          ],
+          "results": [
+            "W",
+            "W",
+            "W",
+            "D"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            22,
+            14,
             8,
+            10
+          ],
+          "boards": [
+            23,
+            22,
+            21,
+            20
+          ],
+          "cumulatives": [
             1,
+            2,
             3,
+            3.5
+          ],
+          "score": 3.5,
+          "place": "2-4",
+          "post_tiebreak_place": "3"
+        },
+        {
+          "name": "SHAIK, Mohammad Kashif",
+          "pair_number": 5,
+          "id1": "33108081",
+          "rating": 759,
+          "rating2": 729,
+          "exp1": "04/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            7.5,
+            9.5,
+            8,
+            0,
+            2,
             6
           ],
           "results": [
@@ -5359,19 +2583,19 @@
             "B",
             "W",
             "B",
-            "B"
+            "W"
           ],
           "ops": [
-            3,
-            5,
-            7,
-            2
+            23,
+            17,
+            10,
+            20
           ],
           "boards": [
-            49,
-            47,
-            45,
-            45
+            24,
+            23,
+            22,
+            24
           ],
           "cumulatives": [
             1,
@@ -5380,28 +2604,511 @@
             3
           ],
           "score": 3,
-          "place": "2-3",
-          "post_tiebreak_place": "3"
+          "place": "5-9",
+          "post_tiebreak_place": "8"
         },
         {
-          "name": "Michael Pounds",
-          "pair_number": 10,
-          "rating": 0,
-          "rating2": 0,
+          "name": "DEVISETTI, Nishant",
+          "pair_number": 6,
+          "id1": "32603000",
+          "rating": 758,
+          "rating2": 732,
+          "exp1": "10/31/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            2,
-            6,
-            4,
+            7,
+            8,
+            10,
             0,
+            2,
+            8
+          ],
+          "results": [
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            24,
+            16,
+            2,
+            21
+          ],
+          "boards": [
+            25,
+            24,
+            20,
+            21
+          ],
+          "cumulatives": [
             1,
+            2,
+            3,
+            4
+          ],
+          "score": 4,
+          "place": "1",
+          "post_tiebreak_place": "1"
+        },
+        {
+          "name": "KRISHNAKUMAR, Sanjay",
+          "pair_number": 7,
+          "id1": "30421767",
+          "rating": 752,
+          "rating2": 717,
+          "exp1": "04/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3,
+            7,
+            5,
+            0,
+            2,
             2
           ],
           "results": [
-            "B",
+            "W",
             "L",
             "L",
             "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            25,
+            21,
+            20,
+            24
+          ],
+          "boards": [
+            26,
+            25,
+            27,
+            30
+          ],
+          "cumulatives": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "19"
+        },
+        {
+          "name": "DE ALWIS, Kaushi Yashodha Adambarage",
+          "pair_number": 8,
+          "id1": "32586189",
+          "rating": 751,
+          "rating2": 709,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            8.5,
+            9,
+            8,
+            0,
+            2,
+            6
+          ],
+          "results": [
+            "W",
+            "W",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            29,
+            30,
+            4,
+            17
+          ],
+          "boards": [
+            27,
+            26,
+            21,
+            25
+          ],
+          "cumulatives": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "5-9",
+          "post_tiebreak_place": "5"
+        },
+        {
+          "name": "KANUTRI, Deepak",
+          "pair_number": 9,
+          "id1": "31497395",
+          "rating": 727,
+          "rating2": 702,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            7.5,
+            7.5,
+            5.5,
+            0.5,
+            1,
+            5.75
+          ],
+          "results": [
+            "B",
+            "D",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "-",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            0,
+            34,
+            21,
+            23
+          ],
+          "boards": [
+            0,
+            27,
+            23,
+            27
+          ],
+          "cumulatives": [
+            1,
+            1.5,
+            1.5,
+            2.5
+          ],
+          "score": 2.5,
+          "place": "10-11",
+          "post_tiebreak_place": "11"
+        },
+        {
+          "name": "ROJO, Deion",
+          "pair_number": 10,
+          "id1": "32576230",
+          "rating": 719,
+          "rating2": 688,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            8.5,
+            10,
+            9.5,
+            0,
+            1,
+            8.25
+          ],
+          "results": [
+            "W",
+            "W",
+            "W",
+            "D"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "W"
+          ],
+          "ops": [
+            27,
+            1,
+            5,
+            4
+          ],
+          "boards": [
+            29,
+            20,
+            22,
+            20
+          ],
+          "cumulatives": [
+            1,
+            2,
+            3,
+            3.5
+          ],
+          "score": 3.5,
+          "place": "2-4",
+          "post_tiebreak_place": "2"
+        },
+        {
+          "name": "WANG, Chris",
+          "pair_number": 11,
+          "id1": "32117122",
+          "rating": 698,
+          "rating2": 672,
+          "exp1": "10/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3,
+            6.5,
+            6,
+            0,
+            2,
+            1.5
+          ],
+          "results": [
+            "W",
+            "L",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            28,
+            2,
+            22,
+            30
+          ],
+          "boards": [
+            30,
+            21,
+            28,
+            26
+          ],
+          "cumulatives": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "20"
+        },
+        {
+          "name": "BARUA, Dhruv",
+          "pair_number": 12,
+          "id1": "32027435",
+          "rating": 666,
+          "rating2": 623,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            7.5,
+            3,
+            0,
+            2,
+            2.25
+          ],
+          "results": [
+            "D",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            32,
+            3,
+            19,
+            15
+          ],
+          "boards": [
+            37,
+            28,
+            32,
+            34
+          ],
+          "cumulatives": [
+            0.5,
+            0.5,
+            0.5,
+            1.5
+          ],
+          "score": 1.5,
+          "place": "23-25",
+          "post_tiebreak_place": "25"
+        },
+        {
+          "name": "SINGH, Mudit",
+          "pair_number": 13,
+          "id1": "32695960",
+          "rating": 643,
+          "rating2": 618,
+          "exp1": "11/30/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            6,
+            7,
+            6,
+            0,
+            3,
+            4
+          ],
+          "results": [
+            "L",
+            "W",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            30,
+            25,
+            24,
+            3
+          ],
+          "boards": [
+            32,
+            30,
+            29,
+            23
+          ],
+          "cumulatives": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "5-9",
+          "post_tiebreak_place": "9"
+        },
+        {
+          "name": "SUNDARA RAJAN, Iniya",
+          "pair_number": 14,
+          "id1": "32198515",
+          "rating": 628,
+          "rating2": 589,
+          "exp1": "12/31/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "byes": "4z",
+          "tiebreaks": [
+            3,
+            6.5,
+            4,
+            0,
+            1,
+            1
+          ],
+          "results": [
+            "W",
+            "L",
+            "L",
+            "U"
+          ],
+          "colors": [
+            "W",
+            "W",
+            "B",
+            "-"
+          ],
+          "ops": [
+            31,
+            4,
+            23,
+            0
+          ],
+          "boards": [
+            33,
+            22,
+            30,
+            0
+          ],
+          "cumulatives": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "26-31",
+          "post_tiebreak_place": "30"
+        },
+        {
+          "name": "BALAJI NAGA, Sashireghaa",
+          "pair_number": 15,
+          "id1": "33201814",
+          "rating": 610,
+          "rating2": 592,
+          "exp1": "07/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3,
+            6.5,
+            1.5,
+            0,
+            1,
+            0.25
+          ],
+          "results": [
+            "H",
+            "L",
+            "L",
+            "L"
           ],
           "colors": [
             "-",
@@ -5411,15 +3118,68 @@
           ],
           "ops": [
             0,
-            6,
-            4,
-            8
+            32,
+            27,
+            12
           ],
           "boards": [
             0,
-            48,
-            47,
-            48
+            29,
+            33,
+            34
+          ],
+          "cumulatives": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "score": 0.5,
+          "place": "32-34",
+          "post_tiebreak_place": "34"
+        },
+        {
+          "name": "CHOPADE, Shantanu Sagar",
+          "pair_number": 16,
+          "id1": "33193408",
+          "rating": 592,
+          "rating2": 583,
+          "exp1": "07/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            8.5,
+            5,
+            0,
+            2,
+            1.5
+          ],
+          "results": [
+            "W",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            26,
+            6,
+            30,
+            25
+          ],
+          "boards": [
+            28,
+            24,
+            31,
+            31
           ],
           "cumulatives": [
             1,
@@ -5428,46 +3188,210 @@
             2
           ],
           "score": 2,
-          "place": "4-9",
-          "post_tiebreak_place": "9"
+          "place": "12-22",
+          "post_tiebreak_place": "15"
         },
         {
-          "name": "Ram Mithun Ramesh",
-          "pair_number": 11,
-          "rating": 0,
-          "rating2": 0,
+          "name": "GAWALAPU, Raj Alexander",
+          "pair_number": 17,
+          "id1": "32687206",
+          "rating": 592,
+          "rating2": 580,
+          "exp1": "11/30/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
           "class": " ",
           "tiebreaks": [
-            2,
+            5,
+            10,
             6,
-            4,
             0,
             2,
-            2
+            4
           ],
           "results": [
+            "W",
             "L",
-            "B",
             "W",
             "L"
           ],
           "colors": [
             "W",
-            "-",
             "B",
+            "W",
             "B"
           ],
           "ops": [
-            6,
-            0,
-            8,
-            1
+            33,
+            5,
+            1,
+            8
           ],
           "boards": [
-            52,
+            35,
+            23,
+            25,
+            25
+          ],
+          "cumulatives": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "13"
+        },
+        {
+          "name": "ROZARIO, Abdiel M",
+          "pair_number": 18,
+          "id1": "32950258",
+          "rating": 575,
+          "rating2": 546,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3,
+            6,
+            4,
             0,
-            48,
-            47
+            2,
+            1.5
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            34,
+            26,
+            3,
+            31
+          ],
+          "boards": [
+            36,
+            31,
+            26,
+            32
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "21"
+        },
+        {
+          "name": "SINGH, Agastya",
+          "pair_number": 19,
+          "id1": "32843031",
+          "rating": 523,
+          "rating2": 512,
+          "exp1": "01/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5,
+            7.5,
+            3.5,
+            0,
+            2,
+            2.25
+          ],
+          "results": [
+            "L",
+            "D",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            1,
+            27,
+            12,
+            34
+          ],
+          "boards": [
+            20,
+            32,
+            32,
+            28
+          ],
+          "cumulatives": [
+            0,
+            0.5,
+            1.5,
+            1.5
+          ],
+          "score": 1.5,
+          "place": "23-25",
+          "post_tiebreak_place": "23"
+        },
+        {
+          "name": "PATEL, Arav",
+          "pair_number": 20,
+          "id1": "32617192",
+          "rating": 482,
+          "rating2": 461,
+          "exp1": "10/31/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            7.5,
+            5,
+            0,
+            2,
+            2.5
+          ],
+          "results": [
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            2,
+            28,
+            7,
+            5
+          ],
+          "boards": [
+            21,
+            33,
+            27,
+            24
           ],
           "cumulatives": [
             0,
@@ -5476,8 +3400,1704 @@
             2
           ],
           "score": 2,
-          "place": "4-9",
+          "place": "12-22",
+          "post_tiebreak_place": "16"
+        },
+        {
+          "name": "BODIS, Mitchell Irving",
+          "pair_number": 21,
+          "id1": "32133107",
+          "rating": 456,
+          "rating2": 434,
+          "exp1": "11/30/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            8,
+            10,
+            9,
+            0,
+            2,
+            6.5
+          ],
+          "results": [
+            "W",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            3,
+            7,
+            9,
+            6
+          ],
+          "boards": [
+            22,
+            25,
+            23,
+            21
+          ],
+          "cumulatives": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "score": 3,
+          "place": "5-9",
+          "post_tiebreak_place": "6"
+        },
+        {
+          "name": "LONG, Henri Zimo",
+          "pair_number": 22,
+          "id1": "32603014",
+          "rating": 444,
+          "rating2": 430,
+          "exp1": "10/31/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4.5,
+            8,
+            3,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            4,
+            29,
+            11,
+            33
+          ],
+          "boards": [
+            23,
+            34,
+            28,
+            33
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "26-31",
+          "post_tiebreak_place": "27"
+        },
+        {
+          "name": "COOPER, Aiden Brian-Robert",
+          "pair_number": 23,
+          "id1": "33049091",
+          "rating": 349,
+          "rating2": 284,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3.5,
+            7.5,
+            5,
+            0,
+            2,
+            2.5
+          ],
+          "results": [
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            5,
+            31,
+            14,
+            9
+          ],
+          "boards": [
+            24,
+            35,
+            30,
+            27
+          ],
+          "cumulatives": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "18"
+        },
+        {
+          "name": "MARISELVAN, Vidhul",
+          "pair_number": 24,
+          "id1": "33193841",
+          "rating": 342,
+          "rating2": 322,
+          "exp1": "07/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            7,
+            11,
+            3,
+            0,
+            2,
+            2
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            6,
+            33,
+            13,
+            7
+          ],
+          "boards": [
+            25,
+            36,
+            29,
+            30
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "26-31",
+          "post_tiebreak_place": "26"
+        },
+        {
+          "name": "VEKARIYA, Neev",
+          "pair_number": 25,
+          "id1": "33067564",
+          "rating": 320,
+          "rating2": 301,
+          "exp1": "07/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4.5,
+            7.5,
+            2,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            7,
+            13,
+            29,
+            16
+          ],
+          "boards": [
+            26,
+            30,
+            34,
+            31
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "26-31",
+          "post_tiebreak_place": "28"
+        },
+        {
+          "name": "LING, Leon",
+          "pair_number": 26,
+          "id1": "33209278",
+          "rating": 225,
+          "rating2": 204,
+          "exp1": "07/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3.5,
+            5.5,
+            0.5,
+            0,
+            2,
+            0.25
+          ],
+          "results": [
+            "L",
+            "L",
+            "L",
+            "D"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            16,
+            18,
+            31,
+            28
+          ],
+          "boards": [
+            28,
+            31,
+            35,
+            35
+          ],
+          "cumulatives": [
+            0,
+            0,
+            0,
+            0.5
+          ],
+          "score": 0.5,
+          "place": "32-34",
+          "post_tiebreak_place": "33"
+        },
+        {
+          "name": "DACHARAJU, Rudraan",
+          "pair_number": 27,
+          "id1": "32383706",
+          "rating": 177,
+          "rating2": 151,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            7.5,
+            3.5,
+            0,
+            2,
+            1.25
+          ],
+          "results": [
+            "L",
+            "D",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            10,
+            19,
+            15,
+            1
+          ],
+          "boards": [
+            29,
+            32,
+            33,
+            29
+          ],
+          "cumulatives": [
+            0,
+            0.5,
+            1.5,
+            1.5
+          ],
+          "score": 1.5,
+          "place": "23-25",
+          "post_tiebreak_place": "24"
+        },
+        {
+          "name": "CELESTIN, Patrick",
+          "pair_number": 28,
+          "id1": "33190677",
+          "rating": 129,
+          "rating2": 106,
+          "exp1": "07/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4.5,
+            6.5,
+            0.5,
+            0,
+            2,
+            0.25
+          ],
+          "results": [
+            "L",
+            "L",
+            "L",
+            "D"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            11,
+            20,
+            33,
+            26
+          ],
+          "boards": [
+            30,
+            33,
+            36,
+            35
+          ],
+          "cumulatives": [
+            0,
+            0,
+            0,
+            0.5
+          ],
+          "score": 0.5,
+          "place": "32-34",
+          "post_tiebreak_place": "32"
+        },
+        {
+          "name": "WESTBERRY, N'Azier",
+          "pair_number": 29,
+          "id1": "32705977",
+          "rating": 105,
+          "rating2": 105,
+          "exp1": "11/30/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            2,
+            5,
+            0,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "L",
+            "L",
+            "B"
+          ],
+          "colors": [
+            "B",
+            "B",
+            "W",
+            "-"
+          ],
+          "ops": [
+            8,
+            22,
+            25,
+            0
+          ],
+          "boards": [
+            27,
+            34,
+            34,
+            0
+          ],
+          "cumulatives": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "score": 1,
+          "place": "26-31",
+          "post_tiebreak_place": "31"
+        },
+        {
+          "name": "TRIVEDI, Ayaan",
+          "pair_number": 30,
+          "id1": "33179924",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "08/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            8,
+            10,
+            7,
+            0,
+            2,
+            7
+          ],
+          "results": [
+            "W",
+            "L",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            13,
+            8,
+            16,
+            11
+          ],
+          "boards": [
+            32,
+            26,
+            31,
+            26
+          ],
+          "cumulatives": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "5-9",
+          "post_tiebreak_place": "7"
+        },
+        {
+          "name": "PEDDI, Jaidev",
+          "pair_number": 31,
+          "id1": "33257788",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            6,
+            2,
+            0,
+            2,
+            0.5
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            14,
+            23,
+            26,
+            18
+          ],
+          "boards": [
+            33,
+            35,
+            35,
+            32
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "26-31",
+          "post_tiebreak_place": "29"
+        },
+        {
+          "name": "LULICH, Jack Kazimir",
+          "pair_number": 32,
+          "id1": "33268842",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            6,
+            6.5,
+            8,
+            0,
+            2,
+            5.75
+          ],
+          "results": [
+            "D",
+            "W",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            12,
+            15,
+            34,
+            2
+          ],
+          "boards": [
+            37,
+            29,
+            24,
+            22
+          ],
+          "cumulatives": [
+            0.5,
+            1.5,
+            2.5,
+            3.5
+          ],
+          "score": 3.5,
+          "place": "2-4",
+          "post_tiebreak_place": "4"
+        },
+        {
+          "name": "BALCHUNAS, Nathan Grey",
+          "pair_number": 33,
+          "id1": "33217708",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "08/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            2,
+            4.5,
+            3,
+            0,
+            2,
+            1.5
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "B",
+            "W",
+            "W"
+          ],
+          "ops": [
+            17,
+            24,
+            28,
+            22
+          ],
+          "boards": [
+            35,
+            36,
+            36,
+            33
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "12-22",
+          "post_tiebreak_place": "22"
+        },
+        {
+          "name": "KARTHICK, Viyan",
+          "pair_number": 34,
+          "id1": "33267815",
+          "rating": 0,
+          "rating2": 0,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            7.5,
+            9,
+            6.5,
+            0.5,
+            2,
+            4.75
+          ],
+          "results": [
+            "W",
+            "D",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            18,
+            9,
+            32,
+            19
+          ],
+          "boards": [
+            36,
+            27,
+            24,
+            28
+          ],
+          "cumulatives": [
+            1,
+            1.5,
+            1.5,
+            2.5
+          ],
+          "score": 2.5,
+          "place": "10-11",
+          "post_tiebreak_place": "10"
+        }
+      ],
+      "clubs": [
+      ]
+    },
+    {
+      "section": "GIRLS U800",
+      "rounds_paired": 4,
+      "rounds_played": 4,
+      "final_round": true,
+      "reportStatus": {
+        "kind": "final",
+        "roundsPlayed": 4,
+        "finalRound": 4,
+        "gamesRemaining": 0,
+        "prizesClinched": 0,
+        "prizesPending": 0,
+        "bannerText": "FINAL RESULTS",
+        "warnings": [
+        ]
+      },
+      "prizeAwards": [
+      ],
+      "pendingPrizes": [
+      ],
+      "standings": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7
+      ],
+      "pairings": [
+        {
+          "white": 1,
+          "black": 3,
+          "board": 37
+        },
+        {
+          "white": 4,
+          "black": 2,
+          "board": 38
+        },
+        {
+          "white": 5,
+          "black": 8,
+          "board": 39
+        },
+        {
+          "white": 6,
+          "black": 7,
+          "board": 40
+        }
+      ],
+      "tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
+      ],
+      "team_tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
+      ],
+      "players": [
+        {
+          "name": "TOWNSEND, Genevieve D",
+          "pair_number": 1,
+          "id1": "32516370",
+          "rating": 678,
+          "rating2": 618,
+          "exp1": "07/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            7,
+            9,
+            10,
+            0,
+            2,
+            9
+          ],
+          "results": [
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            5,
+            4,
+            2,
+            3
+          ],
+          "boards": [
+            37,
+            37,
+            37,
+            37
+          ],
+          "cumulatives": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "score": 4,
+          "place": "1",
+          "post_tiebreak_place": "1"
+        },
+        {
+          "name": "SONDKAR, Akshita",
+          "pair_number": 2,
+          "id1": "32577950",
+          "rating": 673,
+          "rating2": 483,
+          "exp1": "09/30/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            8,
+            8,
+            8,
+            0,
+            2,
+            4
+          ],
+          "results": [
+            "W",
+            "W",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            7,
+            3,
+            1,
+            4
+          ],
+          "boards": [
+            41,
+            38,
+            37,
+            38
+          ],
+          "cumulatives": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "2",
+          "post_tiebreak_place": "2"
+        },
+        {
+          "name": "KODURU, Aruhi",
+          "pair_number": 3,
+          "id1": "31716543",
+          "rating": 513,
+          "rating2": 488,
+          "exp1": "02/29/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5,
+            11,
+            6,
+            0,
+            3,
+            4
+          ],
+          "results": [
+            "W",
+            "L",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            6,
+            2,
+            5,
+            1
+          ],
+          "boards": [
+            39,
+            38,
+            38,
+            37
+          ],
+          "cumulatives": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "3"
+        },
+        {
+          "name": "AUSTIN, Kasey",
+          "pair_number": 4,
+          "id1": "32120989",
+          "rating": 474,
+          "rating2": 472,
+          "exp1": "11/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5,
+            10,
+            6,
+            0,
+            1,
+            3
+          ],
+          "results": [
+            "W",
+            "L",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "W"
+          ],
+          "ops": [
+            8,
+            1,
+            6,
+            2
+          ],
+          "boards": [
+            40,
+            37,
+            39,
+            38
+          ],
+          "cumulatives": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "4"
+        },
+        {
+          "name": "GOWDA, Dhara",
+          "pair_number": 5,
+          "id1": "32371681",
+          "rating": 423,
+          "rating2": 298,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3,
+            7,
+            4,
+            0,
+            1,
+            1
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "W"
+          ],
+          "ops": [
+            1,
+            7,
+            3,
+            8
+          ],
+          "boards": [
+            37,
+            39,
+            38,
+            39
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "5"
+        },
+        {
+          "name": "HOERLEIN, Johanna",
+          "pair_number": 6,
+          "id1": "33232605",
+          "rating": 159,
+          "rating2": 148,
+          "exp1": "08/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            3,
+            5,
+            4,
+            0,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            3,
+            8,
+            4,
+            7
+          ],
+          "boards": [
+            39,
+            40,
+            39,
+            40
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "6"
+        },
+        {
+          "name": "GILBERT, Aubrielle",
+          "pair_number": 7,
+          "id1": "32688780",
+          "rating": 125,
+          "rating2": 154,
+          "exp1": "11/30/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            5,
+            8,
+            0,
+            0,
+            3,
+            0
+          ],
+          "results": [
+            "L",
+            "L",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            2,
+            5,
+            8,
+            6
+          ],
+          "boards": [
+            41,
+            39,
+            40,
+            40
+          ],
+          "cumulatives": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "score": 0,
+          "place": "8",
           "post_tiebreak_place": "8"
+        },
+        {
+          "name": "RAY, Udita",
+          "pair_number": 8,
+          "id1": "32948895",
+          "rating": 102,
+          "rating2": 101,
+          "exp1": "03/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+            4,
+            6,
+            2,
+            0,
+            2,
+            0
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            4,
+            6,
+            7,
+            5
+          ],
+          "boards": [
+            40,
+            40,
+            40,
+            39
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "7",
+          "post_tiebreak_place": "7"
+        }
+      ],
+      "clubs": [
+      ]
+    },
+    {
+      "section": "UNRATED K6",
+      "rounds_paired": 4,
+      "rounds_played": 4,
+      "final_round": true,
+      "reportStatus": {
+        "kind": "final",
+        "roundsPlayed": 4,
+        "finalRound": 4,
+        "gamesRemaining": 0,
+        "prizesClinched": 0,
+        "prizesPending": 0,
+        "bannerText": "FINAL RESULTS",
+        "warnings": [
+        ]
+      },
+      "prizeAwards": [
+      ],
+      "pendingPrizes": [
+      ],
+      "standings": [
+        2,
+        3,
+        1,
+        4,
+        6,
+        5,
+        8,
+        7
+      ],
+      "pairings": [
+        {
+          "white": 2,
+          "black": 4,
+          "board": 43
+        },
+        {
+          "white": 3,
+          "black": 1,
+          "board": 44
+        },
+        {
+          "white": 5,
+          "black": 6,
+          "board": 45
+        },
+        {
+          "white": 8,
+          "black": 7,
+          "board": 46
+        }
+      ],
+      "tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
+      ],
+      "team_tiebreaks": [
+        "Mod. Med",
+        "Solk",
+        "Cumul.",
+        "1-on-1",
+        "BPG",
+        "SB"
+      ],
+      "players": [
+        {
+          "name": "KALAPALA, Aadvik",
+          "pair_number": 1,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            5,
+            10,
+            7,
+            0,
+            2,
+            4
+          ],
+          "results": [
+            "W",
+            "W",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            5,
+            4,
+            2,
+            3
+          ],
+          "boards": [
+            43,
+            43,
+            43,
+            44
+          ],
+          "cumulatives": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "3"
+        },
+        {
+          "name": "BOBBA, Nitish",
+          "pair_number": 2,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            7,
+            9,
+            9,
+            1,
+            2,
+            7
+          ],
+          "results": [
+            "W",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            6,
+            3,
+            1,
+            4
+          ],
+          "boards": [
+            44,
+            44,
+            43,
+            43
+          ],
+          "cumulatives": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "score": 3,
+          "place": "1-2",
+          "post_tiebreak_place": "1"
+        },
+        {
+          "name": "ARUNPRASATH, Akira",
+          "pair_number": 3,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            6,
+            7,
+            7,
+            0,
+            1,
+            4
+          ],
+          "results": [
+            "W",
+            "L",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "W"
+          ],
+          "ops": [
+            7,
+            2,
+            8,
+            1
+          ],
+          "boards": [
+            45,
+            44,
+            44,
+            44
+          ],
+          "cumulatives": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "score": 3,
+          "place": "1-2",
+          "post_tiebreak_place": "2"
+        },
+        {
+          "name": "KUMAR, Reyansh",
+          "pair_number": 4,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            4,
+            8,
+            5,
+            0,
+            3,
+            4
+          ],
+          "results": [
+            "W",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "B"
+          ],
+          "ops": [
+            8,
+            1,
+            6,
+            2
+          ],
+          "boards": [
+            46,
+            43,
+            45,
+            43
+          ],
+          "cumulatives": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "4"
+        },
+        {
+          "name": "SENTHILRAJA, Srilakshanya",
+          "pair_number": 5,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            3,
+            6,
+            3,
+            0,
+            2,
+            3
+          ],
+          "results": [
+            "L",
+            "L",
+            "W",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "B",
+            "W"
+          ],
+          "ops": [
+            1,
+            8,
+            7,
+            6
+          ],
+          "boards": [
+            43,
+            45,
+            46,
+            45
+          ],
+          "cumulatives": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "6"
+        },
+        {
+          "name": "Bommala, Divisha",
+          "pair_number": 6,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            4,
+            8,
+            5,
+            0,
+            2,
+            3
+          ],
+          "results": [
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "W",
+            "B"
+          ],
+          "ops": [
+            2,
+            7,
+            4,
+            5
+          ],
+          "boards": [
+            44,
+            46,
+            45,
+            45
+          ],
+          "cumulatives": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "score": 2,
+          "place": "3-6",
+          "post_tiebreak_place": "5"
+        },
+        {
+          "name": "Nahar, Misha",
+          "pair_number": 7,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            5,
+            8,
+            1,
+            1,
+            2,
+            1
+          ],
+          "results": [
+            "L",
+            "L",
+            "L",
+            "W"
+          ],
+          "colors": [
+            "B",
+            "W",
+            "W",
+            "B"
+          ],
+          "ops": [
+            3,
+            6,
+            5,
+            8
+          ],
+          "boards": [
+            45,
+            46,
+            46,
+            46
+          ],
+          "cumulatives": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "score": 1,
+          "place": "7-8",
+          "post_tiebreak_place": "8"
+        },
+        {
+          "name": "KISHORE, Ithiha",
+          "pair_number": 8,
+          "rating": 0,
+          "rating2": 0,
+          "class": " ",
+          "tiebreaks": [
+            5,
+            8,
+            3,
+            0,
+            2,
+            2
+          ],
+          "results": [
+            "L",
+            "W",
+            "L",
+            "L"
+          ],
+          "colors": [
+            "W",
+            "B",
+            "B",
+            "W"
+          ],
+          "ops": [
+            4,
+            5,
+            3,
+            7
+          ],
+          "boards": [
+            46,
+            45,
+            44,
+            46
+          ],
+          "cumulatives": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "score": 1,
+          "place": "7-8",
+          "post_tiebreak_place": "7"
         }
       ],
       "clubs": [
