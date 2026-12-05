@@ -800,6 +800,57 @@ body {
   }
 }
 
+/* Future Events - simple date + name list */
+.future-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.future-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.future-list li:last-child {
+  border-bottom: none;
+}
+
+.future-date {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #666;
+  white-space: nowrap;
+  min-width: 210px;
+  flex-shrink: 0;
+}
+
+.future-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #000;
+}
+
+@media (max-width: 600px) {
+  .future-list li {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.85rem 0;
+  }
+
+  .future-date {
+    min-width: auto;
+    font-size: 0.8rem;
+  }
+
+  .future-name {
+    font-size: 0.9rem;
+  }
+}
+
 .section-divider {
   margin: 3rem 0 0 0;
 }
@@ -1035,8 +1086,7 @@ body {
         <h2>Past Tournaments</h2>
         <ul class="noscript-list">
           <li><strong>Chess Lions: November Open &mdash; At the Holiday Inn Express Farmington Hills</strong><span>Saturday, November 14, 2026 &mdash; 4 Round Swiss, rated &amp; unrated sections &mdash; Holiday Inn Express &amp; Suites, 33103 Hamilton Ct, Farmington Hills, MI 48334</span></li>
-          <li><strong>Chess Lions: September Open &mdash; At the Holiday Inn Express Farmington Hills</strong><span>Sunday, September 19, 2026 &mdash; 4 Round Swiss, rated &amp; unrated sections &mdash; Holiday Inn Express &amp; Suites, 33103 Hamilton Ct, Farmington Hills, MI 48334</span></li>
-          <li><strong>Chess Lions &ndash; August Open 2026 @ Holiday Inn Express Farmington Hills</strong><span>Sunday, August 16, 2026 &mdash; Holiday Inn Express &amp; Suites, 33103 Hamilton Ct, Farmington Hills, MI 48334</span></li>
+          <li><strong>Chess Lions: September Open &mdash; At the Holiday Inn Express Farmington Hills</strong><span>Saturday, September 19, 2026 &mdash; 4 Round Swiss, rated &amp; unrated sections &mdash; Holiday Inn Express &amp; Suites, 33103 Hamilton Ct, Farmington Hills, MI 48334</span></li>
           <li><strong>Chess Lions &ndash; August Open 2026 @ Holiday Inn Express Farmington Hills</strong><span>Sunday, August 16, 2026 &mdash; Holiday Inn Express &amp; Suites, 33103 Hamilton Ct, Farmington Hills, MI 48334</span></li>
           <li><strong>Chess Lions: Mega Junior Championship with Side Events for all ages</strong><span>Sunday, July 12, 2026 &mdash; Holiday Inn Express &amp; Suites, 33103 Hamilton Ct, Farmington Hills, MI 48334</span></li>
           <li><strong>Chess Lions June Open &mdash; At the Holiday Inn Express Farmington Hills</strong><span>Sunday, June 7, 2026 &mdash; Holiday Inn Express &amp; Suites, 33103 Hamilton Ct, Farmington Hills, MI 48334</span></li>
@@ -1063,6 +1113,21 @@ body {
 
       <h2 class="section-title" data-aos="fade-up">Upcoming</h2>
       <div class="tournament-list" id="upcoming-tournaments"></div>
+
+      <!-- Future Events (plain list, no cards) -->
+      <div class="section-divider" data-aos="fade-up">
+        <h2 class="section-title">Future Events</h2>
+      </div>
+      <ul class="future-list" data-aos="fade-up" data-aos-duration="500">
+        <li>
+          <span class="future-date">Saturday, January 30, 2027</span>
+          <span class="future-name">Chess Lions: January Tournament @ Holiday Inn Exp - Farmington Hills</span>
+        </li>
+        <li>
+          <span class="future-date">Saturday, February 20, 2027</span>
+          <span class="future-name">Chess Lions: February Tournament @ Holiday Inn Exp - Farmington Hills</span>
+        </li>
+      </ul>
 
       <div class="section-divider" data-aos="fade-up">
         <h2 class="section-title">Past Events</h2>
