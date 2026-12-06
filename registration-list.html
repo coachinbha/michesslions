@@ -143,32 +143,32 @@
 
         /* ── PAGE CONTENT ────────────────────────────────────── */
         .container {
-            width: 90%;
-            max-width: 1200px;
+            width: 95%;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 10rem 0 4rem;
+            padding: 5.5rem 0 2rem;
         }
 
         .header-section {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 1.5rem;
         }
 
         h1 {
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -1px;
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
         }
 
         .subtitle {
             color: #666;
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-weight: 400;
-            letter-spacing: 1px;
-            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
         }
 
         .cta-button {
@@ -176,13 +176,13 @@
             background-color: var(--text-color);
             color: var(--bg-color);
             font-weight: 700;
-            font-size: 1.2rem;
-            padding: 1rem 2rem;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
             text-decoration: none;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.75px;
             transition: all 0.4s ease;
-            margin: 0.5rem;
+            margin: 0.25rem;
             position: relative;
             overflow: hidden;
             border: 2px solid var(--text-color);
@@ -196,23 +196,23 @@
             transition: left 0.4s ease; z-index: 0;
         }
         .cta-button:hover::before { left: 0; }
-        .cta-button:hover { color: var(--text-color); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .cta-button:hover { color: var(--text-color); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
         .cta-button span { position: relative; z-index: 1; }
 
-        .loading { text-align: center; color: #666; font-size: 1rem; padding: 4rem 2rem; letter-spacing: 1px; }
+        .loading { text-align: center; color: #666; font-size: 1rem; padding: 2rem 2rem; letter-spacing: 1px; }
         .error { background: var(--bg-color); border: 2px solid var(--text-color); color: var(--text-color); padding: 2rem; text-align: center; margin: 2rem 0; font-size: 1rem; }
 
         .tournament-tabs {
             display: flex; justify-content: center; flex-wrap: wrap;
-            gap: 0.5rem; margin: 2rem 0;
-            border-bottom: 2px solid var(--text-color); padding-bottom: 1rem;
+            gap: 0.5rem; margin: 1rem 0;
+            border-bottom: 2px solid var(--text-color); padding-bottom: 0.75rem;
         }
 
         .tournament-tab {
-            padding: 0.75rem 1.5rem; border: 2px solid var(--text-color);
+            padding: 0.6rem 1.25rem; border: 2px solid var(--text-color);
             background-color: var(--bg-color); color: var(--text-color);
             cursor: pointer; font-weight: 700; text-transform: uppercase;
-            font-size: 0.85rem; letter-spacing: 0.5px; transition: all 0.4s ease;
+            font-size: 0.8rem; letter-spacing: 0.5px; transition: all 0.4s ease;
             font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden;
             -webkit-tap-highlight-color: transparent;
             animation: uiFadeIn 0.4s ease both;
@@ -224,20 +224,24 @@
         .tournament-tab.active { background-color: var(--text-color); color: var(--bg-color); }
         .tournament-tab.active::before { left: 0; }
 
-        .stats { display: flex; justify-content: center; gap: 4rem; margin: 3rem 0; padding: 2rem; border: 1px solid var(--text-color); }
+        .stats {
+            display: flex; justify-content: center; gap: 2rem;
+            margin: 1rem 0; padding: 1rem;
+            border: 1px solid var(--text-color);
+        }
         .stat-item { text-align: center; }
-        .stat-number { font-size: 3rem; font-weight: 900; color: var(--text-color); letter-spacing: -1px; transition: all 0.3s ease; }
-        .stat-label { font-size: 0.9rem; color: #666; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+        .stat-number { font-size: 2rem; font-weight: 900; color: var(--text-color); letter-spacing: -1px; transition: all 0.3s ease; }
+        .stat-label { font-size: 0.8rem; color: #666; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
 
-        h2 { text-align: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { text-align: center; font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
 
-        .search-section { margin: 2rem 0 1rem; display: flex; justify-content: center; }
-        .search-wrapper { position: relative; width: 100%; max-width: 500px; }
+        .search-section { margin: 1rem 0; display: flex; justify-content: center; }
+        .search-wrapper { position: relative; width: 100%; max-width: 400px; }
         .search-input {
-            width: 100%; padding: 0.9rem 3rem 0.9rem 1.25rem;
+            width: 100%; padding: 0.7rem 2.5rem 0.7rem 1rem;
             border: 2px solid var(--text-color); background-color: var(--bg-color);
             color: var(--text-color); font-family: 'Montserrat', sans-serif;
-            font-size: 0.95rem; font-weight: 700; letter-spacing: 0.5px;
+            font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px;
             outline: none; transition: box-shadow 0.3s ease; text-transform: uppercase;
             -webkit-appearance: none;
             border-radius: 0;
@@ -253,15 +257,15 @@
         }
         .search-clear:hover { color: var(--text-color); }
         .search-clear.visible { display: block; }
-        .no-results { text-align: center; color: #999; font-size: 0.95rem; padding: 3rem 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .no-results { text-align: center; color: #999; font-size: 0.9rem; padding: 2rem 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
         .search-highlight { background-color: #000; color: #fff; padding: 0 2px; border-radius: 1px; }
 
-        .filter-section { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0; }
+        .filter-section { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
         .filter-btn {
-            padding: 0.75rem 1.5rem; border: 2px solid var(--text-color);
+            padding: 0.6rem 1.25rem; border: 2px solid var(--text-color);
             background-color: var(--bg-color); color: var(--text-color);
             cursor: pointer; font-weight: 700; text-transform: uppercase;
-            font-size: 0.85rem; letter-spacing: 0.5px; transition: all 0.4s ease;
+            font-size: 0.8rem; letter-spacing: 0.5px; transition: all 0.4s ease;
             font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden;
             -webkit-tap-highlight-color: transparent;
             animation: uiFadeIn 0.35s ease both;
@@ -278,10 +282,16 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        .table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        table { width: 100%; border-collapse: collapse; margin-top: 2rem; border: 1px solid var(--text-color); transition: opacity 0.3s ease, transform 0.3s ease; }
+        /* Desktop Table */
+        .table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; border: 1px solid var(--text-color); transition: opacity 0.3s ease, transform 0.3s ease; }
         table.updating { opacity: 0.5; transform: translateY(-10px); }
-        th { background-color: var(--bg-color); color: var(--text-color); padding: 1.5rem; text-align: left; font-weight: 900; border-bottom: 2px solid var(--text-color); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; white-space: nowrap; position: relative; }
+        th {
+            background-color: var(--bg-color); color: var(--text-color);
+            padding: 1rem 1.25rem; text-align: left; font-weight: 900;
+            border-bottom: 2px solid var(--text-color); text-transform: uppercase;
+            letter-spacing: 0.75px; font-size: 0.85rem; white-space: nowrap; position: relative;
+        }
         th.sortable { cursor: pointer; user-select: none; -webkit-user-select: none; transition: background-color 0.3s ease; }
         th.sortable:hover { background-color: var(--gray-100); }
         th.sortable:active { background-color: var(--gray-200); }
@@ -289,16 +299,38 @@
         .sort-indicator { display: inline-block; margin-left: 0.5rem; font-size: 0.75rem; opacity: 0.4; transition: opacity 0.3s ease, transform 0.3s ease; letter-spacing: 0; }
         th.sortable:hover .sort-indicator { opacity: 0.8; }
         th.sortable.sort-active .sort-indicator { opacity: 1; }
-        td { padding: 1.2rem 1.5rem; border-bottom: 1px solid #e0e0e0; font-size: 0.95rem; vertical-align: middle; }
+        td { padding: 0.85rem 1.25rem; border-bottom: 1px solid #e0e0e0; font-size: 0.9rem; vertical-align: middle; }
         tr:hover { background-color: #f9f9f9; }
         tr:last-child td { border-bottom: 1px solid var(--text-color); }
 
-        .refresh-info { text-align: center; color: #999; font-size: 0.85rem; margin-top: 2rem; letter-spacing: 0.5px; }
+        /* Mobile List — name + section only, mirrors the original table */
+        .cards-wrapper { display: none; margin-top: 1rem; border: 1px solid var(--text-color); }
+        .cards-header {
+            display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid var(--text-color);
+            font-weight: 900; text-transform: uppercase; letter-spacing: 0.75px; font-size: 0.8rem;
+        }
+        .card {
+            display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            animation: cardFadeIn 0.3s ease both;
+        }
+        .card:last-child { border-bottom: none; }
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-name { font-weight: 700; font-size: 0.9rem; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .card-section { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.5px; text-align: right; flex-shrink: 0; max-width: 45%; overflow-wrap: anywhere; }
 
         .rating-display { font-weight: 900; font-size: 1rem; color: var(--text-color); }
         .rating-loading { font-style: italic; color: #aaa; font-size: 0.85rem; }
         .rating-error { color: #d32f2f; font-weight: 700; }
         .rating-unrated { color: #666; font-weight: 700; }
+
+        .refresh-info { text-align: center; color: #999; font-size: 0.75rem; margin-top: 1.5rem; letter-spacing: 0.5px; }
 
         /* ── SCROLLBARS (monochrome, on-brand) ───────────────── */
         html { scrollbar-width: thin; scrollbar-color: #000 #f0f0f0; }
@@ -319,23 +351,31 @@
             .nav-links { display: none; }
             .mobile-menu-container { display: block; }
 
-            h1 { font-size: 2rem; }
-            .subtitle { font-size: 1rem; }
-            .stats { flex-direction: column; gap: 2rem; }
-            th, td { padding: 0.75rem 1rem; }
-            .stat-number { font-size: 2.5rem; }
-            .filter-section { gap: 0.25rem; }
-            .filter-btn { padding: 0.6rem 1rem; font-size: 0.75rem; }
+            .container { padding: 5rem 1rem 2rem; width: 100%; }
+
+            h1 { font-size: 1.75rem; letter-spacing: -0.5px; }
+            .subtitle { font-size: 0.9rem; }
+            .stats { gap: 1.5rem; }
+            .stat-number { font-size: 1.75rem; }
+            .stat-label { font-size: 0.75rem; }
+            .filter-section { gap: 0.3rem; }
+            .filter-btn { padding: 0.5rem 1rem; font-size: 0.7rem; }
             .tournament-tabs { gap: 0.25rem; }
-            .tournament-tab { padding: 0.6rem 1rem; font-size: 0.75rem; }
-            .cta-button { padding: 0.75rem 1.5rem; font-size: 0.9rem; }
-            .search-input { font-size: 0.85rem; }
-            .hide-on-mobile { display: none; }
+            .tournament-tab { padding: 0.5rem 0.9rem; font-size: 0.7rem; }
+            .cta-button { padding: 0.65rem 1.25rem; font-size: 0.85rem; }
+            .search-input { font-size: 0.8rem; }
+
+            /* Switch to compact list on mobile */
+            .table-wrapper { display: none; }
+            .cards-wrapper { display: block; }
+            .desktop-only { display: none; }
         }
 
         @media (max-width: 480px) {
             .nav-inner { padding: .5rem 1rem; }
             .logo img { max-height: 40px; max-width: 160px; }
+            .stats { padding: 0.75rem; gap: 1rem; }
+            .stat-number { font-size: 1.5rem; }
         }
 
         @media (hover: none) and (pointer: coarse) {
@@ -448,6 +488,7 @@
 
             <div class="filter-section" id="filterSection"></div>
 
+            <!-- Desktop Table View -->
             <div class="table-wrapper">
                 <table id="registrationTable">
                     <thead><tr id="headerRow"></tr></thead>
@@ -455,8 +496,11 @@
                 </table>
             </div>
 
+            <!-- Mobile List View (name + section only) -->
+            <div class="cards-wrapper" id="cardsWrapper"></div>
+
             <div class="refresh-info" data-aos="fade-up" data-aos-delay="600">
-                Last updated: <span id="lastUpdate">just now</span> | Auto-refresh every 30 seconds | Ratings fetched automatically in batches | Click RATING header to sort
+                Last updated: <span id="lastUpdate">just now</span> | Auto-refresh every 30 seconds<span class="desktop-only"> | Ratings fetched automatically in batches | Click RATING header to sort</span>
             </div>
         </div>
 
@@ -469,12 +513,11 @@
         // ── CONSTANTS ───────────────────────────────────────────────────────
         const SECTION_KEY = "Playing section?";
         const USCF_ID_KEY = 'USCF ID (an 8 digit number, like \"12892910\")\n\nIf you are NOT playing in a rated section, please type \"N/A\".';
-        const RATING_CACHE_KEY = 'uscf_rating_cache_v2'; // bumped → discards old poisoned "Unrated" entries
-        const CACHE_DURATION = 24 * 60 * 60 * 1000;      // 24 hours for genuine answers
-        const ERROR_RETRY_MS = 2 * 60 * 1000;            // failed lookups retry after 2 minutes
-        const BATCH_SIZE = 30;                           // worker caps at 50 subrequests → batches of 30
+        const RATING_CACHE_KEY = 'uscf_rating_cache_v2';
+        const CACHE_DURATION = 24 * 60 * 60 * 1000;
+        const ERROR_RETRY_MS = 2 * 60 * 1000;
+        const BATCH_SIZE = 30;
 
-        // ⚠️ REPLACE THIS WITH YOUR NEW WORKER'S URL AFTER DEPLOYING
         const WORKER_URL = "https://easy-ratings-pull.windsorchesslions.workers.dev/";
 
         const TOURNAMENTS = [
@@ -660,12 +703,11 @@
             }
         }
 
-        // ── BATCH RATING FETCH (batches of 30, sequential) ──────────────────
+        // ── BATCH RATING FETCH ──────────────────────────────────────────────
         async function fetchAllRatings() {
-            if (ratingsFetchBusy) return; // previous batch cycle still running (30s refresh overlap guard)
+            if (ratingsFetchBusy) return;
             ratingsFetchBusy = true;
             try {
-                // 1. Gather all unique, valid 8-digit USCF IDs
                 const uscfIds = new Set();
                 Object.values(tournamentsData).forEach(data => {
                     if (Array.isArray(data)) {
@@ -678,23 +720,21 @@
                     }
                 });
 
-                // 2. Only fetch IDs without a fresh, genuine answer
                 const now = Date.now();
                 const idsToFetch = Array.from(uscfIds).filter(id => {
                     const cached = ratingCache[id];
-                    if (!cached) return true;                                        // never fetched
+                    if (!cached) return true;
                     if (cached.rating === 'Error') return now - cached.timestamp > ERROR_RETRY_MS;
-                    return now - cached.timestamp > CACHE_DURATION;                  // expired
+                    return now - cached.timestamp > CACHE_DURATION;
                 });
 
                 if (idsToFetch.length === 0) {
                     applyFiltersAndRender();
-                    return; // 🚀 0 worker requests used
+                    return;
                 }
 
                 console.log(`Fetching ${idsToFetch.length} ratings in batches of ${BATCH_SIZE}...`);
 
-                // 3. Query the worker sequentially, 30 IDs per call
                 for (let i = 0; i < idsToFetch.length; i += BATCH_SIZE) {
                     const batch = idsToFetch.slice(i, i + BATCH_SIZE);
                     try {
@@ -712,13 +752,11 @@
                         batch.forEach(id => {
                             const uscfData = ratingsMap[id];
 
-                            // Failure ≠ unrated: short-lived Error marker, retried in 2 min
                             if (!uscfData || uscfData.error) {
                                 ratingCache[id] = { rating: 'Error', timestamp: ts };
                                 return;
                             }
 
-                            // Genuine API answer → safe to cache for 24 hours
                             let rating = 'Unrated';
                             if (Array.isArray(uscfData.ratings)) {
                                 const regular = uscfData.ratings.find(r =>
@@ -733,10 +771,9 @@
                         });
 
                         saveRatingCache();
-                        applyFiltersAndRender(); // table fills in after each batch
+                        applyFiltersAndRender();
                     } catch (error) {
                         console.error(`Rating batch ${Math.floor(i / BATCH_SIZE) + 1} failed:`, error);
-                        // Cache nothing for this batch → IDs stay "Loading..." and retry next cycle
                     }
                 }
             } finally {
@@ -806,14 +843,17 @@
                 btn.addEventListener('click', () => {
                     selectedSections[tournamentIdx] = section;
                     const table = document.getElementById('registrationTable');
+                    const cards = document.getElementById('cardsWrapper');
                     const statNumber = document.getElementById('totalCount');
                     table.classList.add('updating');
+                    cards.style.opacity = '0.5';
                     statNumber.style.transform = 'scale(0.8)';
                     statNumber.style.opacity = '0.5';
                     setTimeout(() => {
                         updateSectionFilters(tournamentIdx, data, tournament);
                         renderTable(tournamentIdx, data, tournament);
                         table.classList.remove('updating');
+                        cards.style.opacity = '1';
                         statNumber.style.transform = 'scale(1)';
                         statNumber.style.opacity = '1';
                     }, 150);
@@ -825,6 +865,7 @@
         function renderTable(tournamentIdx, data, tournament) {
             const filteredData = getFilteredData(tournamentIdx, data, tournament);
 
+            // Render desktop table
             const headerRow = document.getElementById('headerRow');
             headerRow.innerHTML = '';
             tournament.columns.forEach(col => {
@@ -833,8 +874,6 @@
                 const labelEl = document.createElement('span');
                 labelEl.textContent = getLabel(tournament, col);
                 th.appendChild(labelEl);
-
-                if (col === USCF_ID_KEY || col === "Rating") th.classList.add('hide-on-mobile');
 
                 if (col === "Rating") {
                     th.classList.add('sortable');
@@ -880,7 +919,6 @@
                     const tr = document.createElement('tr');
                     tournament.columns.forEach(col => {
                         const td = document.createElement('td');
-                        if (col === USCF_ID_KEY || col === "Rating") td.classList.add('hide-on-mobile');
 
                         if (col === "Rating") {
                             const uscfId = row[USCF_ID_KEY];
@@ -911,11 +949,58 @@
                 });
             }
 
+            // Render mobile list (name + section only)
+            renderCards(filteredData, tournament);
+
             document.getElementById('totalCount').textContent = filteredData.length;
             document.getElementById('sheetTitle').textContent = tournament.name;
             document.getElementById('loading').style.display = 'none';
             document.getElementById('content').style.display = 'block';
             document.getElementById('error').style.display = 'none';
+        }
+
+        // ── MOBILE LIST (name + section, like the original table) ───────────
+        function renderCards(filteredData, tournament) {
+            const cardsWrapper = document.getElementById('cardsWrapper');
+            cardsWrapper.innerHTML = '';
+
+            const mobileCols = tournament.columns.filter(col => col !== USCF_ID_KEY && col !== 'Rating');
+
+            const header = document.createElement('div');
+            header.className = 'cards-header';
+            mobileCols.forEach(col => {
+                const span = document.createElement('span');
+                span.textContent = getLabel(tournament, col);
+                header.appendChild(span);
+            });
+            cardsWrapper.appendChild(header);
+
+            if (filteredData.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'no-results';
+                empty.textContent = searchQuery ? `No results for "${searchQuery}"` : 'No registrations yet';
+                cardsWrapper.appendChild(empty);
+                return;
+            }
+
+            filteredData.forEach((row, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = Math.min(idx * 30, 300) + 'ms';
+
+                mobileCols.forEach((col, i) => {
+                    const span = document.createElement('span');
+                    span.className = i === 0 ? 'card-name' : 'card-section';
+                    const rawValue = row[col] || '-';
+                    if (searchQuery && rawValue !== '-') {
+                        span.innerHTML = highlightText(rawValue, searchQuery);
+                    } else {
+                        span.textContent = rawValue;
+                    }
+                    card.appendChild(span);
+                });
+                cardsWrapper.appendChild(card);
+            });
         }
 
         function displayEmptyRegistrations(tournamentIdx, tournament) {
@@ -924,11 +1009,13 @@
             tournament.columns.forEach(col => {
                 const th = document.createElement('th');
                 th.textContent = getLabel(tournament, col);
-                if (col === USCF_ID_KEY || col === "Rating") th.classList.add('hide-on-mobile');
                 headerRow.appendChild(th);
             });
             const tableBody = document.getElementById('tableBody');
             tableBody.innerHTML = '<tr><td colspan="' + tournament.columns.length + '" style="text-align: center; color: #999;">No registrations yet</td></tr>';
+
+            renderCards([], tournament);
+
             document.getElementById('totalCount').textContent = '0';
             document.getElementById('sheetTitle').textContent = tournament.name;
             document.getElementById('filterSection').innerHTML = '';
@@ -990,7 +1077,7 @@
         });
 
         // ── INIT ───────────────────────────────────────────────────────────
-        try { localStorage.removeItem('uscf_rating_cache'); } catch (e) {} // drop old poisoned cache
+        try { localStorage.removeItem('uscf_rating_cache'); } catch (e) {}
         loadRatingCache();
         fetchAllTournaments();
         setInterval(fetchAllTournaments, 30000);
