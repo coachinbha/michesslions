@@ -402,54 +402,91 @@
 </head>
 <body>
 
-    <!-- ── NAVBAR ────────────────────────────────────────────── -->
-    <nav class="navbar" id="navbar" data-aos="fade-down" data-aos-duration="1000">
+        <!-- ── Navigation ────────────────────────────────────────────────── -->
+    <nav class="navbar" id="navbar" data-aos="fade-down" data-aos-duration="1000" aria-label="Main navigation">
         <div class="nav-inner">
-            <a href="https://michesslions.com/" class="logo">
+            <a href="/" class="logo" aria-label="Chess Lions — home">
                 <img src="WCL business card 1050x600.png" alt="Chess Lions Logo - Professional Chess Instruction in South Lyon Michigan">
             </a>
-            <div class="nav-links">
-                <a href="https://michesslions.com/#home">Home</a>
-                <a href="https://michesslions.com/#services">Teaching</a>
-                <a href="https://michesslions.com/about.html">About</a>
-                <div class="nav-dropdown">
-                    <span>Tournaments
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            
+            <div class="nav-links" role="menubar" aria-label="Main menu">
+                <a href="#home"   role="menuitem">Home</a>
+                <a href="#services" role="menuitem">Teaching</a>
+                <a href="https://michesslions.com/about.html" role="menuitem">About</a>
+
+                <div class="nav-dropdown" role="none">
+                    <button
+                        type="button"
+                        class="nav-dropdown-btn"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="tournamentsMenu"
+                        id="tournamentsBtn"
+                        role="menuitem"
+                    >
+                        Tournaments
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
-                    </span>
-                    <div class="dropdown-menu">
-                        <a href="https://michesslions.com/tournaments.html"><span>Current Tournaments</span></a>
-                        <a href="https://michesslions.com/registration.html"><span>Register</span></a>
-                        <a href="https://michesslions.com/registration-list.html"><span>Registration List</span></a>
+                    </button>
+                    <div
+                        class="dropdown-menu"
+                        id="tournamentsMenu"
+                        role="menu"
+                        aria-labelledby="tournamentsBtn"
+                    >
+                        <a href="https://michesslions.com/tournaments.html"       role="menuitem"><span>Current Tournaments</span></a>
+                        <a href="https://michesslions.com/registration.html"      role="menuitem"><span>Register</span></a>
+                        <a href="https://michesslions.com/registration-list.html" role="menuitem"><span>Registration List</span></a>
+                        <a href="https://michesslions.com/pairingspage.html"      role="menuitem"><span>Pairings</span></a>
                     </div>
                 </div>
-                <a href="https://michesslions.com/#contact">Contact</a>
-                <a href="https://michesslions.com/faq.html">FAQ</a>
-                <a href="https://michesslions.com/fullgallery.html">Gallery</a>
+
+                <a href="#contact" role="menuitem">Contact</a>
+                <a href="https://michesslions.com/faq.html"         role="menuitem">FAQ</a>
+                <a href="https://michesslions.com/fullgallery.html" role="menuitem">Gallery</a>
             </div>
+
             <div class="mobile-menu-container">
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-                    <span></span><span></span><span></span>
+                <button
+                    class="mobile-toggle"
+                    id="mobileToggle"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu"
+                >
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
                 </button>
-                <div class="mobile-menu" id="mobileMenu">
-                    <a href="https://michesslions.com/#home">Home</a>
-                    <a href="https://michesslions.com/#services">Teaching</a>
-                    <a href="https://michesslions.com/about.html">About</a>
-                    <div class="mobile-dropdown-toggle" id="mobileTournamentToggle">
+                
+                <div class="mobile-menu" id="mobileMenu" role="menu" aria-label="Mobile navigation">
+                    <a href="#home"   role="menuitem">Home</a>
+                    <a href="#services" role="menuitem">Teaching</a>
+                    <a href="https://michesslions.com/about.html" role="menuitem">About</a>
+                    <button
+                        type="button"
+                        class="mobile-dropdown-toggle"
+                        id="mobileTournamentToggle"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="mobileSubmenu"
+                        role="menuitem"
+                    >
                         <span>Tournaments</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
+                    </button>
+                    <div class="mobile-submenu" id="mobileSubmenu" role="menu" aria-label="Tournaments submenu">
+                        <a href="https://michesslions.com/tournaments.html"       role="menuitem">Current Tournaments</a>
+                        <a href="https://michesslions.com/registration.html"      role="menuitem">Register</a>
+                        <a href="https://michesslions.com/registration-list.html" role="menuitem">Registration List</a>
+                        <a href="https://michesslions.com/pairingspage.html"      role="menuitem">Pairings</a>
                     </div>
-                    <div class="mobile-submenu" id="mobileSubmenu">
-                        <a href="https://michesslions.com/tournaments.html">Current Tournaments</a>
-                        <a href="https://michesslions.com/registration.html">Register</a>
-                        <a href="https://michesslions.com/registration-list.html">Registration List</a>
-                    </div>
-                    <a href="https://michesslions.com/#contact">Contact</a>
-                    <a href="https://michesslions.com/faq.html">FAQ</a>
-                    <a href="https://michesslions.com/fullgallery.html">Gallery</a>
+                    <a href="#contact" role="menuitem">Contact</a>
+                    <a href="https://michesslions.com/faq.html"         role="menuitem">FAQ</a>
+                    <a href="https://michesslions.com/fullgallery.html" role="menuitem">Gallery</a>
                 </div>
             </div>
         </div>
