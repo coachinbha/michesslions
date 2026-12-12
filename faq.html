@@ -391,6 +391,32 @@
             text-transform: uppercase;
         }
 
+        /* FAQ Sections */
+        .faq-section + .faq-section {
+            margin-top: 4rem;
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 5vw, 2.25rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #666;
+            margin-top: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
         .faq-list {
             display: flex;
             flex-direction: column;
@@ -398,6 +424,10 @@
 
         .faq-item {
             border-top: 2px solid #000;
+        }
+
+        .faq-item:last-child {
+            border-bottom: 2px solid #000;
         }
 
         .faq-question {
@@ -498,7 +528,6 @@
         .footer {
             text-align: center;
             padding-top: 3rem;
-            border-top: 2px solid #000;
         }
 
         .footer-text {
@@ -530,6 +559,9 @@
             .container { padding: calc(67px + 2rem) 1rem 2rem; }
             .header { margin-bottom: 3rem; }
             .page-subtitle { font-size: 0.75rem; }
+            .faq-section + .faq-section { margin-top: 3rem; }
+            .section-header { margin-bottom: 1rem; }
+            .section-subtitle { font-size: 0.7rem; }
             .faq-question { padding: 1.25rem 0; gap: 1rem; }
             .question-number { display: none; }
             .faq-answer-content { padding: 0 0 1.5rem 0; max-width: 100%; font-size: 0.9375rem; }
@@ -606,7 +638,21 @@
             <p class="page-subtitle">Everything you need to know</p>
         </header>
 
-        <div class="faq-list" id="faq-list"></div>
+        <section class="faq-section">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="500">
+                <h2 class="section-title">General</h2>
+                <p class="section-subtitle">USCF memberships, ratings & event basics</p>
+            </div>
+            <div class="faq-list" id="faq-list"></div>
+        </section>
+
+        <section class="faq-section">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="500">
+                <h2 class="section-title">FIDE</h2>
+                <p class="section-subtitle">Internationally rated tournaments</p>
+            </div>
+            <div class="faq-list" id="fide-faq-list"></div>
+        </section>
 
         <footer class="footer" data-aos="fade-up" data-aos-duration="600">
             <p class="footer-text">
@@ -656,16 +702,59 @@
             }
         ];
 
-        function renderFAQ() {
-            const container = document.getElementById('faq-list');
-            container.innerHTML = faqItems.map((item, index) => `
+        const fideFaqItems = [
+            {
+                question: "What is FIDE, and how is it different from the USCF?",
+                answer: "FIDE (Fédération Internationale des Échecs) is the international governing body for chess, while the USCF governs rated play within the United States. A FIDE rating is recognized worldwide and is the rating used for international events and titles like Grandmaster. The two organizations track results separately, so many competitive players carry both a USCF ID and a FIDE ID."
+            },
+            {
+                question: "What is a FIDE ID, and do I need one to play?",
+                answer: "A FIDE ID is a unique number that tracks your results in internationally rated events, similar to how your USCF ID tracks your domestic results. Every player in a FIDE-rated section must have one. If you already have a FIDE ID - for example, from playing in another country - please include it when you register so we don't accidentally create a duplicate profile for you."
+            },
+            {
+                question: "How do I get a FIDE ID?",
+                answer: "In the United States, FIDE IDs are issued through US Chess. You can request one using the form linked on the <a href=\"https://new.uschess.org/fide\">US Chess FIDE information page</a>, or just let us know when you register and we'll help you get set up before the event. Not sure if you already have one? Search your name at <a href=\"https://ratings.fide.com\">ratings.fide.com</a> first."
+            },
+            {
+                question: "Do I need a USCF membership too, or just a FIDE ID?",
+                answer: "For our FIDE-rated sections, you'll need both an active USCF membership and a FIDE ID. FIDE-rated events in the US are submitted through US Chess, and our FIDE sections are also USCF-rated - so the same games count toward both ratings. As always, check the specific tournament details to see what each section requires."
+            },
+            {
+                question: "Why is my FIDE rating different from my USCF rating?",
+                answer: "The two ratings are calculated from different pools of games using different formulas, so a gap between them is completely normal - most players find their FIDE rating runs somewhat lower than their USCF rating. FIDE also has a minimum published standard rating of 1400, so newly rated FIDE players won't appear below that. Neither rating is 'wrong'; they simply measure your results in different competitions."
+            },
+            {
+                question: "Where can I check my FIDE rating?",
+                answer: "You can search your name or FIDE ID at <a href=\"https://ratings.fide.com\">ratings.fide.com</a> to see your profile, rating history, and rated games. Keep in mind that FIDE keeps separate ratings for standard, rapid, and blitz chess, so make sure you're looking at the one that matches the event you played."
+            },
+            {
+                question: "I played in a FIDE-rated event - why hasn't my rating updated yet?",
+                answer: "FIDE publishes its rating lists once a month, so updates take longer than the 24-48 hours you may be used to with USCF. After the event, results are submitted through US Chess to FIDE and appear on the next monthly list once processed. If a new monthly list has come out and your games still aren't showing, <a href=\"https://michesslions.com/#contact\">reach out to us</a> and we'll look into it."
+            },
+            {
+                question: "Can I play in a FIDE-rated section if I don't have a FIDE rating yet?",
+                answer: "Yes! You'll just need a FIDE ID - a rating isn't required to start. Once you've played at least five games against FIDE-rated opponents, which can happen across one event or several, you'll receive your first FIDE rating on an upcoming monthly list."
+            },
+            {
+                question: "Are the rules different in FIDE-rated events?",
+                answer: "FIDE-rated sections follow the FIDE Laws of Chess, which are close to USCF rules but have a few important differences. Illegal moves are penalized more strictly - your opponent receives extra time, and a second illegal move loses the game - and in standard time controls you must record every move on a scoresheet. FIDE events also commonly use a zero default time, meaning you need to be at your board when the round starts. Our arbiters are happy to walk you through anything before round one!"
+            },
+            {
+                question: "Can I keep my phone in my pocket during a FIDE-rated game?",
+                answer: "No - FIDE is very strict about electronic devices. Phones, smartwatches, and similar devices must be completely switched off and stored away, such as in your bag, with the arbiter's permission. If a device makes a sound during your game, or you're found carrying one on your person, you lose the game. The safest habit is to power everything down before you sit down at the board."
+            }
+        ];
+
+        function renderFAQ(items, containerId, prefix) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = items.map((item, index) => `
                 <div class="faq-item" data-aos="fade-up" data-aos-duration="500" data-aos-delay="${index * 50}">
-                    <button class="faq-question" aria-expanded="false" aria-controls="answer-${index}">
+                    <button class="faq-question" aria-expanded="false" aria-controls="${prefix}-answer-${index}">
                         <span class="question-number">${String(index + 1).padStart(2, '0')}</span>
                         <span class="question-text">${item.question}</span>
                         <span class="toggle-arrow" aria-hidden="true"></span>
                     </button>
-                    <div class="faq-answer" id="answer-${index}">
+                    <div class="faq-answer" id="${prefix}-answer-${index}">
                         <div class="faq-answer-inner">
                             <div class="faq-answer-content">${item.answer}</div>
                         </div>
@@ -673,7 +762,7 @@
                 </div>
             `).join('');
 
-            document.querySelectorAll('.faq-question').forEach(button => {
+            container.querySelectorAll('.faq-question').forEach(button => {
                 button.addEventListener('click', () => {
                     const item = button.parentElement;
                     const isActive = item.classList.contains('active');
@@ -721,7 +810,8 @@
 
         // Init
         document.addEventListener('DOMContentLoaded', () => {
-            renderFAQ();
+            renderFAQ(faqItems, 'faq-list', 'general');
+            renderFAQ(fideFaqItems, 'fide-faq-list', 'fide');
             AOS.init({
                 duration: 500,
                 easing: 'ease-out-cubic',
