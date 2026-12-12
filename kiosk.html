@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#000000" />
+<title>Check-In — MI Chess Lions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:#fff; --text:#000;
+    --g100:#f8f8f8; --g200:#e5e5e5; --g400:#999; --g600:#555;
+    --warn:#cc3333;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    font-family:'Montserrat',sans-serif; background:var(--bg); color:var(--text);
+    font-size:15px; line-height:1.4; overflow:hidden;
+    user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  }
+  button { font-family:'Montserrat',sans-serif; cursor:pointer; touch-action:manipulation; }
+
+  #app { position:fixed; inset:0; display:flex; flex-direction:column; }
+  #app.hidden { display:none; }
+
+  /* ── top bar ── */
+  .topbar {
+    background:#000; color:#fff; display:flex; align-items:center; gap:0.8rem;
+    padding:0 1rem; height:48px; flex-shrink:0;
+    font-size:0.72rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase;
+  }
+  .topbar .brand { white-space:nowrap; font-weight:900; }
+  .topbar .ev { flex:1; opacity:0.55; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; }
+  .head-count { font-weight:900; font-size:0.9rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .head-count small { font-weight:700; opacity:0.55; font-size:0.6rem; }
+  .net-dot { width:7px; height:7px; border-radius:50%; background:#fff; opacity:0.9; flex-shrink:0; }
+  .net-dot.stale { opacity:0.25; }
+  .clock { font-variant-numeric:tabular-nums; font-weight:900; font-size:0.95rem; padding:0.5rem 0.15rem; }
+  .storage-warn { color:#ffbbbb; font-size:0.6rem; font-weight:700; white-space:nowrap; }
+
+  /* ── TD bar ── */
+  .tdbar {
+    display:none; background:#000; color:#fff; border-top:1px solid rgba(255,255,255,0.25);
+    align-items:center; gap:0.45rem; padding:0.4rem 1rem; flex-shrink:0;
+    font-size:0.62rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
+  }
+  .tdbar.visible { display:flex; }
+  .tdbar .lbl { flex:1; opacity:0.65; }
+  .tdbar button {
+    background:none; border:1.5px solid rgba(255,255,255,0.5); color:#fff;
+    font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:0.45rem 0.75rem;
+  }
+  .tdbar button:active { background:#fff; color:#000; }
+  .tdbar button.danger { border-color:var(--warn); color:#ff9999; }
+
+  /* ── search ── */
+  .searchbar { display:flex; gap:0.45rem; padding:0.55rem 1rem; border-bottom:2px solid #000; flex-shrink:0; }
+  .search-wrap { flex:1; position:relative; display:flex; }
+  .search-input {
+    width:100%; border:2px solid var(--g200); background:var(--g100);
+    padding:0 2.5rem 0 0.9rem; min-height:52px; outline:none;
+    font-family:'Montserrat',sans-serif; font-size:clamp(1rem,2.6vh,1.3rem);
+    font-weight:900; text-transform:uppercase; letter-spacing:1px; color:#000;
+    user-select:text; -webkit-user-select:text;
+  }
+  .search-input:focus { border-color:#000; background:#fff; }
+  .search-input::placeholder { color:var(--g400); font-weight:700; font-size:0.78rem; letter-spacing:0.5px; }
+  .search-clear {
+    position:absolute; right:0.25rem; top:50%; transform:translateY(-50%);
+    background:none; border:none; font-size:1rem; color:var(--g400); padding:0.5rem 0.6rem; display:none;
+  }
+  .search-clear.visible { display:block; }
+  .kb-toggle { border:2px solid var(--g200); background:#fff; padding:0 0.9rem; font-size:1.15rem; color:var(--g600); }
+  .kb-toggle.active { background:#000; color:#fff; border-color:#000; }
+
+  /* ── chips ── */
+  .chips { display:flex; align-items:center; gap:0.45rem; padding:0.45rem 1rem; border-bottom:1px solid var(--g200); flex-shrink:0; }
+  .sec-scroll { flex:1; display:flex; gap:0.35rem; overflow-x:auto; scrollbar-width:none; }
+  .sec-scroll::-webkit-scrollbar { display:none; }
+  .chip {
+    border:2px solid var(--g200); background:#fff; color:var(--g600); white-space:nowrap;
+    padding:0.4rem 0.7rem; font-size:0.62rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase;
+  }
+  .chip.active { background:#000; color:#fff; border-color:#000; }
+  .chip.started { border-style:dashed; color:var(--g400); cursor:default; }
+  .status-filter { display:flex; gap:0.3rem; flex-shrink:0; }
+  .sf-btn {
+    border:2px solid var(--g200); background:#fff; color:var(--g400);
+    padding:0.4rem 0.6rem; font-size:0.6rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase;
+  }
+  .sf-btn.active { background:#000; color:#fff; border-color:#000; }
+
+  /* ── roster ── */
+  .roster { flex:1; overflow-y:auto; overscroll-behavior:contain; padding:0 1rem 0.75rem; }
+  .row {
+    display:flex; align-items:center; gap:0.75rem; width:100%; text-align:left;
+    background:#fff; border:none; border-bottom:1px solid var(--g200);
+    padding:0.55rem 0.3rem; min-height:58px;
+  }
+  .row:active { background:var(--g100); }
+  .row.here { background:var(--g100); }
+  .row.started { opacity:0.6; }
+  .tick {
+    width:27px; height:27px; flex-shrink:0; border:2px solid var(--g200); background:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:0.95rem; font-weight:900; color:#fff;
+  }
+  .row.here .tick { background:#000; border-color:#000; }
+  .row.started .tick { color:var(--g400); font-size:0.7rem; }
+  .row .info { flex:1; min-width:0; }
+  .row .nm { font-size:clamp(0.95rem,2.3vh,1.15rem); font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
+  .row .nm mark { background:#000; color:#fff; padding:0 2px; }
+  .row .sub { font-size:0.62rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; color:var(--g400); margin-top:1px; }
+  .row .right { flex-shrink:0; text-align:right; }
+  .pill {
+    display:inline-block; padding:0.3rem 0.6rem; font-size:0.58rem; font-weight:700;
+    letter-spacing:0.5px; text-transform:uppercase; border:2px solid var(--g200); color:var(--g400);
+  }
+  .row.here .pill { background:#000; color:#fff; border-color:#000; }
+  .row .time { display:block; font-size:0.58rem; font-weight:700; color:var(--g400); margin-top:2px; font-variant-numeric:tabular-nums; }
+  .list-empty { padding:2.5rem 1rem; text-align:center; color:var(--g400); font-size:0.8rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; line-height:2; }
+  .list-empty .big { display:block; font-size:1.4rem; color:#000; margin-bottom:0.4rem; }
+
+  /* ── OSK ── */
+  .keyboard {
+    display:none; flex-shrink:0; background:var(--g100); border-top:2px solid #000;
+    padding:0.45rem; height:clamp(185px,30vh,255px); flex-direction:column; gap:0.35rem;
+  }
+  .keyboard.visible { display:flex; }
+  .kb-row { display:flex; gap:0.35rem; flex:1; }
+  .key {
+    flex:1; border:2px solid var(--g200); background:#fff; color:#000; min-width:0;
+    font-size:clamp(0.95rem,2.5vh,1.35rem); font-weight:700; text-transform:uppercase;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .key:active { background:#000; color:#fff; border-color:#000; }
+  .key.wide { flex:2; font-size:clamp(0.6rem,1.7vh,0.85rem); letter-spacing:0.5px; }
+  .key.space { flex:5; }
+  .keyboard.id-mode .kb-row { max-width:420px; margin:0 auto; width:100%; }
+
+  /* ── overlays / sheet ── */
+  .overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:3000;
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity 0.2s ease;
+  }
+  .overlay.center { align-items:center; }
+  .overlay.visible { opacity:1; pointer-events:all; }
+  .sheet {
+    background:#fff; width:100%; max-width:560px; border-top:4px solid #000;
+    padding:1.25rem 1.25rem 1.4rem; text-align:center;
+    transform:translateY(24px); transition:transform 0.25s cubic-bezier(0.34,1.2,0.64,1);
+    max-height:88vh; overflow-y:auto;
+  }
+  .overlay.visible .sheet { transform:translateY(0); }
+  .sheet-label { font-size:0.68rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--g400); margin-bottom:0.5rem; }
+  .sheet-name { font-size:clamp(1.4rem,4.5vh,2.2rem); font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; line-height:1.1; margin-bottom:0.8rem; }
+  .badge-row { display:flex; gap:0.4rem; flex-wrap:wrap; justify-content:center; margin-bottom:1rem; }
+  .badge { border:2px solid #000; padding:0.35rem 0.75rem; font-size:0.7rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+  .badge.solid { background:#000; color:#fff; }
+  .badge.gray { border-color:var(--g200); color:var(--g600); background:var(--g100); }
+  .sheet-note { font-size:0.78rem; color:var(--g600); line-height:1.7; max-width:420px; margin:0 auto 1rem; }
+  .sheet-btns { display:flex; gap:0.55rem; }
+  .btn-primary {
+    flex:2; padding:1.05rem 1rem; background:#000; color:#fff; border:2px solid #000;
+    font-size:clamp(0.85rem,2.3vh,1.1rem); font-weight:900; letter-spacing:0.7px; text-transform:uppercase;
+  }
+  .btn-primary:active { background:#fff; color:#000; }
+  .btn-secondary {
+    flex:1; padding:1.05rem 1rem; background:#fff; color:#000; border:2px solid var(--g200);
+    font-size:clamp(0.75rem,2.1vh,0.95rem); font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
+  }
+  .btn-secondary:active { border-color:#000; }
+  .success-check {
+    width:clamp(58px,10vh,84px); height:clamp(58px,10vh,84px); border-radius:50%;
+    background:#000; color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:clamp(1.8rem,6vh,2.7rem); margin:0 auto 0.9rem; animation:pop 0.3s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  @keyframes pop { from{transform:scale(0.4);opacity:0;} to{transform:scale(1);opacity:1;} }
+  .small-link { background:none; border:none; margin-top:0.8rem; font-size:0.62rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:var(--g400); text-decoration:underline; padding:0.5rem; }
+  .countdown { font-size:0.62rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:var(--g400); margin-top:0.7rem; }
+
+  /* ── PIN ── */
+  .pin-sheet { background:#fff; border-top:4px solid #000; padding:1.5rem; width:min(320px,92vw); text-align:center; }
+  .pin-title { font-size:0.68rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.9rem; }
+  .pin-dots { display:flex; gap:0.65rem; justify-content:center; margin-bottom:1rem; }
+  .pin-dot { width:14px; height:14px; border-radius:50%; border:2px solid #000; }
+  .pin-dot.filled { background:#000; }
+  .pin-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:0.4rem; }
+  .pin-key { border:2px solid var(--g200); background:#fff; font-size:1.2rem; font-weight:700; padding:0.8rem 0; }
+  .pin-key:active { background:#000; color:#fff; }
+  .pin-sheet.shake { animation:shake 0.3s; }
+  @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+
+  /* ── export ── */
+  .export-sheet { background:#fff; border-top:4px solid #000; width:min(700px,94vw); max-height:86vh; display:flex; flex-direction:column; padding:1.1rem; gap:0.65rem; }
+  .export-sheet h3 { font-size:0.74rem; font-weight:900; letter-spacing:0.8px; text-transform:uppercase; }
+  .export-sheet textarea {
+    flex:1; min-height:200px; border:2px solid var(--g200); padding:0.65rem;
+    font-family:monospace; font-size:0.7rem; resize:none; outline:none;
+    user-select:text; -webkit-user-select:text;
+  }
+  .export-btns { display:flex; gap:0.45rem; }
+  .export-btns button { flex:1; border:2px solid #000; background:#fff; padding:0.65rem; font-size:0.66rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+  .export-btns button.primary { background:#000; color:#fff; }
+
+  /* ── no event ── */
+  #noevent { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem; gap:0.9rem; }
+  #noevent.visible { display:flex; }
+  #noevent .icon { font-size:3.5rem; opacity:0.15; }
+  #noevent h1 { font-size:clamp(1.4rem,4.5vh,2.2rem); font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; }
+  #noevent p { color:var(--g600); font-size:0.85rem; max-width:400px; }
+  #noevent button { border:2px solid #000; background:#fff; padding:0.75rem 1.8rem; font-size:0.7rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+
+  @media (max-aspect-ratio: 4/5) {
+    .sheet-btns { flex-direction:column; }
+    .keyboard { height:clamp(210px,28vh,290px); }
+    .topbar .ev { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="topbar">
+    <span class="brand">♞ Check-In</span>
+    <span class="ev" id="evName"></span>
+    <span class="storage-warn" id="storageWarn"></span>
+    <span class="head-count" id="headCount"></span>
+    <span class="net-dot" id="netDot" title="Live"></span>
+    <span class="clock" id="clock">--:--</span>
+  </div>
+
+  <div class="tdbar" id="tdBar">
+    <span class="lbl">TD mode — tap a row to toggle</span>
+    <button id="tdExport">Export CSV</button>
+    <button class="danger" id="tdReset">Reset</button>
+    <button id="tdExit">Exit TD</button>
+  </div>
+
+  <div class="searchbar">
+    <div class="search-wrap">
+      <input class="search-input" id="searchInput" type="text" inputmode="none"
+        placeholder="Type your name or USCF ID…"
+        autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
+      <button class="search-clear" id="searchClear">✕</button>
+    </div>
+    <button class="kb-toggle active" id="kbToggle" title="Keyboard">⌨</button>
+  </div>
+
+  <div class="chips">
+    <div class="sec-scroll" id="secChips"></div>
+    <div class="status-filter">
+      <button class="sf-btn active" data-sf="all">All</button>
+      <button class="sf-btn" data-sf="here">Here</button>
+      <button class="sf-btn" data-sf="missing">Missing</button>
+    </div>
+  </div>
+
+  <div class="roster" id="roster"><div class="list-empty">Loading roster…</div></div>
+  <div class="keyboard visible" id="keyboard"></div>
+</div>
+
+<div id="noevent">
+  <div class="icon">♟</div>
+  <h1>No active tournament</h1>
+  <p>Check-in opens when the tournament roster is posted. Please see the TD desk.</p>
+  <button id="neRetry">Retry</button>
+</div>
+
+<div class="overlay" id="sheetOverlay"><div class="sheet" id="sheetBody"></div></div>
+
+<div class="overlay center" id="pinOverlay">
+  <div class="pin-sheet" id="pinSheet">
+    <div class="pin-title">TD mode — enter PIN</div>
+    <div class="pin-dots" id="pinDots"></div>
+    <div class="pin-pad" id="pinPad"></div>
+  </div>
+</div>
+
+<div class="overlay center" id="exportOverlay">
+  <div class="export-sheet">
+    <h3 id="exportTitle">Export</h3>
+    <textarea id="exportText" readonly></textarea>
+    <div class="export-btns">
+      <button class="primary" id="exportDownload">Download file</button>
+      <button id="exportCopy">Copy all</button>
+      <button id="exportClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   MI CHESS LIONS — CHECK-IN KIOSK (local-only)
+   Roster : /pairings.json  ← repo root (GitHub Pages home dir)
+   Rule   : only sections with rounds_paired === 0 are checkable.
+            Once a section has pairings, its players are "playing"
+            and drop off the check-in list automatically.
+   Storage: localStorage, keyed per event (name + date).
+   TD mode: tap the clock 5× quickly → PIN (change below).
+════════════════════════════════════════════════════════════════ */
+const DATA_URL   = '/pairings.json';   // root of the Pages repo
+const ADMIN_PIN  = '1234';             // ← change before tournament day
+const REFRESH_MS = 60_000;
+const IDLE_MS    = 45_000;
+const SUCCESS_SECS = 5;
+const CACHE_KEY  = 'cl_roster_cache_v1';
+
+let data = null;
+let store = { checks:{} };
+let storeKey = null;
+let storageOk = true, liveFetchOk = false;
+let query = '', sectionFilter = -1, statusFilter = 'all';
+let kbOpen = true, kbMode = 'name';
+let tdMode = false;
+let lastMatches = [];
+let lastTouch = Date.now();
+let successTimer = null, successLeft = 0;
+let clockTaps = [], pinBuf = '';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shortName(n) {
+  if (!n) return '—';
+  const p = n.split(',');
+  return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : n.trim();
+}
+const displayName = p => (p.player_title ? p.player_title + ' ' : '') + shortName(p.name);
+function lastNameKey(p) {
+  const n = p.name.trim();
+  if (n.includes(',')) return n.split(',')[0].trim().toLowerCase();
+  const parts = n.split(/\s+/);
+  return parts[parts.length - 1].toLowerCase();
+}
+const fmtTime = t => new Date(t).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+const playerKey = (p, sec) => p.id1 ? 'id:' + p.id1 : 'nm:' + p.name.trim().toLowerCase() + '|' + sec.section;
+const isStarted = sec => (sec.rounds_paired > 0) || (sec.pairings && sec.pairings.length > 0);
+
+/* ── storage ── */
+function probeStorage() {
+  try { localStorage.setItem('cl_probe','1'); localStorage.removeItem('cl_probe'); }
+  catch (e) { storageOk = false; }
+  $('storageWarn').textContent = storageOk ? '' : '⚠ not saving';
+}
+function loadStore() {
+  if (!data || !data.event) return;
+  const key = 'cl_presence_v1::' + data.event.name + '::' + (data.event.date || '');
+  if (key === storeKey) return;
+  storeKey = key;
+  store = { checks:{} };
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) { const p = JSON.parse(raw); if (p.checks) store = p; }
+  } catch (e) {}
+}
+function saveStore() {
+  try { localStorage.setItem(storeKey, JSON.stringify(store)); }
+  catch (e) { storageOk = false; $('storageWarn').textContent = '⚠ not saving'; }
+}
+
+/* ── data ── */
+async function loadData() {
+  try {
+    const res = await fetch(DATA_URL + '?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const fresh = JSON.parse(text);
+    liveFetchOk = true;
+    try { localStorage.setItem(CACHE_KEY, text); } catch (e) {}
+    applyData(fresh);
+  } catch (e) {
+    liveFetchOk = false;
+    if (!data) {
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) applyData(JSON.parse(cached));
+      } catch (e2) {}
+    }
+    if (!data) showNoEvent();
+  }
+  $('netDot').classList.toggle('stale', !liveFetchOk);
+  $('netDot').title = liveFetchOk ? 'Live — roster up to date' : 'Offline — cached roster';
+}
+function applyData(fresh) {
+  if (fresh.no_pairings || !fresh.sections || !fresh.sections.length) { data = null; showNoEvent(); return; }
+  data = fresh;
+  loadStore();
+  closeSheet();
+  if (sectionFilter !== -1 && (!data.sections[sectionFilter] || isStarted(data.sections[sectionFilter]))) sectionFilter = -1;
+  document.title = 'Check-In — ' + data.event.name;
+  $('evName').textContent = data.event.name + ' · ' + (data.event.date || '');
+  $('noevent').classList.remove('visible');
+  $('app').classList.remove('hidden');
+  renderAll();
+}
+function showNoEvent() {
+  $('app').classList.add('hidden');
+  $('noevent').classList.add('visible');
+}
+$('neRetry').addEventListener('click', loadData);
+
+/* ── rendering ── */
+function sectionStats(sec) {
+  let h = 0;
+  sec.players.forEach(p => { if (store.checks[playerKey(p, sec)]) h++; });
+  return { h, t: sec.players.length };
+}
+function totals() {
+  let h = 0, t = 0;
+  data.sections.forEach(sec => {
+    if (isStarted(sec)) return;
+    const s = sectionStats(sec); h += s.h; t += s.t;
+  });
+  return { h, t };
+}
+function renderAll() { renderCounts(); renderChips(); renderList(); }
+function renderCounts() {
+  const c = totals();
+  $('headCount').innerHTML = `${c.h}/${c.t} <small>here</small>`;
+}
+function renderChips() {
+  const c = totals();
+  let html = `<button class="chip${sectionFilter === -1 ? ' active' : ''}" data-sec="-1">All · ${c.h}/${c.t}</button>`;
+  data.sections.forEach((sec, i) => {
+    if (isStarted(sec)) {
+      html += `<div class="chip started" title="Pairings posted — check-in closed for this section">▶ ${esc(sec.section)}</div>`;
+    } else {
+      const s = sectionStats(sec);
+      html += `<button class="chip${sectionFilter === i ? ' active' : ''}" data-sec="${i}">${esc(sec.section)} · ${s.h}/${s.t}</button>`;
+    }
+  });
+  $('secChips').innerHTML = html;
+  $('secChips').querySelectorAll('button.chip').forEach(b =>
+    b.addEventListener('click', () => { sectionFilter = +b.dataset.sec; renderChips(); renderList(); }));
+}
+document.querySelectorAll('.sf-btn').forEach(b =>
+  b.addEventListener('click', () => {
+    statusFilter = b.dataset.sf;
+    document.querySelectorAll('.sf-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderList();
+  }));
+
+function hl(text) {
+  const q = query.trim().toLowerCase();
+  const idx = text.toLowerCase().indexOf(q);
+  if (!q || idx === -1) return esc(text);
+  return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
+}
+function renderList() {
+  const roster = $('roster');
+  const scroll = roster.scrollTop;
+  const q = query.trim().toLowerCase();
+  const rows = [];
+  let anyStarted = false, anyEligible = false;
+  data.sections.forEach((sec, si) => {
+    const started = isStarted(sec);
+    if (started) anyStarted = true; else anyEligible = true;
+    if (!started && sectionFilter !== -1 && si !== sectionFilter) return;
+    if (started && !q) return;                      // playing players only surface via search
+    sec.players.forEach(p => {
+      const rec = store.checks[playerKey(p, sec)];
+      if (!started && statusFilter === 'here' && !rec) return;
+      if (!started && statusFilter === 'missing' && rec) return;
+      if (q) {
+        const match = displayName(p).toLowerCase().includes(q)
+          || p.name.toLowerCase().includes(q)
+          || (p.id1 && String(p.id1).startsWith(q));
+        if (!match) return;
+      }
+      rows.push({ sec, p, started, rec });
+    });
+  });
+  rows.sort((a, b) =>
+    (a.started - b.started) ||
+    lastNameKey(a.p).localeCompare(lastNameKey(b.p)) ||
+    a.p.name.localeCompare(b.p.name));
+  lastMatches = rows;
+
+  if (!rows.length) {
+    if (!q && !anyEligible) {
+      roster.innerHTML = `<div class="list-empty"><span class="big">✓ Check-in closed</span>
+        All sections have started.<br>Find your board on the pairings board.</div>`;
+    } else if (q) {
+      roster.innerHTML = `<div class="list-empty">No match for "${esc(query)}"<br>
+        Check the spelling${anyStarted ? '<br>Already playing? Your section has started — you\'re set' : ''}<br>
+        New player? Please see the TD desk</div>`;
+    } else {
+      roster.innerHTML = `<div class="list-empty">No players in this view</div>`;
+    }
+    return;
+  }
+
+  let html = '';
+  rows.forEach(({ sec, p, started, rec }, i) => {
+    const cls = started ? ' started' : (rec ? ' here' : '');
+    const tick = started ? '▶' : (rec ? '✓' : '');
+    const pill = started ? 'Playing' : (rec ? '✓ Here' : 'Not here');
+    html += `<button class="row${cls}" data-i="${i}">
+      <span class="tick">${tick}</span>
+      <span class="info">
+        <span class="nm">${hl(displayName(p))}</span>
+        <span class="sub">${esc(sec.section)} · ${p.rating > 0 ? p.rating : 'Unrated'}${p.id1 ? ' · ' + esc(p.id1) : ''}</span>
+      </span>
+      <span class="right">
+        <span class="pill">${pill}</span>
+        ${!started && rec ? `<span class="time">${fmtTime(rec.t)}${rec.source === 'TD' ? ' · TD' : ''}</span>` : ''}
+      </span>
+    </button>`;
+  });
+  roster.innerHTML = html;
+  roster.scrollTop = scroll;
+  roster.querySelectorAll('.row').forEach(el =>
+    el.addEventListener('click', () => handleTap(lastMatches[+el.dataset.i])));
+}
+
+/* ── check-in flow ── */
+function handleTap(row) {
+  lastTouch = Date.now();
+  const { sec, p, started } = row;
+  if (started) { showStartedInfo(sec, p); return; }
+  const key = playerKey(p, sec);
+  if (tdMode) {
+    if (store.checks[key]) delete store.checks[key];
+    else store.checks[key] = { t:Date.now(), name:p.name, id:p.id1 || '', section:sec.section, rating:p.rating || 0, source:'TD' };
+    saveStore(); renderAll();
+    return;
+  }
+  if (store.checks[key]) showAlreadyHere(sec, p);
+  else showConfirm(sec, p);
+}
+function openSheet(html) {
+  clearInterval(successTimer);
+  $('sheetBody').innerHTML = html;
+  $('sheetOverlay').classList.add('visible');
+}
+function closeSheet() {
+  clearInterval(successTimer);
+  $('sheetOverlay').classList.remove('visible');
+}
+$('sheetOverlay').addEventListener('click', e => { if (e.target === $('sheetOverlay')) closeSheet(); });
+
+function showConfirm(sec, p) {
+  openSheet(`
+    <div class="sheet-label">Is this you?</div>
+    <div class="sheet-name">${esc(displayName(p))}</div>
+    <div class="badge-row">
+      <span class="badge solid">${esc(sec.section)}</span>
+      <span class="badge">${p.rating > 0 ? p.rating : 'Unrated'}</span>
+      ${p.id1 ? `<span class="badge gray">${esc(p.id1)}</span>` : ''}
+    </div>
+    <div class="sheet-btns">
+      <button class="btn-primary" id="cfYes">✓ I'm here — check in</button>
+      <button class="btn-secondary" id="cfNo">Cancel</button>
+    </div>`);
+  $('cfYes').addEventListener('click', () => doCheckIn(sec, p));
+  $('cfNo').addEventListener('click', closeSheet);
+}
+function doCheckIn(sec, p) {
+  const key = playerKey(p, sec);
+  if (!store.checks[key]) {
+    store.checks[key] = { t:Date.now(), name:p.name, id:p.id1 || '', section:sec.section, rating:p.rating || 0, source:'KIOSK' };
+    saveStore();
+  }
+  renderAll();
+  const rec = store.checks[key];
+  const first = shortName(p.name).split(' ')[0];
+  successLeft = SUCCESS_SECS;
+  openSheet(`
+    <div class="success-check">✓</div>
+    <div class="sheet-name">You're in, ${esc(first)}!</div>
+    <div class="badge-row">
+      <span class="badge solid">${esc(sec.section)}</span>
+      <span class="badge gray">Checked in ${fmtTime(rec.t)}</span>
+    </div>
+    <div class="sheet-btns"><button class="btn-primary" id="suDone">Done</button></div>
+    <button class="small-link" id="suUndo">Oops — that wasn't me, undo</button>
+    <div class="countdown">Closing in <span id="suCount">${successLeft}</span>s</div>`);
+  $('suDone').addEventListener('click', finishSuccess);
+  $('suUndo').addEventListener('click', () => {
+    delete store.checks[key];
+    saveStore(); renderAll(); closeSheet();
+  });
+  successTimer = setInterval(() => {
+    successLeft--;
+    const c = $('suCount'); if (c) c.textContent = Math.max(successLeft, 0);
+    if (successLeft <= 0) finishSuccess();
+  }, 1000);
+}
+function finishSuccess() { closeSheet(); clearSearch(); }
+function showAlreadyHere(sec, p) {
+  const rec = store.checks[playerKey(p, sec)];
+  openSheet(`
+    <div class="sheet-label">Already checked in</div>
+    <div class="sheet-name">${esc(displayName(p))}</div>
+    <div class="badge-row">
+      <span class="badge solid">✓ Here since ${fmtTime(rec.t)}</span>
+      <span class="badge gray">${esc(sec.section)}</span>
+    </div>
+    <div class="sheet-btns"><button class="btn-primary" id="ahDone">Done</button></div>
+    <div class="countdown">Need a change? See the TD desk.</div>`);
+  $('ahDone').addEventListener('click', finishSuccess);
+}
+function showStartedInfo(sec, p) {
+  openSheet(`
+    <div class="sheet-label">You're already playing</div>
+    <div class="sheet-name">${esc(displayName(p))}</div>
+    <div class="badge-row"><span class="badge solid">▶ ${esc(sec.section)} has started</span></div>
+    <div class="sheet-note">Check-in is closed for this section. Find your board and opponent on the pairings board.</div>
+    <div class="sheet-btns"><button class="btn-primary" id="stDone">Done</button></div>`);
+  $('stDone').addEventListener('click', finishSuccess);
+}
+
+/* ── search + OSK ── */
+const searchInput = $('searchInput');
+searchInput.addEventListener('input', () => {
+  query = searchInput.value;
+  lastTouch = Date.now();
+  $('searchClear').classList.toggle('visible', query.length > 0);
+  renderList();
+});
+searchInput.addEventListener('focus', () => showKb(true));
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && lastMatches.length === 1) handleTap(lastMatches[0]);
+  if (e.key === 'Escape') {
+    if ($('sheetOverlay').classList.contains('visible')) closeSheet();
+    else { showKb(false); searchInput.blur(); }
+  }
+});
+$('searchClear').addEventListener('click', () => { clearSearch(); searchInput.focus(); });
+$('kbToggle').addEventListener('click', () => {
+  if (kbOpen) { showKb(false); searchInput.blur(); }
+  else { searchInput.focus(); showKb(true); }
+});
+function clearSearch() {
+  query = ''; searchInput.value = '';
+  $('searchClear').classList.remove('visible');
+  if (data) renderList();
+}
+function showKb(open) {
+  kbOpen = open;
+  $('keyboard').classList.toggle('visible', open);
+  $('kbToggle').classList.toggle('active', open);
+  if (open) buildKeyboard();
+}
+const NAME_ROWS = [
+  ['Q','W','E','R','T','Y','U','I','O','P'],
+  ['A','S','D','F','G','H','J','K','L'],
+  ['Z','X','C','V','B','N','M','-','\''],
+];
+function buildKeyboard() {
+  const el = $('keyboard');
+  el.classList.toggle('id-mode', kbMode === 'id');
+  let html = '';
+  if (kbMode === 'name') {
+    NAME_ROWS.forEach(row => {
+      html += '<div class="kb-row">' + row.map(k =>
+        `<button class="key" data-key="${esc(k)}">${esc(k)}</button>`).join('') + '</div>';
+    });
+    html += `<div class="kb-row">
+      <button class="key wide" data-key="__mode">123</button>
+      <button class="key space" data-key=" ">Space</button>
+      <button class="key wide" data-key="__back">⌫</button>
+      <button class="key wide" data-key="__hide">Hide</button>
+    </div>`;
+  } else {
+    [['1','2','3'],['4','5','6'],['7','8','9']].forEach(row => {
+      html += '<div class="kb-row">' + row.map(k =>
+        `<button class="key" data-key="${k}">${k}</button>`).join('') + '</div>';
+    });
+    html += `<div class="kb-row">
+      <button class="key wide" data-key="__mode">ABC</button>
+      <button class="key" data-key="0">0</button>
+      <button class="key wide" data-key="__back">⌫</button>
+      <button class="key wide" data-key="__hide">Hide</button>
+    </div>`;
+  }
+  el.innerHTML = html;
+}
+let backTimer = null, backDelay = null;
+function kbPress(k) {
+  lastTouch = Date.now();
+  if (k === '__mode') { kbMode = kbMode === 'name' ? 'id' : 'name'; buildKeyboard(); return; }
+  if (k === '__hide') { showKb(false); searchInput.blur(); return; }
+  if (k === '__back') query = query.slice(0, -1);
+  else if (query.length < 24) query += k;
+  searchInput.value = query;
+  $('searchClear').classList.toggle('visible', query.length > 0);
+  renderList();
+}
+$('keyboard').addEventListener('pointerdown', e => {
+  const btn = e.target.closest('.key');
+  if (!btn) return;
+  e.preventDefault();                        // keep focus in the input
+  kbPress(btn.dataset.key);
+  if (btn.dataset.key === '__back') {
+    backDelay = setTimeout(() => { backTimer = setInterval(() => kbPress('__back'), 90); }, 450);
+  }
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev =>
+  document.addEventListener(ev, () => { clearTimeout(backDelay); clearInterval(backTimer); }));
+
+/* ── TD mode ── */
+$('clock').addEventListener('click', () => {
+  const now = Date.now();
+  clockTaps = clockTaps.filter(t => now - t < 2500);
+  clockTaps.push(now);
+  if (clockTaps.length >= 5) { clockTaps = []; openPin(); }
+});
+function openPin() { pinBuf = ''; renderPin(); $('pinOverlay').classList.add('visible'); }
+function renderPin() {
+  $('pinDots').innerHTML = [0,1,2,3].map(i =>
+    `<div class="pin-dot${i < pinBuf.length ? ' filled' : ''}"></div>`).join('');
+}
+$('pinPad').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫']
+  .map(k => `<button class="pin-key" data-k="${k}">${k}</button>`).join('');
+$('pinPad').addEventListener('click', e => {
+  const b = e.target.closest('.pin-key'); if (!b) return;
+  const k = b.dataset.k;
+  if (k === 'C') { $('pinOverlay').classList.remove('visible'); return; }
+  if (k === '⌫') { pinBuf = pinBuf.slice(0, -1); renderPin(); return; }
+  pinBuf += k; renderPin();
+  if (pinBuf.length === 4) {
+    if (pinBuf === ADMIN_PIN) {
+      $('pinOverlay').classList.remove('visible');
+      tdMode = true;
+      $('tdBar').classList.add('visible');
+    } else {
+      $('pinSheet').classList.add('shake');
+      setTimeout(() => { $('pinSheet').classList.remove('shake'); pinBuf = ''; renderPin(); }, 350);
+    }
+  }
+});
+$('pinOverlay').addEventListener('click', e => { if (e.target === $('pinOverlay')) $('pinOverlay').classList.remove('visible'); });
+$('tdExit').addEventListener('click', () => { tdMode = false; $('tdBar').classList.remove('visible'); });
+
+let resetArmed = false, resetTimer = null;
+$('tdReset').addEventListener('click', () => {
+  if (!resetArmed) {
+    resetArmed = true;
+    $('tdReset').textContent = 'Tap again to confirm';
+    resetTimer = setTimeout(() => { resetArmed = false; $('tdReset').textContent = 'Reset'; }, 3000);
+    return;
+  }
+  clearTimeout(resetTimer); resetArmed = false;
+  $('tdReset').textContent = 'Reset';
+  store = { checks:{} };
+  saveStore(); renderAll();
+});
+
+/* ── CSV export (all sections; started ones marked) ── */
+function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"'
