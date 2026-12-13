@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#000000" />
 <title>Check-In — MI Chess Lions</title>
+<!--
+  KIOSK SETUP (Debian / GNOME, Surface Go)
+  1) Force the GNOME on-screen keyboard OFF — this page ships its own OSK:
+       gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled false
+       systemctl --user mask caribou.service
+  2) Run as a fullscreen kiosk (NORMAL profile — never --incognito, localStorage must persist):
+       ./kiosk.sh                                  (wraps the flags below; see kiosk.sh)
+       chromium --kiosk --no-first-run --noerrdialogs --disable-pinch \
+         --overscroll-history-navigation=0 https://michesslions.com/kiosk.html
+  TD password: 95139513 (kept in-page by design). 5 quick taps on the clock = TD mode.
+  Undo a check-in: tap the checked-in name → "Undo check-in" → password.
+-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -41,6 +53,13 @@
   .demo-chip.visible { display:block; }
   .clock { font-variant-numeric:tabular-nums; font-weight:900; font-size:0.95rem; padding:0.5rem 0.15rem; }
   .storage-warn { color:#ffbbbb; font-size:0.58rem; font-weight:700; white-space:nowrap; }
+
+  /* toast */
+  .toast { position:fixed; top:56px; left:50%; transform:translate(-50%,-12px); background:#000; color:#fff;
+    border:2px solid #fff; box-shadow:0 6px 24px rgba(0,0,0,0.35); padding:0.6rem 1.1rem; max-width:92vw; text-align:center;
+    font-size:0.66rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
+    opacity:0; pointer-events:none; transition:opacity 0.2s ease, transform 0.2s ease; z-index:4500; }
+  .toast.visible { opacity:1; transform:translate(-50%,0); }
 
   /* TD bar */
   .tdbar { display:none; background:#000; color:#fff; border-top:1px solid rgba(255,255,255,0.25);
@@ -159,11 +178,11 @@
     text-transform:uppercase; color:var(--g400); text-decoration:underline; padding:0.5rem; }
   .countdown { font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:var(--g400); margin-top:0.7rem; }
 
-  /* PIN */
-  .pin-sheet { background:#fff; border-top:4px solid #000; padding:1.5rem; width:min(320px,92vw); text-align:center; }
+  /* password */
+  .pin-sheet { background:#fff; border-top:4px solid #000; padding:1.5rem; width:min(340px,92vw); text-align:center; }
   .pin-title { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.9rem; }
-  .pin-dots { display:flex; gap:0.65rem; justify-content:center; margin-bottom:1rem; }
-  .pin-dot { width:14px; height:14px; border-radius:50%; border:2px solid #000; }
+  .pin-dots { display:flex; gap:0.5rem; justify-content:center; margin-bottom:1rem; }
+  .pin-dot { width:13px; height:13px; border-radius:50%; border:2px solid #000; flex-shrink:0; }
   .pin-dot.filled { background:#000; }
   .pin-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:0.4rem; }
   .pin-key { border:2px solid var(--g200); background:#fff; font-size:1.2rem; font-weight:700; padding:0.8rem 0; }
@@ -232,7 +251,7 @@
 
   <div class="searchbar">
     <div class="search-wrap">
-      <input class="search-input" id="searchInput" type="text" inputmode="none"
+      <input class="search-input" id="searchInput" type="text" inputmode="none" virtualkeyboardpolicy="manual"
         placeholder="Type your name or USCF ID…"
         autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
       <button class="search-clear" id="searchClear">✕</button>
@@ -252,6 +271,8 @@
   <div class="roster" id="roster"><div class="list-empty"><span class="pulse-dot"></span>Loading roster…</div></div>
   <div class="keyboard visible" id="keyboard"></div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <div class="state-screen" id="noevent">
   <div class="icon">♟</div>
@@ -277,7 +298,7 @@
 
 <div class="overlay center" id="pinOverlay">
   <div class="pin-sheet" id="pinSheet">
-    <div class="pin-title">TD mode — enter PIN</div>
+    <div class="pin-title" id="pinTitle">Enter password</div>
     <div class="pin-dots" id="pinDots"></div>
     <div class="pin-pad" id="pinPad"></div>
   </div>
@@ -313,10 +334,12 @@ setTimeout(function () {
    Data : /pairings.json at the Pages repo root, with ./ fallbacks.
    Rule : sections with rounds_paired > 0 (or non-empty pairings) have
           started — their players are excluded from check-in.
-   Store: localStorage, keyed per event. TD: 5 quick taps on the clock.
+   Store: localStorage, keyed per event.
+   Auth : password 95139513 (in-page by design). Gates TD mode
+          (5 quick taps on the clock) and undoing a check-in.
 ════════════════════════════════════════════════════════════════════ */
 const CANDIDATES = ['/pairings.json', './pairings.json', 'pairings.json'];
-const ADMIN_PIN  = '1234';                 // change before tournament day
+const ADMIN_PIN  = '95139513';
 const REFRESH_MS = 60000;
 const IDLE_MS    = 45000;
 const SUCCESS_SECS = 5;
@@ -331,7 +354,7 @@ let query = '', sectionFilter = -1, statusFilter = 'all';
 let kbOpen = true, kbMode = 'name', tdMode = false;
 let lastMatches = [], lastTouch = Date.now();
 let successTimer = null, successLeft = 0, errRetryLeft = ERR_RETRY_SECS;
-let clockTaps = [], pinBuf = '';
+let clockTaps = [], pinBuf = '', authCb = null, toastTimer = null;
 
 const $ = id => document.getElementById(id);
 const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
@@ -352,6 +375,13 @@ function lastNameKey(p) {
 const fmtTime = t => new Date(t).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
 const playerKey = (p, sec) => p.id1 ? 'id:' + p.id1 : 'nm:' + p.name.trim().toLowerCase() + '|' + sec.section;
 const isStarted = sec => (sec.rounds_paired > 0) || (sec.pairings && sec.pairings.length > 0);
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('visible'), 2600);
+}
 
 /* ── sample roster (explicit preview only; never shown silently) ── */
 function P(name, pn, id, rating, title) {
@@ -657,14 +687,23 @@ function doCheckIn(sec, p) {
 function finishSuccess() { closeSheet(); clearSearch(); }
 function showAlreadyHere(sec, p) {
   const rec = store.checks[playerKey(p, sec)];
+  const key = playerKey(p, sec);
   openSheet(
     '<div class="sheet-label">Already checked in</div>' +
     '<div class="sheet-name">' + esc(displayName(p)) + '</div>' +
     '<div class="badge-row"><span class="badge solid">✓ Here since ' + fmtTime(rec.t) + '</span>' +
     '<span class="badge gray">' + esc(sec.section) + '</span></div>' +
-    '<div class="sheet-btns"><button class="btn-primary" id="ahDone">Done</button></div>' +
-    '<div class="countdown">Need a change? See the TD desk.</div>');
+    '<div class="sheet-btns"><button class="btn-primary" id="ahUndo">Undo check-in</button>' +
+    '<button class="btn-secondary" id="ahDone">Done</button></div>' +
+    '<div class="countdown">Undo asks for the TD password.</div>');
   on('ahDone', 'click', finishSuccess);
+  on('ahUndo', 'click', () => {
+    openPin('Undo check-in — enter password', () => {
+      delete store.checks[key];
+      saveStore(); renderAll(); closeSheet();
+      toast('Check-in removed — ' + displayName(p));
+    });
+  });
 }
 function showStartedInfo(sec, p) {
   openSheet(
@@ -749,11 +788,41 @@ function openExport() {
   $('exportOverlay').classList.add('visible');
 }
 
-/* ── PIN / TD ── */
-function openPin() { pinBuf = ''; renderPin(); $('pinOverlay').classList.add('visible'); }
+/* ── password gate (TD mode + undo) ── */
+function openPin(title, cb) {
+  $('pinTitle').textContent = title;
+  authCb = cb || null;
+  pinBuf = '';
+  renderPin();
+  $('pinOverlay').classList.add('visible');
+}
+function closePin() {
+  $('pinOverlay').classList.remove('visible');
+  pinBuf = ''; authCb = null;
+  renderPin();
+}
 function renderPin() {
-  $('pinDots').innerHTML = [0,1,2,3].map(i =>
-    '<div class="pin-dot' + (i < pinBuf.length ? ' filled' : '') + '"></div>').join('');
+  let html = '';
+  for (let i = 0; i < ADMIN_PIN.length; i++) {
+    html += '<div class="pin-dot' + (i < pinBuf.length ? ' filled' : '') + '"></div>';
+  }
+  $('pinDots').innerHTML = html;
+}
+function pinPress(k) {
+  if (k === 'C') { closePin(); return; }
+  if (k === '⌫') { pinBuf = pinBuf.slice(0, -1); renderPin(); return; }
+  if (pinBuf.length >= ADMIN_PIN.length) return;
+  pinBuf += k; renderPin();
+  if (pinBuf.length === ADMIN_PIN.length) {
+    if (pinBuf === ADMIN_PIN) {
+      const cb = authCb;
+      closePin();
+      if (cb) cb();
+    } else {
+      $('pinSheet').classList.add('shake');
+      setTimeout(() => { $('pinSheet').classList.remove('shake'); pinBuf = ''; renderPin(); }, 350);
+    }
+  }
 }
 
 /* ── wake lock ── */
@@ -813,27 +882,26 @@ function bindAll() {
     const now = Date.now();
     clockTaps = clockTaps.filter(t => now - t < 2500);
     clockTaps.push(now);
-    if (clockTaps.length >= 5) { clockTaps = []; openPin(); }
+    if (clockTaps.length >= 5) {
+      clockTaps = [];
+      openPin('TD mode — enter password', () => { tdMode = true; $('tdBar').classList.add('visible'); });
+    }
   });
+
   $('pinPad').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫']
     .map(k => '<button class="pin-key" data-k="' + k + '">' + k + '</button>').join('');
   on('pinPad', 'click', e => {
     const b = e.target.closest('.pin-key'); if (!b) return;
-    const k = b.dataset.k;
-    if (k === 'C') { $('pinOverlay').classList.remove('visible'); return; }
-    if (k === '⌫') { pinBuf = pinBuf.slice(0, -1); renderPin(); return; }
-    pinBuf += k; renderPin();
-    if (pinBuf.length === 4) {
-      if (pinBuf === ADMIN_PIN) {
-        $('pinOverlay').classList.remove('visible');
-        tdMode = true; $('tdBar').classList.add('visible');
-      } else {
-        $('pinSheet').classList.add('shake');
-        setTimeout(() => { $('pinSheet').classList.remove('shake'); pinBuf = ''; renderPin(); }, 350);
-      }
-    }
+    pinPress(b.dataset.k);
   });
-  on('pinOverlay', 'click', e => { if (e.target === $('pinOverlay')) $('pinOverlay').classList.remove('visible'); });
+  on('pinOverlay', 'click', e => { if (e.target === $('pinOverlay')) closePin(); });
+  document.addEventListener('keydown', e => {
+    if (!$('pinOverlay').classList.contains('visible')) return;
+    if (/^[0-9]$/.test(e.key)) { pinPress(e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace') { pinPress('⌫'); e.preventDefault(); }
+    else if (e.key === 'Escape') { closePin(); e.preventDefault(); }
+  });
+
   on('tdExit', 'click', () => { tdMode = false; $('tdBar').classList.remove('visible'); });
 
   let resetArmed = false, resetTimer = null;
@@ -848,6 +916,7 @@ function bindAll() {
     $('tdReset').textContent = 'Reset';
     store = { checks:{} };
     saveStore(); renderAll();
+    toast('All check-ins reset');
   });
 
   on('tdExport', 'click', openExport);
@@ -862,6 +931,7 @@ function bindAll() {
     $('exportText').select();
     try { document.execCommand('copy'); } catch (e) {}
     if (navigator.clipboard) navigator.clipboard.writeText($('exportText').value).catch(() => {});
+    toast('CSV copied to clipboard');
   });
   on('exportClose', 'click', () => $('exportOverlay').classList.remove('visible'));
   on('exportOverlay', 'click', e => { if (e.target === $('exportOverlay')) $('exportOverlay').classList.remove('visible'); });
