@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#000000" />
 <title>Check-In — MI Chess Lions</title>
 <!--
-  MI CHESS LIONS CHECK-IN KIOSK
+  MI CHESS LIONS CHECK-IN KIOSK · build 2026-12-14.3
   · The page contains NO <input>/<textarea>/contenteditable — it can never
     request the system on-screen keyboard. Typing = built-in OSK or hardware keys.
+  · Labeled KEYBOARD ON / KEYBOARD OFF toggle at the top right of the search bar.
   · Data: /pairings.json (repo root) with ./ fallbacks; presence in localStorage.
   · Sections with rounds_paired > 0 are excluded from check-in automatically.
   · Password 95139513 (in-page by design): gates TD mode (5 quick taps on the
@@ -84,8 +85,17 @@
   .search-clear { position:absolute; right:0.25rem; top:50%; transform:translateY(-50%); background:none; border:none;
     font-size:1rem; color:var(--g400); padding:0.5rem 0.6rem; display:none; }
   .search-clear.visible { display:block; }
-  .kb-toggle { border:2px solid var(--g200); background:#fff; padding:0 0.9rem; font-size:1.15rem; color:var(--g600); }
+
+  /* labeled keyboard on/off toggle */
+  .kb-toggle { display:flex; align-items:center; justify-content:center; gap:0.5rem; flex-shrink:0;
+    border:2px solid var(--g200); background:#fff; color:var(--g600); padding:0 0.85rem; min-width:112px; }
+  .kb-toggle .kb-ico { font-size:1.15rem; line-height:1; }
+  .kb-toggle .kb-txt { display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; }
+  .kb-toggle .kb-word { font-size:0.52rem; font-weight:700; letter-spacing:0.7px; text-transform:uppercase; opacity:0.65; }
+  .kb-toggle .kb-state { font-size:0.74rem; font-weight:900; letter-spacing:0.7px; text-transform:uppercase; }
+  .kb-toggle:active { transform:scale(0.97); }
   .kb-toggle.active { background:#000; color:#fff; border-color:#000; }
+  .kb-toggle.active .kb-word { opacity:0.75; }
 
   /* chips */
   .chips { display:flex; align-items:center; gap:0.45rem; padding:0.45rem 1rem; border-bottom:1px solid var(--g200); flex-shrink:0; }
@@ -226,6 +236,7 @@
     .sheet-btns { flex-direction:column; }
     .keyboard { height:clamp(210px,28vh,290px); }
     .topbar .ev { display:none; }
+    .kb-toggle { min-width:96px; padding:0 0.6rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
@@ -246,7 +257,7 @@
   </div>
 
   <div class="tdbar" id="tdBar">
-    <span class="lbl">TD mode — tap a row to toggle · <span id="tdUpdated"></span></span>
+    <span class="lbl">TD mode · build 2026-12-14.3 — tap a row to toggle · <span id="tdUpdated"></span></span>
     <button id="tdExport">Export CSV</button>
     <button class="danger" id="tdReset">Reset</button>
     <button id="tdExit">Exit TD</button>
@@ -257,7 +268,10 @@
       <div class="search-display" id="searchDisplay" aria-label="Search your name or USCF ID"></div>
       <button class="search-clear" id="searchClear">✕</button>
     </div>
-    <button class="kb-toggle active" id="kbToggle" title="Keyboard">⌨</button>
+    <button class="kb-toggle active" id="kbToggle" aria-pressed="true" title="Toggle the on-screen keyboard">
+      <span class="kb-ico" aria-hidden="true">⌨</span>
+      <span class="kb-txt"><span class="kb-word">Keyboard</span><span class="kb-state" id="kbState">On</span></span>
+    </button>
   </div>
 
   <div class="chips">
@@ -332,6 +346,7 @@ setTimeout(function () {
 <script>
 /* ════════════════════════════════════════════════════════════════════
    MI CHESS LIONS — CHECK-IN KIOSK  (kiosk.html, local-only presence)
+   build 2026-12-14.3
    No editable elements exist → the system OSK is never requested.
    Data : /pairings.json at the Pages repo root, with ./ fallbacks.
    Rule : sections with rounds_paired > 0 (or non-empty pairings) have
@@ -734,7 +749,10 @@ function clearSearch() {
 function showKb(open) {
   kbOpen = open;
   $('keyboard').classList.toggle('visible', open);
-  $('kbToggle').classList.toggle('active', open);
+  const t = $('kbToggle');
+  t.classList.toggle('active', open);
+  t.setAttribute('aria-pressed', open ? 'true' : 'false');
+  $('kbState').textContent = open ? 'On' : 'Off';
   if (open) buildKeyboard();
   renderSearch();
 }
@@ -913,8 +931,10 @@ function bindAll() {
   });
   on('pinOverlay', 'click', e => { if (e.target === $('pinOverlay')) closePin(); });
 
-  /* physical keyboard support — nothing is ever focused, so no system OSK */
+  /* physical keyboard support — nothing is ever focused, so no system OSK.
+     Browser shortcuts (Ctrl/Cmd/Alt combos) are left untouched. */
   document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('pinOverlay').classList.contains('visible')) {
       if (/^[0-9]$/.test(e.key)) { pinPress(e.key); e.preventDefault(); }
       else if (e.key === 'Backspace') { pinPress('⌫'); e.preventDefault(); }
@@ -935,6 +955,7 @@ function bindAll() {
     }
     if ($('app').classList.contains('hidden')) return;
     if (e.key === 'Escape') { showKb(false); return; }
+    if (e.key === '/') { e.preventDefault(); return; }   /* block Firefox quick-find */
     if (e.key === 'Enter') { if (lastMatches.length === 1) handleTap(lastMatches[0]); return; }
     if (e.key === 'Backspace') { typeChar('__back'); e.preventDefault(); return; }
     if (e.key.length === 1) {
@@ -1003,8 +1024,7 @@ function bindAll() {
 try {
   window.__kioskBoot = true;
   probeStorage();
-  buildKeyboard();
-  renderSearch();
+  showKb(true);
   bindAll();
   loadData();
   setInterval(loadData, REFRESH_MS);
