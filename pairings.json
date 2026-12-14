@@ -6,7 +6,7 @@
     "state": "MI",
     "country": "USA",
     "td": "Inbha",
-    "time_stamp": "11/14/2026 - 10:24",
+    "time_stamp": "11/14/2026 - 7:37",
     "affiliate": ""
   },
   "options": {
@@ -52,7 +52,7 @@
   "sections": [
     {
       "section": "Upper",
-      "rounds_paired": 1,
+      "rounds_paired": 0,
       "rounds_played": 0,
       "final_round": false,
       "reportStatus": {
@@ -76,29 +76,10 @@
         3,
         4,
         5,
-        6
+        6,
+        7
       ],
       "pairings": [
-        {
-          "white": 3,
-          "black": 1,
-          "board": 1
-        },
-        {
-          "white": 6,
-          "black": 5,
-          "board": 2
-        },
-        {
-          "white": 2,
-          "black": 0,
-          "board": 0
-        },
-        {
-          "white": 4,
-          "black": 0,
-          "board": 0
-        }
       ],
       "tiebreaks": [
       ],
@@ -106,9 +87,36 @@
       ],
       "players": [
         {
-          "name": "GABBARA, Faris F",
+          "name": "DAVIDOVICH, Manis",
           "player_title": "NM",
           "pair_number": 1,
+          "id1": "12744534",
+          "rating": 2200,
+          "rating2": 1961,
+          "exp1": "01/31/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-7"
+        },
+        {
+          "name": "GABBARA, Faris F",
+          "player_title": "NM",
+          "pair_number": 2,
           "id1": "12187800",
           "rating": 2013,
           "rating2": 1907,
@@ -120,26 +128,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            3
           ],
           "boards": [
-            1
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-6"
+          "place": "1-7"
         },
         {
           "name": "BAZZI, Mohammad",
-          "pair_number": 2,
+          "pair_number": 3,
           "id1": "13323770",
           "rating": 1741,
           "rating2": 1611,
@@ -151,26 +154,21 @@
           "tiebreaks": [
           ],
           "results": [
-            "B"
           ],
           "colors": [
-            "-"
           ],
           "ops": [
-            0
           ],
           "boards": [
-            0
           ],
           "cumulatives": [
-            1
           ],
           "score": 0,
-          "place": "1-6"
+          "place": "1-7"
         },
         {
           "name": "FAWCETT, Aaron",
-          "pair_number": 3,
+          "pair_number": 4,
           "id1": "31818431",
           "rating": 1717,
           "rating2": 1478,
@@ -182,26 +180,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            1
           ],
           "boards": [
-            1
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-6"
+          "place": "1-7"
         },
         {
           "name": "YANNI, Eli Marcus",
-          "pair_number": 4,
+          "pair_number": 5,
           "id1": "31569233",
           "rating": 1494,
           "rating2": 1285,
@@ -214,26 +207,21 @@
           "tiebreaks": [
           ],
           "results": [
-            "H"
           ],
           "colors": [
-            "-"
           ],
           "ops": [
-            0
           ],
           "boards": [
-            0
           ],
           "cumulatives": [
-            0.5
           ],
           "score": 0,
-          "place": "1-6"
+          "place": "1-7"
         },
         {
           "name": "RAMESH, Kavya",
-          "pair_number": 5,
+          "pair_number": 6,
           "id1": "16769854",
           "rating": 1368,
           "rating2": 1130,
@@ -245,26 +233,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            6
           ],
           "boards": [
-            2
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-6"
+          "place": "1-7"
         },
         {
           "name": "SINGH, Arjun",
-          "pair_number": 6,
+          "pair_number": 7,
           "id1": "32320964",
           "rating": 1208,
           "rating2": 921,
@@ -276,22 +259,17 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            5
           ],
           "boards": [
-            2
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-6"
+          "place": "1-7"
         }
       ],
       "clubs": [
@@ -299,7 +277,7 @@
     },
     {
       "section": "U1400",
-      "rounds_paired": 1,
+      "rounds_paired": 0,
       "rounds_played": 0,
       "final_round": false,
       "reportStatus": {
@@ -344,79 +322,10 @@
         24,
         25,
         26,
-        27
+        27,
+        28
       ],
       "pairings": [
-        {
-          "white": 15,
-          "black": 1,
-          "board": 4
-        },
-        {
-          "white": 3,
-          "black": 16,
-          "board": 5
-        },
-        {
-          "white": 17,
-          "black": 4,
-          "board": 6
-        },
-        {
-          "white": 5,
-          "black": 18,
-          "board": 7
-        },
-        {
-          "white": 19,
-          "black": 6,
-          "board": 8
-        },
-        {
-          "white": 7,
-          "black": 20,
-          "board": 9
-        },
-        {
-          "white": 21,
-          "black": 8,
-          "board": 10
-        },
-        {
-          "white": 9,
-          "black": 22,
-          "board": 11
-        },
-        {
-          "white": 23,
-          "black": 10,
-          "board": 12
-        },
-        {
-          "white": 11,
-          "black": 24,
-          "board": 13
-        },
-        {
-          "white": 25,
-          "black": 12,
-          "board": 14
-        },
-        {
-          "white": 13,
-          "black": 26,
-          "board": 15
-        },
-        {
-          "white": 27,
-          "black": 14,
-          "board": 16
-        },
-        {
-          "white": 2,
-          "black": 0,
-          "board": 0
-        }
       ],
       "tiebreaks": [
       ],
@@ -424,8 +333,34 @@
       ],
       "players": [
         {
-          "name": "SAREEN, Ronit",
+          "name": "NARENDRAN, Balamitra",
           "pair_number": 1,
+          "id1": "32301120",
+          "rating": 1283,
+          "rating2": 1179,
+          "exp1": "07/31/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-28"
+        },
+        {
+          "name": "SAREEN, Ronit",
+          "pair_number": 2,
           "id1": "32794508",
           "rating": 1198,
           "rating2": 1136,
@@ -437,26 +372,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            15
           ],
           "boards": [
-            4
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "YANNI, Tamer",
-          "pair_number": 2,
+          "pair_number": 3,
           "id1": "31921710",
           "rating": 1195,
           "rating2": 1047,
@@ -469,26 +399,21 @@
           "tiebreaks": [
           ],
           "results": [
-            "H"
           ],
           "colors": [
-            "-"
           ],
           "ops": [
-            0
           ],
           "boards": [
-            0
           ],
           "cumulatives": [
-            0.5
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "ZHANG, Joseph",
-          "pair_number": 3,
+          "pair_number": 4,
           "id1": "33124943",
           "rating": 1145,
           "rating2": 988,
@@ -500,26 +425,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            16
           ],
           "boards": [
-            5
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "CHENG, Yukai",
-          "pair_number": 4,
+          "pair_number": 5,
           "id1": "31903326",
           "rating": 1130,
           "rating2": 967,
@@ -531,26 +451,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            17
           ],
           "boards": [
-            6
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "VARUNJIKAR, Ishaan Tejas",
-          "pair_number": 5,
+          "pair_number": 6,
           "id1": "32385201",
           "rating": 1118,
           "rating2": 1055,
@@ -562,26 +477,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            18
           ],
           "boards": [
-            7
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "YANG, Luke",
-          "pair_number": 6,
+          "pair_number": 7,
           "id1": "32510880",
           "rating": 1097,
           "rating2": 1060,
@@ -592,26 +502,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            19
           ],
           "boards": [
-            8
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "SCALLY, Jackson Timothy",
-          "pair_number": 7,
+          "pair_number": 8,
           "id1": "32872409",
           "rating": 1087,
           "rating2": 1052,
@@ -623,26 +528,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            20
           ],
           "boards": [
-            9
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "TARALUNGA, Vlad Dumitru",
-          "pair_number": 8,
+          "pair_number": 9,
           "id1": "33133004",
           "rating": 1048,
           "rating2": 956,
@@ -654,26 +554,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            21
           ],
           "boards": [
-            10
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "WILKS, James D",
-          "pair_number": 9,
+          "pair_number": 10,
           "id1": "33162975",
           "rating": 1029,
           "rating2": 0,
@@ -685,26 +580,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            22
           ],
           "boards": [
-            11
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "HEDE, Aloke Uday",
-          "pair_number": 10,
+          "pair_number": 11,
           "id1": "17060480",
           "rating": 1028,
           "rating2": 874,
@@ -716,26 +606,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            23
           ],
           "boards": [
-            12
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "KATTI, Mihir",
-          "pair_number": 11,
+          "pair_number": 12,
           "id1": "31972678",
           "rating": 997,
           "rating2": 926,
@@ -747,26 +632,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            24
           ],
           "boards": [
-            13
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "ROJO, Deion",
-          "pair_number": 12,
+          "pair_number": 13,
           "id1": "32576230",
           "rating": 984,
           "rating2": 928,
@@ -778,26 +658,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            25
           ],
           "boards": [
-            14
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "LI, Henry Yuan",
-          "pair_number": 13,
+          "pair_number": 14,
           "id1": "32124806",
           "rating": 984,
           "rating2": 925,
@@ -809,26 +684,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            26
           ],
           "boards": [
-            15
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "BURDZINSKI, Jan Raymond",
-          "pair_number": 14,
+          "pair_number": 15,
           "id1": "12583552",
           "rating": 962,
           "rating2": 870,
@@ -840,26 +710,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            27
           ],
           "boards": [
-            16
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "MOGALLURI, Eswar Krishna",
-          "pair_number": 15,
+          "pair_number": 16,
           "id1": "32688226",
           "rating": 952,
           "rating2": 877,
@@ -871,26 +736,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            1
           ],
           "boards": [
-            4
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "SUMESH, Isabella Cecily",
-          "pair_number": 16,
+          "pair_number": 17,
           "id1": "31929572",
           "rating": 947,
           "rating2": 872,
@@ -902,26 +762,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            3
           ],
           "boards": [
-            5
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "JIMENEZ, Iker",
-          "pair_number": 17,
+          "pair_number": 18,
           "id1": "31550774",
           "rating": 943,
           "rating2": 939,
@@ -933,26 +788,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            4
           ],
           "boards": [
-            6
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "GARCIA, Addison",
-          "pair_number": 18,
+          "pair_number": 19,
           "id1": "32576361",
           "rating": 939,
           "rating2": 896,
@@ -964,26 +814,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            5
           ],
           "boards": [
-            7
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "BURLA, Vihaan",
-          "pair_number": 19,
+          "pair_number": 20,
           "id1": "32192154",
           "rating": 937,
           "rating2": 935,
@@ -995,26 +840,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            6
           ],
           "boards": [
-            8
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "SOTELO, Salvador",
-          "pair_number": 20,
+          "pair_number": 21,
           "id1": "32576291",
           "rating": 919,
           "rating2": 846,
@@ -1026,26 +866,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            7
           ],
           "boards": [
-            9
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "TIME, Milo",
-          "pair_number": 21,
+          "pair_number": 22,
           "id1": "32299324",
           "rating": 904,
           "rating2": 832,
@@ -1057,26 +892,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            8
           ],
           "boards": [
-            10
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "DEVISETTI, Nishant",
-          "pair_number": 22,
+          "pair_number": 23,
           "id1": "32603000",
           "rating": 897,
           "rating2": 874,
@@ -1087,26 +917,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            9
           ],
           "boards": [
-            11
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "PIENIADZ, Noah Samuel",
-          "pair_number": 23,
+          "pair_number": 24,
           "id1": "32549885",
           "rating": 884,
           "rating2": 823,
@@ -1118,26 +943,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            10
           ],
           "boards": [
-            12
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "BOTHUELL, Lillian",
-          "pair_number": 24,
+          "pair_number": 25,
           "id1": "32120882",
           "rating": 864,
           "rating2": 748,
@@ -1149,26 +969,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            11
           ],
           "boards": [
-            13
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "SUMESH, Immanuel Abraham",
-          "pair_number": 25,
+          "pair_number": 26,
           "id1": "32496247",
           "rating": 777,
           "rating2": 712,
@@ -1180,26 +995,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            12
           ],
           "boards": [
-            14
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "DE ALWIS, Kaushi Yashodha Adambarage",
-          "pair_number": 26,
+          "pair_number": 27,
           "id1": "32586189",
           "rating": 747,
           "rating2": 692,
@@ -1211,26 +1021,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            13
           ],
           "boards": [
-            15
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         },
         {
           "name": "ABRAHAM, Sumesh",
-          "pair_number": 27,
+          "pair_number": 28,
           "id1": "32455229",
           "rating": 592,
           "rating2": 535,
@@ -1242,22 +1047,17 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            14
           ],
           "boards": [
-            16
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-27"
+          "place": "1-28"
         }
       ],
       "clubs": [
@@ -1265,7 +1065,7 @@
     },
     {
       "section": "U800",
-      "rounds_paired": 1,
+      "rounds_paired": 0,
       "rounds_played": 0,
       "final_round": false,
       "reportStatus": {
@@ -1324,114 +1124,13 @@
         38,
         39,
         40,
-        41
+        41,
+        42,
+        43,
+        44,
+        45
       ],
       "pairings": [
-        {
-          "white": 21,
-          "black": 1,
-          "board": 18
-        },
-        {
-          "white": 2,
-          "black": 22,
-          "board": 19
-        },
-        {
-          "white": 23,
-          "black": 3,
-          "board": 20
-        },
-        {
-          "white": 4,
-          "black": 24,
-          "board": 21
-        },
-        {
-          "white": 25,
-          "black": 5,
-          "board": 22
-        },
-        {
-          "white": 6,
-          "black": 26,
-          "board": 23
-        },
-        {
-          "white": 27,
-          "black": 7,
-          "board": 24
-        },
-        {
-          "white": 8,
-          "black": 28,
-          "board": 25
-        },
-        {
-          "white": 29,
-          "black": 9,
-          "board": 26
-        },
-        {
-          "white": 10,
-          "black": 30,
-          "board": 27
-        },
-        {
-          "white": 31,
-          "black": 11,
-          "board": 28
-        },
-        {
-          "white": 12,
-          "black": 32,
-          "board": 29
-        },
-        {
-          "white": 33,
-          "black": 13,
-          "board": 30
-        },
-        {
-          "white": 14,
-          "black": 34,
-          "board": 31
-        },
-        {
-          "white": 35,
-          "black": 15,
-          "board": 32
-        },
-        {
-          "white": 16,
-          "black": 36,
-          "board": 33
-        },
-        {
-          "white": 37,
-          "black": 17,
-          "board": 34
-        },
-        {
-          "white": 18,
-          "black": 38,
-          "board": 35
-        },
-        {
-          "white": 39,
-          "black": 19,
-          "board": 36
-        },
-        {
-          "white": 20,
-          "black": 40,
-          "board": 37
-        },
-        {
-          "white": 41,
-          "black": 0,
-          "board": 0
-        }
       ],
       "tiebreaks": [
       ],
@@ -1452,22 +1151,17 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            21
           ],
           "boards": [
-            18
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "ASKEW, Marcus L",
@@ -1483,26 +1177,47 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            22
           ],
           "boards": [
-            19
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
+        },
+        {
+          "name": "MAZON, Axel",
+          "pair_number": 3,
+          "id1": "33070778",
+          "rating": 778,
+          "rating2": 733,
+          "exp1": "04/30/2028",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-45"
         },
         {
           "name": "KANUTRI, Deepak",
-          "pair_number": 3,
+          "pair_number": 4,
           "id1": "31497395",
           "rating": 758,
           "rating2": 719,
@@ -1514,26 +1229,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            23
           ],
           "boards": [
-            20
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "YOUSIF, Nathan",
-          "pair_number": 4,
+          "pair_number": 5,
           "id1": "32538022",
           "rating": 753,
           "rating2": 708,
@@ -1545,26 +1255,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            24
           ],
           "boards": [
-            21
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "BODIS, Mitchell Irving",
-          "pair_number": 5,
+          "pair_number": 6,
           "id1": "32133107",
           "rating": 728,
           "rating2": 704,
@@ -1576,26 +1281,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            25
           ],
           "boards": [
-            22
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "SINGH, Agastya",
-          "pair_number": 6,
+          "pair_number": 7,
           "id1": "32843031",
           "rating": 714,
           "rating2": 682,
@@ -1607,26 +1307,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            26
           ],
           "boards": [
-            23
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "MCCREARY, Solomon King",
-          "pair_number": 7,
+          "pair_number": 8,
           "id1": "31565037",
           "rating": 713,
           "rating2": 664,
@@ -1638,26 +1333,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            27
           ],
           "boards": [
-            24
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "SINGH, Mudit",
-          "pair_number": 8,
+          "pair_number": 9,
           "id1": "32695960",
           "rating": 712,
           "rating2": 685,
@@ -1669,26 +1359,47 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            28
           ],
           "boards": [
-            25
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
+        },
+        {
+          "name": "WALLACE, Calvin W",
+          "pair_number": 10,
+          "id1": "31550918",
+          "rating": 705,
+          "rating2": 673,
+          "exp1": "12/31/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-45"
         },
         {
           "name": "KRISHNAKUMAR, Sanjay",
-          "pair_number": 9,
+          "pair_number": 11,
           "id1": "30421767",
           "rating": 689,
           "rating2": 656,
@@ -1700,26 +1411,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            29
           ],
           "boards": [
-            26
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "TOWNSEND, Genevieve D",
-          "pair_number": 10,
+          "pair_number": 12,
           "id1": "32516370",
           "rating": 678,
           "rating2": 618,
@@ -1731,26 +1437,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            30
           ],
           "boards": [
-            27
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "ALDAY, Quetzaly",
-          "pair_number": 11,
+          "pair_number": 13,
           "id1": "32585779",
           "rating": 661,
           "rating2": 647,
@@ -1762,26 +1463,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            31
           ],
           "boards": [
-            28
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "OMENE, Aghogho Ryan",
-          "pair_number": 12,
+          "pair_number": 14,
           "id1": "32695130",
           "rating": 658,
           "rating2": 609,
@@ -1793,26 +1489,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            32
           ],
           "boards": [
-            29
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "KOHN, Oliver Robert",
-          "pair_number": 13,
+          "pair_number": 15,
           "id1": "33222541",
           "rating": 655,
           "rating2": 628,
@@ -1824,26 +1515,48 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            33
           ],
           "boards": [
-            30
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
+        },
+        {
+          "name": "SONDKAR, Akshita",
+          "pair_number": 16,
+          "id1": "32577950",
+          "rating": 612,
+          "rating2": 525,
+          "exp1": "09/30/2027",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "byes": "1z",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-45"
         },
         {
           "name": "WONG, Brandon",
-          "pair_number": 14,
+          "pair_number": 17,
           "id1": "33233035",
           "rating": 607,
           "rating2": 577,
@@ -1855,26 +1568,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            34
           ],
           "boards": [
-            31
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "ESQUIVEL, Madison",
-          "pair_number": 15,
+          "pair_number": 18,
           "id1": "32585768",
           "rating": 579,
           "rating2": 540,
@@ -1886,26 +1594,47 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            35
           ],
           "boards": [
-            32
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
+        },
+        {
+          "name": "SUNDARA RAJAN, Iniya",
+          "pair_number": 19,
+          "id1": "32198515",
+          "rating": 555,
+          "rating2": 510,
+          "exp1": "12/31/2026",
+          "state": "MI",
+          "org1": "USCF",
+          "org2": "USCF",
+          "class": " ",
+          "tiebreaks": [
+          ],
+          "results": [
+          ],
+          "colors": [
+          ],
+          "ops": [
+          ],
+          "boards": [
+          ],
+          "cumulatives": [
+          ],
+          "score": 0,
+          "place": "1-45"
         },
         {
           "name": "MORLEY, Austin",
-          "pair_number": 16,
+          "pair_number": 20,
           "id1": "30356831",
           "rating": 544,
           "rating2": 544,
@@ -1917,26 +1646,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            36
           ],
           "boards": [
-            33
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "SRIVATSAN, Radhika Sudhakar",
-          "pair_number": 17,
+          "pair_number": 21,
           "id1": "30841940",
           "rating": 539,
           "rating2": 521,
@@ -1948,26 +1672,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            37
           ],
           "boards": [
-            34
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "BROWN, Hazel",
-          "pair_number": 18,
+          "pair_number": 22,
           "id1": "32577922",
           "rating": 518,
           "rating2": 528,
@@ -1979,26 +1698,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            38
           ],
           "boards": [
-            35
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "VERDUGO, Emmanuel",
-          "pair_number": 19,
+          "pair_number": 23,
           "id1": "32803517",
           "rating": 477,
           "rating2": 436,
@@ -2010,26 +1724,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            39
           ],
           "boards": [
-            36
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "ALDAY-RODRIGUEZ, Roberto",
-          "pair_number": 20,
+          "pair_number": 24,
           "id1": "32576327",
           "rating": 468,
           "rating2": 447,
@@ -2041,26 +1750,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            40
           ],
           "boards": [
-            37
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "SRIVATSAN, Saikrishna S",
-          "pair_number": 21,
+          "pair_number": 25,
           "id1": "30835418",
           "rating": 464,
           "rating2": 423,
@@ -2072,26 +1776,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            1
           ],
           "boards": [
-            18
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "GAWALAPU, Raj Alexander",
-          "pair_number": 22,
+          "pair_number": 26,
           "id1": "32687206",
           "rating": 460,
           "rating2": 418,
@@ -2103,26 +1802,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            2
           ],
           "boards": [
-            19
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "TARALUNGA, Alexandru Sebastian",
-          "pair_number": 23,
+          "pair_number": 27,
           "id1": "33136990",
           "rating": 436,
           "rating2": 415,
@@ -2134,26 +1828,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            3
           ],
           "boards": [
-            20
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "SALINAS, Amayrani",
-          "pair_number": 24,
+          "pair_number": 28,
           "id1": "32576272",
           "rating": 420,
           "rating2": 379,
@@ -2165,26 +1854,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            4
           ],
           "boards": [
-            21
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "LONG, Henri Zimo",
-          "pair_number": 25,
+          "pair_number": 29,
           "id1": "32603014",
           "rating": 404,
           "rating2": 388,
@@ -2196,26 +1880,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            5
           ],
           "boards": [
-            22
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "MARISELVAN, Vidhul",
-          "pair_number": 26,
+          "pair_number": 30,
           "id1": "33193841",
           "rating": 388,
           "rating2": 366,
@@ -2227,26 +1906,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            6
           ],
           "boards": [
-            23
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "BALCHUNAS, Nathan Grey",
-          "pair_number": 27,
+          "pair_number": 31,
           "id1": "33217708",
           "rating": 383,
           "rating2": 362,
@@ -2258,26 +1932,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            7
           ],
           "boards": [
-            24
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "NAGATHAN, Aksh",
-          "pair_number": 28,
+          "pair_number": 32,
           "id1": "32825566",
           "rating": 336,
           "rating2": 352,
@@ -2289,26 +1958,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            8
           ],
           "boards": [
-            25
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "VEKARIYA, Neev",
-          "pair_number": 29,
+          "pair_number": 33,
           "id1": "33067564",
           "rating": 316,
           "rating2": 297,
@@ -2320,26 +1984,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            9
           ],
           "boards": [
-            26
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "ARYA, Asmi",
-          "pair_number": 30,
+          "pair_number": 34,
           "id1": "32813417",
           "rating": 308,
           "rating2": 291,
@@ -2351,26 +2010,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            10
           ],
           "boards": [
-            27
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "YILMAZ, Caan",
-          "pair_number": 31,
+          "pair_number": 35,
           "id1": "33302196",
           "rating": 302,
           "rating2": 285,
@@ -2382,26 +2036,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            11
           ],
           "boards": [
-            28
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "PEDDI, Jaidev",
-          "pair_number": 32,
+          "pair_number": 36,
           "id1": "33257788",
           "rating": 237,
           "rating2": 202,
@@ -2413,26 +2062,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            12
           ],
           "boards": [
-            29
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "SATHRI, Smyan Joshua",
-          "pair_number": 33,
+          "pair_number": 37,
           "id1": "33208316",
           "rating": 224,
           "rating2": 217,
@@ -2444,26 +2088,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            13
           ],
           "boards": [
-            30
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "LING, Leon",
-          "pair_number": 34,
+          "pair_number": 38,
           "id1": "33209278",
           "rating": 144,
           "rating2": 120,
@@ -2475,26 +2114,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            14
           ],
           "boards": [
-            31
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "ALDAY, Nathanael",
-          "pair_number": 35,
+          "pair_number": 39,
           "id1": "33257698",
           "rating": 107,
           "rating2": 107,
@@ -2506,26 +2140,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            15
           ],
           "boards": [
-            32
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "VIGNESH, Rishabh",
-          "pair_number": 36,
+          "pair_number": 40,
           "id1": "33110791",
           "rating": 103,
           "rating2": 103,
@@ -2537,26 +2166,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            16
           ],
           "boards": [
-            33
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "BALCHUNAS, Aaron",
-          "pair_number": 37,
+          "pair_number": 41,
           "id1": "33315968",
           "rating": 0,
           "rating2": 0,
@@ -2568,26 +2192,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            17
           ],
           "boards": [
-            34
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "BOBBA, Nitish",
-          "pair_number": 38,
+          "pair_number": 42,
           "id1": "33346867",
           "rating": 0,
           "rating2": 0,
@@ -2599,26 +2218,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            18
           ],
           "boards": [
-            35
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "DUDLEY, Finnegan",
-          "pair_number": 39,
+          "pair_number": 43,
           "id1": "33310071",
           "rating": 0,
           "rating2": 0,
@@ -2630,26 +2244,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            19
           ],
           "boards": [
-            36
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "MORLEY, Margaret",
-          "pair_number": 40,
+          "pair_number": 44,
           "id1": "33362331",
           "rating": 0,
           "rating2": 0,
@@ -2661,26 +2270,21 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            20
           ],
           "boards": [
-            37
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         },
         {
           "name": "OTTENBREIT, Ben Z",
-          "pair_number": 41,
+          "pair_number": 45,
           "id1": "33339859",
           "rating": 0,
           "rating2": 0,
@@ -2693,22 +2297,17 @@
           "tiebreaks": [
           ],
           "results": [
-            "U"
           ],
           "colors": [
-            "-"
           ],
           "ops": [
-            0
           ],
           "boards": [
-            0
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
-          "place": "1-41"
+          "place": "1-45"
         }
       ],
       "clubs": [
@@ -2716,7 +2315,7 @@
     },
     {
       "section": "Unrated K to 3",
-      "rounds_paired": 1,
+      "rounds_paired": 0,
       "rounds_played": 0,
       "final_round": false,
       "reportStatus": {
@@ -2746,31 +2345,6 @@
         9
       ],
       "pairings": [
-        {
-          "white": 5,
-          "black": 1,
-          "board": 40
-        },
-        {
-          "white": 2,
-          "black": 6,
-          "board": 41
-        },
-        {
-          "white": 7,
-          "black": 3,
-          "board": 42
-        },
-        {
-          "white": 4,
-          "black": 8,
-          "board": 43
-        },
-        {
-          "white": 9,
-          "black": 0,
-          "board": 0
-        }
       ],
       "tiebreaks": [
       ],
@@ -2786,19 +2360,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            5
           ],
           "boards": [
-            40
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2812,19 +2381,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            6
           ],
           "boards": [
-            41
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2838,19 +2402,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            7
           ],
           "boards": [
-            42
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2864,19 +2423,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            8
           ],
           "boards": [
-            43
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2890,19 +2444,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            1
           ],
           "boards": [
-            40
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2916,19 +2465,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            2
           ],
           "boards": [
-            41
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2942,19 +2486,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            3
           ],
           "boards": [
-            42
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2968,19 +2507,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            4
           ],
           "boards": [
-            43
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-9"
@@ -2994,19 +2528,14 @@
           "tiebreaks": [
           ],
           "results": [
-            "B"
           ],
           "colors": [
-            "-"
           ],
           "ops": [
-            0
           ],
           "boards": [
-            0
           ],
           "cumulatives": [
-            1
           ],
           "score": 0,
           "place": "1-9"
@@ -3017,7 +2546,7 @@
     },
     {
       "section": "Unrated K to 6",
-      "rounds_paired": 1,
+      "rounds_paired": 0,
       "rounds_played": 0,
       "final_round": false,
       "reportStatus": {
@@ -3044,21 +2573,6 @@
         6
       ],
       "pairings": [
-        {
-          "white": 4,
-          "black": 1,
-          "board": 45
-        },
-        {
-          "white": 2,
-          "black": 5,
-          "board": 46
-        },
-        {
-          "white": 6,
-          "black": 3,
-          "board": 47
-        }
       ],
       "tiebreaks": [
       ],
@@ -3074,19 +2588,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            4
           ],
           "boards": [
-            45
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-6"
@@ -3100,19 +2609,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            5
           ],
           "boards": [
-            46
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-6"
@@ -3126,19 +2630,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            6
           ],
           "boards": [
-            47
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-6"
@@ -3152,19 +2651,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            1
           ],
           "boards": [
-            45
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-6"
@@ -3178,19 +2672,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            2
           ],
           "boards": [
-            46
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-6"
@@ -3204,19 +2693,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            3
           ],
           "boards": [
-            47
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-6"
@@ -3227,7 +2711,7 @@
     },
     {
       "section": "Unrated K to 8",
-      "rounds_paired": 1,
+      "rounds_paired": 0,
       "rounds_played": 0,
       "final_round": false,
       "reportStatus": {
@@ -3272,66 +2756,6 @@
         24
       ],
       "pairings": [
-        {
-          "white": 13,
-          "black": 1,
-          "board": 48
-        },
-        {
-          "white": 2,
-          "black": 14,
-          "board": 49
-        },
-        {
-          "white": 15,
-          "black": 3,
-          "board": 50
-        },
-        {
-          "white": 4,
-          "black": 16,
-          "board": 51
-        },
-        {
-          "white": 17,
-          "black": 5,
-          "board": 52
-        },
-        {
-          "white": 6,
-          "black": 18,
-          "board": 53
-        },
-        {
-          "white": 19,
-          "black": 7,
-          "board": 54
-        },
-        {
-          "white": 8,
-          "black": 20,
-          "board": 55
-        },
-        {
-          "white": 21,
-          "black": 9,
-          "board": 56
-        },
-        {
-          "white": 10,
-          "black": 22,
-          "board": 57
-        },
-        {
-          "white": 23,
-          "black": 11,
-          "board": 58
-        },
-        {
-          "white": 12,
-          "black": 24,
-          "board": 59
-        }
       ],
       "tiebreaks": [
       ],
@@ -3347,19 +2771,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            13
           ],
           "boards": [
-            48
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3373,19 +2792,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            14
           ],
           "boards": [
-            49
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3399,19 +2813,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            15
           ],
           "boards": [
-            50
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3425,19 +2834,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            16
           ],
           "boards": [
-            51
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3451,19 +2855,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            17
           ],
           "boards": [
-            52
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3477,19 +2876,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            18
           ],
           "boards": [
-            53
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3503,19 +2897,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            19
           ],
           "boards": [
-            54
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3529,19 +2918,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            20
           ],
           "boards": [
-            55
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3555,19 +2939,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            21
           ],
           "boards": [
-            56
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3581,19 +2960,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            22
           ],
           "boards": [
-            57
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3607,19 +2981,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            23
           ],
           "boards": [
-            58
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3633,19 +3002,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            24
           ],
           "boards": [
-            59
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3659,19 +3023,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            1
           ],
           "boards": [
-            48
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3685,19 +3044,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            2
           ],
           "boards": [
-            49
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3711,19 +3065,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            3
           ],
           "boards": [
-            50
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3737,19 +3086,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            4
           ],
           "boards": [
-            51
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3763,19 +3107,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            5
           ],
           "boards": [
-            52
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3789,19 +3128,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            6
           ],
           "boards": [
-            53
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3815,19 +3149,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            7
           ],
           "boards": [
-            54
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3841,19 +3170,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            8
           ],
           "boards": [
-            55
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3867,19 +3191,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            9
           ],
           "boards": [
-            56
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3893,19 +3212,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            10
           ],
           "boards": [
-            57
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3919,19 +3233,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "W"
           ],
           "ops": [
-            11
           ],
           "boards": [
-            58
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
@@ -3945,19 +3254,14 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
           ],
           "colors": [
-            "B"
           ],
           "ops": [
-            12
           ],
           "boards": [
-            59
           ],
           "cumulatives": [
-            0
           ],
           "score": 0,
           "place": "1-24"
