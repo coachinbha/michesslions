@@ -1,54 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#000000" />
-<meta name="google" content="notranslate" />
 <title>Check-In — MI Chess Lions</title>
 <!--
-  MI CHESS LIONS CHECK-IN KIOSK · release 2026-12-16.2
-  ─────────────────────────────────────────────────────────────────────
-  DEPLOY: commit this file to the GitHub Pages repo root → michesslions.com/kiosk.html
-  EDIT ONE LINE: SYNC_URL (search for "YOUR-SUBDOMAIN") → your Worker's /sync URL.
-
-  · No <input>/<textarea>/contenteditable anywhere → the system OSK can never
-    appear. Typing = built-in OSK or hardware keys.
-  · Roster: /pairings.json (repo root) with ./ fallbacks. Presence: localStorage.
-  · Sections with rounds_paired > 0 (or non-empty pairings) are excluded.
-  · ADMIN PIN 95139513 is intentionally public. Gates TD mode (5 quick taps on
-    the clock) and "Ask TD to Undo". The success sheet's "that wasn't me"
-    correction is self-serve — no password.
-  · SYNC KEY IS NEVER IN THIS FILE / NEVER IN GITHUB. One-time, on the device:
-        https://michesslions.com/kiosk.html#sync=YOUR-WORKER-SECRET
-    Stored in this device's localStorage; the hash is stripped immediately.
-    Clear it with #sync=off . TD bar ▸ Cloud shows status and setup.
-  · Push cadence: on every change (throttled) + every 30s. Offline-safe:
-    localStorage stays authoritative and the mirror catches up.
-  · QA: kiosk.html?selftest=1 (edge cases + device diagnostics), ?demo=1 (sample).
-  · SURFACE GO / FIREFOX: see deployment guide (powercfg, relaunch loop,
-    assigned access). Use a NORMAL Firefox profile so localStorage persists.
+  MI CHESS LIONS CHECK-IN KIOSK · build 2026-12-14.3
+  · The page contains NO <input>/<textarea>/contenteditable — it can never
+    request the system on-screen keyboard. Typing = built-in OSK or hardware keys.
+  · Labeled KEYBOARD ON / KEYBOARD OFF toggle at the top right of the search bar.
+  · Data: /pairings.json (repo root) with ./ fallbacks; presence in localStorage.
+  · Sections with rounds_paired > 0 are excluded from check-in automatically.
+  · Password 95139513 (in-page by design): gates TD mode (5 quick taps on the
+    clock) and "Undo check-in" on an already-checked-in player.
+  · Launch (Firefox kiosk, normal profile so localStorage persists):
+      "$(command -v firefox || command -v firefox-esr)" --kiosk "https://michesslions.com/kiosk.html"
 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
 <style>
   :root { --bg:#fff; --text:#000; --g100:#f8f8f8; --g200:#e5e5e5; --g400:#999; --g600:#555; --warn:#cc3333; }
-  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; touch-action:pan-x pan-y; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
   html { -webkit-text-size-adjust:100%; }
   html, body { overscroll-behavior:none; }
   body {
-    font-family:'Montserrat','Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text);
+    font-family:'Montserrat',sans-serif; background:var(--bg); color:var(--text);
     font-size:15px; line-height:1.4; overflow:hidden;
-    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    user-select:none; -webkit-user-select:none; touch-action:manipulation;
   }
-  button { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; cursor:pointer; }
+  button { font-family:'Montserrat',sans-serif; cursor:pointer; touch-action:manipulation; }
   button:focus-visible { outline:2px solid #000; outline-offset:2px; }
   .topbar button:focus-visible, .tdbar button:focus-visible { outline-color:#fff; }
 
   #app { position:fixed; inset:0; display:flex; flex-direction:column; }
   #app.hidden { display:none; }
 
+  /* top bar */
   .topbar { background:#000; color:#fff; display:flex; align-items:center; gap:0.7rem; padding:0 1rem; height:48px; flex-shrink:0;
     font-size:0.7rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; }
   .topbar .brand { white-space:nowrap; font-weight:900; }
@@ -62,40 +51,42 @@
   .demo-chip { display:none; background:none; border:1.5px dashed #fff; color:#fff; font-size:0.55rem; font-weight:700;
     letter-spacing:0.5px; text-transform:uppercase; padding:0.25rem 0.5rem; }
   .demo-chip.visible { display:block; }
-  .clock { font-variant-numeric:tabular-nums; font-weight:900; font-size:0.95rem; padding:0.5rem 0.35rem; }
+  .clock { font-variant-numeric:tabular-nums; font-weight:900; font-size:0.95rem; padding:0.5rem 0.15rem; }
   .storage-warn { color:#ffbbbb; font-size:0.58rem; font-weight:700; white-space:nowrap; }
 
+  /* toast */
   .toast { position:fixed; top:56px; left:50%; transform:translate(-50%,-12px); background:#000; color:#fff;
     border:2px solid #fff; box-shadow:0 6px 24px rgba(0,0,0,0.35); padding:0.6rem 1.1rem; max-width:92vw; text-align:center;
     font-size:0.66rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
     opacity:0; pointer-events:none; transition:opacity 0.2s ease, transform 0.2s ease; z-index:4500; }
   .toast.visible { opacity:1; transform:translate(-50%,0); }
 
+  /* TD bar */
   .tdbar { display:none; background:#000; color:#fff; border-top:1px solid rgba(255,255,255,0.25);
-    align-items:center; gap:0.45rem; padding:0.4rem 1rem; flex-shrink:0; flex-wrap:wrap;
+    align-items:center; gap:0.45rem; padding:0.4rem 1rem; flex-shrink:0;
     font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
   .tdbar.visible { display:flex; }
-  .tdbar .lbl { flex:1; opacity:0.65; min-width:140px; }
+  .tdbar .lbl { flex:1; opacity:0.65; }
   .tdbar button { background:none; border:1.5px solid rgba(255,255,255,0.5); color:#fff;
-    font-size:0.58rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:0.5rem 0.75rem; }
+    font-size:0.58rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:0.45rem 0.75rem; }
   .tdbar button:active { background:#fff; color:#000; }
   .tdbar button.danger { border-color:var(--warn); color:#ff9999; }
-  .tdbar button.live { border-color:#fff; }
 
+  /* search (display only — never focuses an editable element) */
   .searchbar { display:flex; gap:0.45rem; padding:0.55rem 1rem; border-bottom:2px solid #000; flex-shrink:0; }
-  .search-wrap { flex:1; position:relative; display:flex; min-width:0; }
+  .search-wrap { flex:1; position:relative; display:flex; }
   .search-display { flex:1; display:flex; align-items:center; border:2px solid var(--g200); background:var(--g100);
     padding:0 2.5rem 0 0.9rem; min-height:52px; cursor:text; overflow:hidden; white-space:nowrap;
     font-size:clamp(1rem,2.6vh,1.3rem); font-weight:900; text-transform:uppercase; letter-spacing:1px; color:#000; }
   .search-display.active { border-color:#000; background:#fff; }
-  .search-display .placeholder { color:var(--g400); font-weight:700; font-size:0.78rem; letter-spacing:0.5px;
-    overflow:hidden; text-overflow:ellipsis; }
+  .search-display .placeholder { color:var(--g400); font-weight:700; font-size:0.78rem; letter-spacing:0.5px; }
   .caret { display:inline-block; width:3px; height:1.15em; background:#000; margin-left:3px; vertical-align:middle;
     animation:pulse 1s steps(1) infinite; flex-shrink:0; }
   .search-clear { position:absolute; right:0.25rem; top:50%; transform:translateY(-50%); background:none; border:none;
-    font-size:1rem; color:var(--g400); padding:0.6rem 0.7rem; display:none; }
+    font-size:1rem; color:var(--g400); padding:0.5rem 0.6rem; display:none; }
   .search-clear.visible { display:block; }
 
+  /* labeled keyboard on/off toggle */
   .kb-toggle { display:flex; align-items:center; justify-content:center; gap:0.5rem; flex-shrink:0;
     border:2px solid var(--g200); background:#fff; color:var(--g600); padding:0 0.85rem; min-width:112px; }
   .kb-toggle .kb-ico { font-size:1.15rem; line-height:1; }
@@ -106,6 +97,7 @@
   .kb-toggle.active { background:#000; color:#fff; border-color:#000; }
   .kb-toggle.active .kb-word { opacity:0.75; }
 
+  /* chips */
   .chips { display:flex; align-items:center; gap:0.45rem; padding:0.45rem 1rem; border-bottom:1px solid var(--g200); flex-shrink:0; }
   .sec-scroll { flex:1; display:flex; gap:0.35rem; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--g200) transparent; }
   .sec-scroll::-webkit-scrollbar { height:6px; }
@@ -113,24 +105,21 @@
   .sec-scroll::-webkit-scrollbar-thumb { background:var(--g200); }
   .sec-scroll::-webkit-scrollbar-thumb:hover { background:#000; }
   .chip { border:2px solid var(--g200); background:#fff; color:var(--g600); white-space:nowrap;
-    padding:0.5rem 0.75rem; font-size:0.6rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; }
+    padding:0.4rem 0.7rem; font-size:0.6rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; }
   .chip.active { background:#000; color:#fff; border-color:#000; }
   .chip.started { border-style:dashed; color:var(--g400); cursor:default; }
   .status-filter { display:flex; gap:0.3rem; flex-shrink:0; }
   .sf-btn { border:2px solid var(--g200); background:#fff; color:var(--g400);
-    padding:0.5rem 0.65rem; font-size:0.58rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; }
+    padding:0.4rem 0.6rem; font-size:0.58rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; }
   .sf-btn.active { background:#000; color:#fff; border-color:#000; }
 
+  /* roster */
   .roster { flex:1; overflow-y:auto; overscroll-behavior:contain; padding:0 1rem 0.75rem;
     scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
-  .roster::-webkit-scrollbar, .sheet::-webkit-scrollbar, .export-text::-webkit-scrollbar,
-  .diag-body::-webkit-scrollbar, .state-screen::-webkit-scrollbar { width:10px; }
-  .roster::-webkit-scrollbar-track, .sheet::-webkit-scrollbar-track, .export-text::-webkit-scrollbar-track,
-  .diag-body::-webkit-scrollbar-track, .state-screen::-webkit-scrollbar-track { background:var(--g100); border-left:1px solid var(--g200); }
-  .roster::-webkit-scrollbar-thumb, .sheet::-webkit-scrollbar-thumb, .export-text::-webkit-scrollbar-thumb,
-  .diag-body::-webkit-scrollbar-thumb, .state-screen::-webkit-scrollbar-thumb { background:#000; border:3px solid var(--g100); }
-  .roster::-webkit-scrollbar-thumb:hover, .sheet::-webkit-scrollbar-thumb:hover, .export-text::-webkit-scrollbar-thumb:hover,
-  .diag-body::-webkit-scrollbar-thumb:hover, .state-screen::-webkit-scrollbar-thumb:hover { background:var(--g600); }
+  .roster::-webkit-scrollbar, .sheet::-webkit-scrollbar, .export-text::-webkit-scrollbar { width:10px; }
+  .roster::-webkit-scrollbar-track, .sheet::-webkit-scrollbar-track, .export-text::-webkit-scrollbar-track { background:var(--g100); border-left:1px solid var(--g200); }
+  .roster::-webkit-scrollbar-thumb, .sheet::-webkit-scrollbar-thumb, .export-text::-webkit-scrollbar-thumb { background:#000; border:3px solid var(--g100); }
+  .roster::-webkit-scrollbar-thumb:hover, .sheet::-webkit-scrollbar-thumb:hover, .export-text::-webkit-scrollbar-thumb:hover { background:var(--g600); }
   .row { display:flex; align-items:center; gap:0.75rem; width:100%; text-align:left; background:#fff; border:none;
     border-bottom:1px solid var(--g200); padding:0.55rem 0.3rem; min-height:58px; }
   .row:active { background:var(--g100); }
@@ -141,23 +130,22 @@
   .row.here .tick { background:#000; border-color:#000; }
   .row.started .tick { color:var(--g400); font-size:0.7rem; }
   .row .info { flex:1; min-width:0; }
-  .row .nm { display:block; font-size:clamp(0.95rem,2.3vh,1.15rem); font-weight:700; text-transform:uppercase;
-    letter-spacing:0.3px; overflow-wrap:anywhere; }
+  .row .nm { font-size:clamp(0.95rem,2.3vh,1.15rem); font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
   .row .nm mark { background:#000; color:#fff; padding:0 2px; }
-  .row .sub { display:block; font-size:0.6rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase;
-    color:var(--g400); margin-top:1px; overflow-wrap:anywhere; }
-  .row .right { flex-shrink:0; text-align:right; max-width:38%; }
+  .row .sub { font-size:0.6rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; color:var(--g400); margin-top:1px; }
+  .row .right { flex-shrink:0; text-align:right; }
   .pill { display:inline-block; padding:0.3rem 0.6rem; font-size:0.56rem; font-weight:700; letter-spacing:0.5px;
     text-transform:uppercase; border:2px solid var(--g200); color:var(--g400); }
   .row.here .pill { background:#000; color:#fff; border-color:#000; }
   .row .time { display:block; font-size:0.56rem; font-weight:700; color:var(--g400); margin-top:2px; font-variant-numeric:tabular-nums; }
   .list-empty { padding:2.5rem 1rem; text-align:center; color:var(--g400); font-size:0.78rem; font-weight:700;
-    letter-spacing:0.5px; text-transform:uppercase; line-height:2; overflow-wrap:anywhere; }
+    letter-spacing:0.5px; text-transform:uppercase; line-height:2; }
   .list-empty .big { display:block; font-size:1.35rem; color:#000; margin-bottom:0.4rem; letter-spacing:-0.3px; }
   .pulse-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#000; margin-right:0.5rem;
     animation:pulse 1.2s ease-in-out infinite; vertical-align:middle; }
   @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
 
+  /* OSK */
   .keyboard { display:none; flex-shrink:0; background:var(--g100); border-top:2px solid #000;
     padding:0.45rem; height:clamp(185px,30vh,255px); flex-direction:column; gap:0.35rem; }
   .keyboard.visible { display:flex; }
@@ -170,29 +158,22 @@
   .key.space { flex:5; }
   .keyboard.id-mode .kb-row { max-width:420px; margin:0 auto; width:100%; }
 
+  /* overlays / sheet */
   .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:3000; display:flex; align-items:flex-end; justify-content:center;
-    opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.2s ease, visibility 0s linear 0.2s; }
+    opacity:0; pointer-events:none; transition:opacity 0.2s ease; }
   .overlay.center { align-items:center; }
-  .overlay.visible { opacity:1; visibility:visible; pointer-events:all; transition:opacity 0.2s ease; }
+  .overlay.visible { opacity:1; pointer-events:all; }
   .sheet { background:#fff; width:100%; max-width:560px; border-top:4px solid #000; padding:1.25rem 1.25rem 1.4rem; text-align:center;
     transform:translateY(24px); transition:transform 0.25s cubic-bezier(0.34,1.2,0.64,1); max-height:88vh; overflow-y:auto;
     scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
   .overlay.visible .sheet { transform:translateY(0); }
   .sheet-label { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--g400); margin-bottom:0.5rem; }
-  .sheet-name { font-size:clamp(1.4rem,4.5vh,2.2rem); font-weight:900; text-transform:uppercase; letter-spacing:-0.5px;
-    line-height:1.1; margin-bottom:0.8rem; overflow-wrap:anywhere; }
+  .sheet-name { font-size:clamp(1.4rem,4.5vh,2.2rem); font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; line-height:1.1; margin-bottom:0.8rem; }
   .badge-row { display:flex; gap:0.4rem; flex-wrap:wrap; justify-content:center; margin-bottom:1rem; }
-  .badge { border:2px solid #000; padding:0.35rem 0.75rem; font-size:0.68rem; font-weight:700; letter-spacing:0.5px;
-    text-transform:uppercase; max-width:100%; overflow-wrap:anywhere; }
+  .badge { border:2px solid #000; padding:0.35rem 0.75rem; font-size:0.68rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
   .badge.solid { background:#000; color:#fff; }
   .badge.gray { border-color:var(--g200); color:var(--g600); background:var(--g100); }
-  .badge.warn { border-color:var(--warn); color:var(--warn); }
-  .sheet-note { font-size:0.78rem; color:var(--g600); line-height:1.7; max-width:440px; margin:0 auto 1rem; }
-  .sheet-code { font-family:monospace; font-size:0.68rem; background:var(--g100); border:2px solid var(--g200);
-    padding:0.65rem 0.7rem; margin:0 auto 1rem; max-width:460px; text-align:left; overflow-wrap:anywhere;
-    user-select:text; -webkit-user-select:text; line-height:1.7; }
-  .kv { max-width:460px; margin:0 auto 1rem; text-align:left; font-size:0.74rem; line-height:1.95; color:var(--g600); }
-  .kv b { color:#000; font-weight:700; }
+  .sheet-note { font-size:0.78rem; color:var(--g600); line-height:1.7; max-width:420px; margin:0 auto 1rem; }
   .sheet-btns { display:flex; gap:0.55rem; }
   .btn-primary { flex:2; padding:1.05rem 1rem; background:#000; color:#fff; border:2px solid #000;
     font-size:clamp(0.85rem,2.3vh,1.1rem); font-weight:900; letter-spacing:0.7px; text-transform:uppercase; }
@@ -208,40 +189,34 @@
     text-transform:uppercase; color:var(--g400); text-decoration:underline; padding:0.5rem; }
   .countdown { font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:var(--g400); margin-top:0.7rem; }
 
+  /* password */
   .pin-sheet { background:#fff; border-top:4px solid #000; padding:1.5rem; width:min(340px,92vw); text-align:center; }
   .pin-title { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.9rem; }
   .pin-dots { display:flex; gap:0.5rem; justify-content:center; margin-bottom:1rem; }
   .pin-dot { width:13px; height:13px; border-radius:50%; border:2px solid #000; flex-shrink:0; }
   .pin-dot.filled { background:#000; }
   .pin-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:0.4rem; }
-  .pin-key { border:2px solid var(--g200); background:#fff; font-size:1.2rem; font-weight:700; padding:0.9rem 0; }
+  .pin-key { border:2px solid var(--g200); background:#fff; font-size:1.2rem; font-weight:700; padding:0.8rem 0; }
   .pin-key:active { background:#000; color:#fff; }
   .pin-sheet.shake { animation:shake 0.3s; }
   @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
 
-  .export-sheet, .diag-sheet { background:#fff; border-top:4px solid #000; width:min(700px,94vw); max-height:86vh;
-    display:flex; flex-direction:column; padding:1.1rem; gap:0.65rem; }
-  .export-sheet h3, .diag-sheet h3 { font-size:0.72rem; font-weight:900; letter-spacing:0.8px; text-transform:uppercase; }
+  /* export (selectable text, not an editable field) */
+  .export-sheet { background:#fff; border-top:4px solid #000; width:min(700px,94vw); max-height:86vh; display:flex; flex-direction:column;
+    padding:1.1rem; gap:0.65rem; }
+  .export-sheet h3 { font-size:0.72rem; font-weight:900; letter-spacing:0.8px; text-transform:uppercase; }
   .export-text { flex:1; min-height:200px; max-height:52vh; overflow:auto; border:2px solid var(--g200); padding:0.65rem;
     font-family:monospace; font-size:0.7rem; line-height:1.6; white-space:pre; background:#fff;
     user-select:text; -webkit-user-select:text; cursor:text;
     scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
   .export-btns { display:flex; gap:0.45rem; }
-  .export-btns button { flex:1; border:2px solid #000; background:#fff; padding:0.7rem; font-size:0.64rem; font-weight:700;
+  .export-btns button { flex:1; border:2px solid #000; background:#fff; padding:0.65rem; font-size:0.64rem; font-weight:700;
     letter-spacing:0.5px; text-transform:uppercase; }
   .export-btns button.primary { background:#000; color:#fff; }
-  .diag-body { flex:1; min-height:180px; max-height:56vh; overflow:auto; border:2px solid var(--g200); background:var(--g100);
-    padding:0.7rem 0.9rem; font-family:monospace; font-size:0.68rem; line-height:1.9; text-align:left;
-    user-select:text; -webkit-user-select:text; scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
-  .diag-body .ok::before { content:'✓ '; font-weight:900; }
-  .diag-body .bad { color:var(--warn); font-weight:700; }
-  .diag-body .bad::before { content:'✗ '; }
-  .diag-body .hd { font-weight:900; border-bottom:1px solid var(--g200); margin:0.5rem 0 0.25rem; padding-bottom:0.15rem; }
-  .diag-sum { font-size:0.72rem; font-weight:900; letter-spacing:0.6px; text-transform:uppercase; }
-  .diag-sum.bad { color:var(--warn); }
 
+  /* full-page states */
   .state-screen { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:2rem; gap:0.9rem; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
+    text-align:center; padding:2rem; gap:0.9rem; overflow-y:auto; }
   .state-screen.visible { display:flex; }
   .state-screen .icon { font-size:3.5rem; opacity:0.15; }
   .state-screen h1 { font-size:clamp(1.4rem,4.5vh,2.2rem); font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; }
@@ -251,7 +226,7 @@
     letter-spacing:0.5px; text-transform:uppercase; }
   .state-screen .btn-row button.primary { background:#000; color:#fff; }
   .err-list { width:min(560px,92vw); border:2px solid var(--g200); background:var(--g100); text-align:left;
-    font-family:monospace; font-size:0.68rem; line-height:1.9; padding:0.7rem 0.9rem; color:var(--g600); overflow-wrap:anywhere; }
+    font-family:monospace; font-size:0.68rem; line-height:1.9; padding:0.7rem 0.9rem; color:var(--g600); }
   .err-list b { color:#000; }
   .err-hint { width:min(560px,92vw); border-left:3px solid #000; background:var(--g100); text-align:left;
     font-size:0.72rem; line-height:1.8; padding:0.7rem 0.9rem; color:var(--g600); }
@@ -278,12 +253,11 @@
     <span class="storage-warn" id="storageWarn"></span>
     <span class="head-count" id="headCount">—</span>
     <span class="net"><span class="net-dot" id="netDot"></span><span class="net-label" id="netLabel">…</span></span>
-    <span class="clock" id="clock" title="TD: 5 quick taps">--:--</span>
+    <span class="clock" id="clock">--:--</span>
   </div>
 
   <div class="tdbar" id="tdBar">
-    <span class="lbl">TD mode · build <span id="tdBuild"></span> — tap a row to toggle · <span id="tdUpdated"></span></span>
-    <button id="tdSync">Cloud · …</button>
+    <span class="lbl">TD mode · build 2026-12-14.3 — tap a row to toggle · <span id="tdUpdated"></span></span>
     <button id="tdExport">Export CSV</button>
     <button class="danger" id="tdReset">Reset</button>
     <button id="tdExit">Exit TD</button>
@@ -292,7 +266,7 @@
   <div class="searchbar">
     <div class="search-wrap">
       <div class="search-display" id="searchDisplay" aria-label="Search your name or USCF ID"></div>
-      <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      <button class="search-clear" id="searchClear">✕</button>
     </div>
     <button class="kb-toggle active" id="kbToggle" aria-pressed="true" title="Toggle the on-screen keyboard">
       <span class="kb-ico" aria-hidden="true">⌨</span>
@@ -339,7 +313,7 @@
 
 <div class="overlay center" id="pinOverlay">
   <div class="pin-sheet" id="pinSheet">
-    <div class="pin-title" id="pinTitle">Tournament Director PIN</div>
+    <div class="pin-title" id="pinTitle">Enter password</div>
     <div class="pin-dots" id="pinDots"></div>
     <div class="pin-pad" id="pinPad"></div>
   </div>
@@ -357,19 +331,8 @@
   </div>
 </div>
 
-<div class="overlay center" id="diagOverlay">
-  <div class="diag-sheet">
-    <h3>Kiosk self-test · device diagnostics</h3>
-    <div class="diag-sum" id="diagSum"></div>
-    <div class="diag-body" id="diagBody"></div>
-    <div class="export-btns">
-      <button class="primary" id="diagRerun">Run again</button>
-      <button id="diagClose">Close</button>
-    </div>
-  </div>
-</div>
-
 <script>
+/* Watchdog: if the main script below fails to parse/start, say so on screen. */
 window.__kioskBoot = false;
 setTimeout(function () {
   if (!window.__kioskBoot) {
@@ -382,114 +345,53 @@ setTimeout(function () {
 
 <script>
 /* ════════════════════════════════════════════════════════════════════
-   MI CHESS LIONS — CHECK-IN KIOSK · release 2026-12-16.2
-   ADMIN PIN 95139513 is public by design. The cloud sync key is
-   device-only (localStorage), provisioned via kiosk.html#sync=SECRET.
+   MI CHESS LIONS — CHECK-IN KIOSK  (kiosk.html, local-only presence)
+   build 2026-12-14.3
+   No editable elements exist → the system OSK is never requested.
+   Data : /pairings.json at the Pages repo root, with ./ fallbacks.
+   Rule : sections with rounds_paired > 0 (or non-empty pairings) have
+          started — their players are excluded from check-in.
+   Store: localStorage, keyed per event.
+   Auth : password 95139513 (in-page by design). Gates TD mode
+          (5 quick taps on the clock) and undoing a check-in.
 ════════════════════════════════════════════════════════════════════ */
-const BUILD      = '2026-12-16.2';
 const CANDIDATES = ['/pairings.json', './pairings.json', 'pairings.json'];
 const ADMIN_PIN  = '95139513';
 const REFRESH_MS = 60000;
 const IDLE_MS    = 45000;
-const TD_IDLE_MS = 120000;
 const SUCCESS_SECS = 5;
 const ERR_RETRY_SECS = 15;
 const FETCH_TIMEOUT = 8000;
 const CACHE_KEY  = 'cl_roster_cache_v1';
 
-/* ▼▼ EDIT THIS ONE LINE AFTER DEPLOYING THE WORKER ▼▼ */
-const SYNC_URL  = 'https://td-kiosk.windsorchesslions.workers.dev/';
-/* ▲▲ EDIT THIS ONE LINE ▲▲ */
-const SYNC_EVERY_MS = 30000;
-const SYNC_MIN_GAP  = 3000;
-const SYNC_STORE_KEY = 'cl_sync_key_v1';
-
-const PARAMS = new URLSearchParams(location.search);
-
 let data = null, store = { checks:{} }, storeKey = null;
-let storageOk = true, liveFetchOk = false, demoMode = false, fetching = false;
+let storageOk = true, liveFetchOk = false, demoMode = false;
 let winningPath = null, lastFetch = null, exportCsv = '';
-let query = '', sectionFilter = '', statusFilter = 'all';
+let query = '', sectionFilter = -1, statusFilter = 'all';
 let kbOpen = true, kbMode = 'name', tdMode = false;
-let lastMatches = [], lastTouch = Date.now(), sheetCtx = null;
+let lastMatches = [], lastTouch = Date.now();
 let successTimer = null, successLeft = 0, errRetryLeft = ERR_RETRY_SECS;
 let clockTaps = [], pinBuf = '', authCb = null, toastTimer = null;
-let listQueued = false, lastErrToast = 0;
-let syncKey = '', syncTimer = null, syncInFlight = false, syncLastAttempt = 0;
-let syncLastOk = 0, syncLastErr = '', syncState = 'off', syncLastEvent = '';
-
-(function provisionSync() {
-  try {
-    const v = parseSyncHash(location.hash);
-    if (v === 'off') localStorage.removeItem(SYNC_STORE_KEY);
-    else if (v) localStorage.setItem(SYNC_STORE_KEY, v);
-    if (v) history.replaceState(null, '', location.pathname + location.search);
-  } catch (e) {}
-  try { syncKey = localStorage.getItem(SYNC_STORE_KEY) || ''; } catch (e) {}
-})();
 
 const $ = id => document.getElementById(id);
 const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const FOLD = { 'ø':'o','Ø':'o','đ':'d','Đ':'d','ł':'l','Ł':'l','ß':'ss','æ':'ae','Æ':'ae',
-  'œ':'oe','Œ':'oe','þ':'th','Þ':'th','ð':'d','Ð':'d','ı':'i',
-  '’':"'",'‘':"'",'“':'"','”':'"','–':'-','—':'-','\u00A0':' ',
-  '.':'','(':'',')':'','/':' ',',':' ' };
-function foldChar(c) {
-  const m = FOLD[c];
-  if (m !== undefined) return m;
-  return c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-function foldStr(s) {
-  s = String(s ?? '');
-  let out = ''; const map = [];
-  for (let i = 0; i < s.length; i++) {
-    const f = foldChar(s[i]);
-    for (let j = 0; j < f.length; j++) {
-      if (f[j] === ' ' && (out === '' || out.endsWith(' '))) continue;
-      out += f[j]; map.push(i);
-    }
-  }
-  return { out, map };
-}
-function hl(text, qOverride) {
-  const q = (qOverride === undefined ? query : qOverride).trim().toLowerCase();
-  if (!q) return esc(text);
-  const fq = foldStr(q).out;
-  if (!fq) return esc(text);
-  const { out, map } = foldStr(text);
-  const idx = out.indexOf(fq);
-  if (idx === -1) return esc(text);
-  const s = map[idx];
-  let e = map[idx + fq.length - 1] + 1;
-  while (e < text.length && /[\u0300-\u036f]/.test(text[e])) e++;
-  return esc(text.slice(0, s)) + '<mark>' + esc(text.slice(s, e)) + '</mark>' + esc(text.slice(e));
-}
-
 function shortName(n) {
   if (!n) return '—';
-  const p = String(n).split(',');
-  return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : String(n).trim();
+  const p = n.split(',');
+  return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : n.trim();
 }
 const displayName = p => (p.player_title ? p.player_title + ' ' : '') + shortName(p.name);
 function lastNameKey(p) {
-  const n = String(p.name || '').trim();
-  if (!n) return '';
+  const n = p.name.trim();
   if (n.includes(',')) return n.split(',')[0].trim().toLowerCase();
   const parts = n.split(/\s+/);
   return parts[parts.length - 1].toLowerCase();
 }
-const fmtTime = t => { const d = new Date(t); return isFinite(d.getTime())
-  ? d.toLocaleTimeString([], { hour:'numeric', minute:'2-digit' }) : '—'; };
-const fmtDateTime = t => { const d = new Date(t); return isFinite(d.getTime()) ? d.toLocaleString() : ''; };
-const playerKey = (p, sec) => p.id1
-  ? 'id:' + p.id1
-  : 'nm:' + p.name.toLowerCase() + '|' + sec.section + (p._dup ? '|pn:' + p.pair_number : '');
-const isStarted = sec => (Number(sec.rounds_paired) > 0) ||
-  (Array.isArray(sec.pairings) && sec.pairings.length > 0);
-
+const fmtTime = t => new Date(t).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+const playerKey = (p, sec) => p.id1 ? 'id:' + p.id1 : 'nm:' + p.name.trim().toLowerCase() + '|' + sec.section;
+const isStarted = sec => (sec.rounds_paired > 0) || (sec.pairings && sec.pairings.length > 0);
 function toast(msg) {
   const t = $('toast');
   t.textContent = msg;
@@ -498,47 +400,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('visible'), 2600);
 }
 
-function normalizeData(raw) {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Roster JSON is not an object');
-  const ev = (raw.event && typeof raw.event === 'object') ? raw.event : {};
-  const clean = {
-    event: { name: String(ev.name ?? 'Chess tournament').trim() || 'Chess tournament',
-             date: ev.date == null ? '' : String(ev.date) },
-    sections: []
-  };
-  const secs = Array.isArray(raw.sections) ? raw.sections : [];
-  secs.forEach((s, i) => {
-    if (!s || typeof s !== 'object') return;
-    const sec = {
-      section: String(s.section ?? ('Section ' + (i + 1))).trim() || ('Section ' + (i + 1)),
-      rounds_paired: Number(s.rounds_paired) || 0,
-      pairings: Array.isArray(s.pairings) ? s.pairings : [],
-      players: []
-    };
-    const list = Array.isArray(s.players) ? s.players : [];
-    const nameCount = {};
-    list.forEach(p => {
-      if (!p || typeof p !== 'object') return;
-      const q = {
-        name: String(p.name ?? '').trim() || '(unnamed player)',
-        id1: p.id1 == null ? '' : String(p.id1).trim(),
-        rating: parseInt(String(p.rating ?? '').replace(/\D/g, ''), 10) || 0,
-        player_title: p.player_title == null ? '' : String(p.player_title).trim(),
-        pair_number: Number(p.pair_number) || 0
-      };
-      q._disp = displayName(q);
-      q._fold = foldStr(q._disp).out;
-      q._foldRaw = foldStr(q.name).out;
-      q._sort = lastNameKey(q);
-      sec.players.push(q);
-      if (!q.id1) { const k = q.name.toLowerCase(); nameCount[k] = (nameCount[k] || 0) + 1; }
-    });
-    sec.players.forEach(q => { q._dup = !q.id1 && nameCount[q.name.toLowerCase()] > 1; });
-    clean.sections.push(sec);
-  });
-  return clean;
-}
-
+/* ── sample roster (explicit preview only; never shown silently) ── */
 function P(name, pn, id, rating, title) {
   const p = { name, pair_number:pn, rating:rating || 0, results:[], colors:[], ops:[], boards:[], cumulatives:[], score:0 };
   if (id) p.id1 = id;
@@ -564,6 +426,7 @@ const DEMO = {
   ]
 };
 
+/* ── storage ── */
 function probeStorage() {
   try { localStorage.setItem('cl_probe','1'); localStorage.removeItem('cl_probe'); }
   catch (e) { storageOk = false; }
@@ -577,167 +440,54 @@ function loadStore() {
   store = { checks:{} };
   try {
     const raw = localStorage.getItem(key);
-    if (raw) {
-      const p = JSON.parse(raw);
-      if (p && typeof p.checks === 'object' && p.checks !== null && !Array.isArray(p.checks)) store = p;
-    }
+    if (raw) { const p = JSON.parse(raw); if (p.checks) store = p; }
   } catch (e) {}
 }
 function saveStore() {
   try { localStorage.setItem(storeKey, JSON.stringify(store)); }
   catch (e) { storageOk = false; $('storageWarn').textContent = '⚠ not saving'; }
-  queueSync();
 }
 
-/* ── cloud mirror ── */
-function parseSyncHash(hash) {
-  let v = null;
-  try { v = new URLSearchParams(String(hash || '').replace(/^#/, '')).get('sync'); } catch (e) { return null; }
-  if (!v) return null;
-  if (v === 'off' || v === 'clear') return 'off';
-  return v.length >= 16 ? v : null;
-}
-function endpointOk(u) { return !!u && !/YOUR-SUBDOMAIN/.test(u); }
-function syncEndpointOk() { return endpointOk(SYNC_URL); }
-function syncHost() { try { return new URL(SYNC_URL).host; } catch (e) { return '—'; } }
-function canSync() { return !demoMode && !!data && !!data.event && syncEndpointOk() && !!syncKey; }
-function queueSync() {
-  clearTimeout(syncTimer);
-  const wait = Math.max(1200, SYNC_MIN_GAP - (Date.now() - syncLastAttempt));
-  syncTimer = setTimeout(() => pushPresence(false), wait);
-}
-async function pushPresence(manual) {
-  if (demoMode) { if (manual) toast('Demo data is never synced'); return; }
-  if (!data || !data.event) { if (manual) toast('Nothing to sync yet'); return; }
-  if (!syncEndpointOk() || !syncKey) {
-    syncState = 'off'; updateSyncUi();
-    if (manual) toast('Cloud sync not set up — tap Cloud for setup');
-    return;
-  }
-  if (syncInFlight) return;
-  syncInFlight = true; syncLastAttempt = Date.now(); updateSyncUi();
-  try {
-    const res = await fetch(SYNC_URL, {
-      method: 'POST', keepalive: true,
-      headers: { 'content-type': 'application/json', 'x-sync-key': syncKey },
-      body: JSON.stringify({
-        event: { name: data.event.name, date: data.event.date || '' },
-        checks: store.checks, seen: Date.now()
-      })
-    });
-    if (res.ok) { syncState = 'live'; syncLastOk = Date.now(); syncLastErr = ''; if (manual) toast('Cloud mirror updated'); }
-    else if (res.status === 403) { syncState = 'badkey'; syncLastErr = 'key rejected (403)'; if (manual) toast('Cloud key rejected — re-run setup'); }
-    else if (res.status === 429) { syncState = 'rate'; syncLastErr = 'rate limited (429)'; if (manual) toast('Cloud busy — try again shortly'); }
-    else { syncState = 'error'; syncLastErr = 'HTTP ' + res.status; if (manual) toast('Cloud error ' + res.status); }
-  } catch (e) {
-    syncState = 'offline'; syncLastErr = 'network unreachable';
-    if (manual) toast('Cloud unreachable — will keep retrying');
-  } finally { syncInFlight = false; updateSyncUi(); }
-}
-function updateSyncUi() {
-  const b = $('tdSync'); if (!b) return;
-  const label = { off:'Cloud off', live:'Cloud ✓', offline:'Cloud ⚠', badkey:'Cloud ✗', rate:'Cloud !', error:'Cloud !' };
-  b.textContent = (label[syncState] || 'Cloud') + (syncInFlight ? ' …' : '');
-  b.title = 'Cloud mirror · ' + syncState + (syncLastOk ? ' · last push ' + fmtTime(syncLastOk) : ' · no push yet');
-  b.classList.toggle('danger', syncState === 'badkey' || syncState === 'error');
-  b.classList.toggle('live', syncState === 'live');
-}
-function openSyncSheet() {
-  sheetCtx = null;
-  const configured = syncEndpointOk() && !!syncKey;
-  const stateLabel = { off:'Not set up', live:'Syncing', offline:'Offline — retrying',
-    badkey:'Key rejected', rate:'Rate limited', error:'Error' }[syncState] || syncState;
-  const c = data ? totals() : { h:0, t:0 };
-  openSheet(
-    '<div class="sheet-label">TD · cloud mirror</div>' +
-    '<div class="sheet-name">Sync status</div>' +
-    '<div class="badge-row"><span class="badge ' + (configured ? 'solid' : 'warn') + '">' + esc(stateLabel) + '</span>' +
-    '<span class="badge gray">Every 30s + on change</span></div>' +
-    '<div class="kv">' +
-      '<div><b>Endpoint:</b> ' + esc(syncHost()) + (syncEndpointOk() ? '' : ' — set SYNC_URL in kiosk.html') + '</div>' +
-      '<div><b>Key on this device:</b> ' + (syncKey ? 'stored locally ✓ (never in GitHub)' : 'not set') + '</div>' +
-      '<div><b>Last successful push:</b> ' + (syncLastOk ? fmtTime(syncLastOk) : 'never') + '</div>' +
-      (syncLastErr ? '<div><b>Last problem:</b> ' + esc(syncLastErr) + '</div>' : '') +
-      '<div><b>Event:</b> ' + esc(data && data.event ? data.event.name : '—') + '</div>' +
-      '<div><b>Checked in:</b> ' + c.h + '/' + c.t + '</div>' +
-    '</div>' +
-    (configured ? '' :
-      '<div class="sheet-note">One-time setup on this device: open the address below once in the kiosk browser, replacing the placeholder with the <b>SYNC_KEY</b> secret from your Cloudflare Worker. It is saved to this device only and stripped from the URL — it never appears in the repo.</div>' +
-      '<div class="sheet-code">' + esc(location.origin + location.pathname) + '#sync=YOUR-WORKER-SECRET</div>') +
-    '<div class="sheet-btns"><button class="btn-primary" id="syNow">Sync now</button>' +
-    '<button class="btn-secondary" id="syDone">Done</button></div>' +
-    (syncKey ? '<button class="small-link" id="syForget">Forget sync key on this device</button>' : ''));
-  on('syNow', 'click', async () => { await pushPresence(true); openSyncSheet(); });
-  on('syDone', 'click', closeSheet);
-  if (syncKey) {
-    let armed = false, t = null;
-    on('syForget', 'click', () => {
-      const b = $('syForget'); if (!b) return;
-      if (!armed) {
-        armed = true; b.textContent = 'Tap again to forget';
-        clearTimeout(t); t = setTimeout(() => { armed = false; const x = $('syForget'); if (x) x.textContent = 'Forget sync key on this device'; }, 3000);
-        return;
-      }
-      clearTimeout(t);
-      try { localStorage.removeItem(SYNC_STORE_KEY); } catch (e) {}
-      syncKey = ''; syncState = 'off'; updateSyncUi(); closeSheet();
-      toast('Cloud key removed from this device');
-    });
-  }
-}
-
+/* ── data ── */
 async function loadData() {
-  if (demoMode || fetching) return;
-  fetching = true;
-  try {
-    const paths = winningPath ? [winningPath, ...CANDIDATES.filter(p => p !== winningPath)] : CANDIDATES;
-    const attempts = [];
-    for (const path of paths) {
-      const url = path + '?t=' + Date.now();
-      const ctrl = new AbortController();
-      const to = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
-      try {
-        const res = await fetch(url, { cache:'no-store', signal:ctrl.signal });
-        if (!res.ok) { attempts.push([path, 'HTTP ' + res.status]); continue; }
-        const text = await res.text();
-        const fresh = JSON.parse(text);
-        applyData(fresh);
-        winningPath = path; liveFetchOk = true; lastFetch = Date.now();
-        try { localStorage.setItem(CACHE_KEY, text); } catch (e) {}
-        updateNet();
-        return;
-      } catch (e) {
-        attempts.push([path, e.name === 'AbortError' ? 'timeout (' + (FETCH_TIMEOUT/1000) + 's)' : (e.message || String(e))]);
-      } finally { clearTimeout(to); }
+  if (demoMode) return;
+  const paths = winningPath ? [winningPath, ...CANDIDATES.filter(p => p !== winningPath)] : CANDIDATES;
+  const attempts = [];
+  for (const path of paths) {
+    const url = path + '?t=' + Date.now();
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
+    try {
+      const res = await fetch(url, { cache:'no-store', signal:ctrl.signal });
+      clearTimeout(to);
+      if (!res.ok) { attempts.push([path, 'HTTP ' + res.status]); continue; }
+      const text = await res.text();
+      const fresh = JSON.parse(text);
+      winningPath = path; liveFetchOk = true; lastFetch = Date.now();
+      try { localStorage.setItem(CACHE_KEY, text); } catch (e) {}
+      applyData(fresh);
+      return;
+    } catch (e) {
+      clearTimeout(to);
+      attempts.push([path, e.name === 'AbortError' ? 'timeout (' + (FETCH_TIMEOUT/1000) + 's)' : (e.message || String(e))]);
     }
-    liveFetchOk = false;
-    if (!data) {
-      try {
-        const c = localStorage.getItem(CACHE_KEY);
-        if (c) { applyData(JSON.parse(c)); updateNet(); return; }
-      } catch (e) {}
-      showLoadError(attempts);
-    }
-    updateNet();
-  } finally { fetching = false; }
+  }
+  liveFetchOk = false;
+  if (!data) {
+    try {
+      const c = localStorage.getItem(CACHE_KEY);
+      if (c) { applyData(JSON.parse(c)); return; }
+    } catch (e) {}
+    showLoadError(attempts);
+  }
+  updateNet();
 }
 function applyData(fresh) {
-  if (fresh && fresh.no_pairings) { data = null; showNoEvent(); return; }
-  const clean = normalizeData(fresh);
-  if (!clean.sections.length) { data = null; showNoEvent(); return; }
-  data = clean;
+  if (fresh.no_pairings || !fresh.sections || !fresh.sections.length) { data = null; showNoEvent(); return; }
+  data = fresh;
   loadStore();
-  if (storeKey && storeKey !== syncLastEvent) { syncLastEvent = storeKey; pushPresence(false); }
-  if (sectionFilter) {
-    const sec = data.sections.find(s => s.section === sectionFilter);
-    if (!sec || isStarted(sec)) sectionFilter = '';
-  }
-  if (sheetCtx) {
-    const sec = data.sections.find(s => s.section === sheetCtx.section);
-    const ok = sec && sec.players.some(p => playerKey(p, sec) === sheetCtx.key) &&
-      (sheetCtx.started ? isStarted(sec) : !isStarted(sec));
-    if (!ok) { closeSheet(); toast('Roster updated — please find your name again'); }
-  }
+  closeSheet();
+  if (sectionFilter !== -1 && (!data.sections[sectionFilter] || isStarted(data.sections[sectionFilter]))) sectionFilter = -1;
   document.title = 'Check-In — ' + data.event.name;
   $('evName').textContent = data.event.name + ' · ' + (data.event.date || '');
   $('noevent').classList.remove('visible');
@@ -778,12 +528,13 @@ function enterDemo() {
   applyData(DEMO);
 }
 function exitDemo() {
-  demoMode = false; data = null; storeKey = null; winningPath = null; syncLastEvent = '';
+  demoMode = false; data = null; storeKey = null; winningPath = null;
   $('demoChip').classList.remove('visible');
   $('roster').innerHTML = '<div class="list-empty"><span class="pulse-dot"></span>Loading roster…</div>';
   loadData();
 }
 
+/* ── rendering ── */
 function sectionStats(sec) {
   let h = 0;
   sec.players.forEach(p => { if (store.checks[playerKey(p, sec)]) h++; });
@@ -804,42 +555,45 @@ function renderCounts() {
 }
 function renderChips() {
   const c = totals();
-  let html = '<button class="chip' + (sectionFilter === '' ? ' active' : '') + '" data-sec="">All · ' + c.h + '/' + c.t + '</button>';
-  data.sections.forEach(sec => {
+  let html = '<button class="chip' + (sectionFilter === -1 ? ' active' : '') + '" data-sec="-1">All · ' + c.h + '/' + c.t + '</button>';
+  data.sections.forEach((sec, i) => {
     if (isStarted(sec)) {
       html += '<div class="chip started" title="Pairings posted — check-in closed for this section">▶ ' + esc(sec.section) + '</div>';
     } else {
       const s = sectionStats(sec);
-      html += '<button class="chip' + (sectionFilter === sec.section ? ' active' : '') + '" data-sec="' + esc(sec.section) + '">' +
+      html += '<button class="chip' + (sectionFilter === i ? ' active' : '') + '" data-sec="' + i + '">' +
         esc(sec.section) + ' · ' + s.h + '/' + s.t + '</button>';
     }
   });
   $('secChips').innerHTML = html;
+  $('secChips').querySelectorAll('button.chip').forEach(b =>
+    b.addEventListener('click', () => { sectionFilter = +b.dataset.sec; renderChips(); renderList(); }));
 }
-function queueList() {
-  if (listQueued) return;
-  listQueued = true;
-  requestAnimationFrame(() => { listQueued = false; if (data) renderList(); });
+function hl(text) {
+  const q = query.trim().toLowerCase();
+  const idx = text.toLowerCase().indexOf(q);
+  if (!q || idx === -1) return esc(text);
+  return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
 }
 function renderList() {
   const roster = $('roster');
   const scroll = roster.scrollTop;
   const q = query.trim().toLowerCase();
-  const fq = foldStr(q).out;
   const rows = [];
   let anyStarted = false, anyEligible = false;
-  data.sections.forEach(sec => {
+  data.sections.forEach((sec, si) => {
     const started = isStarted(sec);
     if (started) anyStarted = true; else anyEligible = true;
-    if (!started && sectionFilter !== '' && sec.section !== sectionFilter) return;
+    if (!started && sectionFilter !== -1 && si !== sectionFilter) return;
     if (started && !q) return;
     sec.players.forEach(p => {
       const rec = store.checks[playerKey(p, sec)];
       if (!started && statusFilter === 'here' && !rec) return;
       if (!started && statusFilter === 'missing' && rec) return;
       if (q) {
-        const match = (fq && (p._fold.includes(fq) || p._foldRaw.includes(fq))) ||
-          (p.id1 && p.id1.startsWith(q));
+        const match = displayName(p).toLowerCase().includes(q)
+          || p.name.toLowerCase().includes(q)
+          || (p.id1 && String(p.id1).startsWith(q));
         if (!match) return;
       }
       rows.push({ sec, p, started, rec });
@@ -847,7 +601,7 @@ function renderList() {
   });
   rows.sort((a, b) =>
     (a.started - b.started) ||
-    a.p._sort.localeCompare(b.p._sort) ||
+    lastNameKey(a.p).localeCompare(lastNameKey(b.p)) ||
     a.p.name.localeCompare(b.p.name));
   lastMatches = rows;
 
@@ -872,7 +626,7 @@ function renderList() {
     const pill = started ? 'Playing' : (rec ? '✓ Here' : 'Not here');
     html += '<button class="row' + cls + '" data-i="' + i + '">' +
       '<span class="tick">' + tick + '</span>' +
-      '<span class="info"><span class="nm">' + hl(p._disp) + '</span>' +
+      '<span class="info"><span class="nm">' + hl(displayName(p)) + '</span>' +
       '<span class="sub">' + esc(sec.section) + ' · ' + (p.rating > 0 ? p.rating : 'Unrated') +
       (p.id1 ? ' · ' + esc(p.id1) : '') + '</span></span>' +
       '<span class="right"><span class="pill">' + pill + '</span>' +
@@ -881,21 +635,11 @@ function renderList() {
   });
   roster.innerHTML = html;
   roster.scrollTop = scroll;
+  roster.querySelectorAll('.row').forEach(el =>
+    el.addEventListener('click', () => handleTap(lastMatches[+el.dataset.i])));
 }
 
-function syncInert() {
-  const pin = $('pinOverlay').classList.contains('visible');
-  const exp = $('exportOverlay').classList.contains('visible');
-  const sh  = $('sheetOverlay').classList.contains('visible');
-  const dg  = $('diagOverlay').classList.contains('visible');
-  try {
-    $('app').inert = pin || exp || sh || dg;
-    $('sheetOverlay').inert = pin || exp || dg;
-    $('pinOverlay').inert = exp || dg;
-    $('exportOverlay').inert = dg;
-  } catch (e) {}
-}
-
+/* ── check-in flow ── */
 function handleTap(row) {
   lastTouch = Date.now();
   const { sec, p, started } = row;
@@ -914,16 +658,12 @@ function openSheet(html) {
   clearInterval(successTimer);
   $('sheetBody').innerHTML = html;
   $('sheetOverlay').classList.add('visible');
-  syncInert();
 }
 function closeSheet() {
   clearInterval(successTimer);
-  sheetCtx = null;
   $('sheetOverlay').classList.remove('visible');
-  syncInert();
 }
 function showConfirm(sec, p) {
-  sheetCtx = { key: playerKey(p, sec), section: sec.section, started: false };
   openSheet(
     '<div class="sheet-label">Is this you?</div>' +
     '<div class="sheet-name">' + esc(displayName(p)) + '</div>' +
@@ -936,38 +676,26 @@ function showConfirm(sec, p) {
   on('cfNo', 'click', closeSheet);
 }
 function doCheckIn(sec, p) {
-  const secNow = data && data.sections.find(s => s.section === sec.section);
-  if (!secNow || isStarted(secNow)) {
-    closeSheet(); if (data) renderAll();
-    toast('Check-in closed — this section has started');
-    return;
-  }
-  const key = playerKey(p, secNow);
+  const key = playerKey(p, sec);
   if (!store.checks[key]) {
-    store.checks[key] = { t:Date.now(), name:p.name, id:p.id1 || '', section:secNow.section, rating:p.rating || 0, source:'KIOSK' };
+    store.checks[key] = { t:Date.now(), name:p.name, id:p.id1 || '', section:sec.section, rating:p.rating || 0, source:'KIOSK' };
     saveStore();
   }
   renderAll();
-  sheetCtx = { key, section: secNow.section, started: false };
   const rec = store.checks[key];
   const first = shortName(p.name).split(' ')[0];
   successLeft = SUCCESS_SECS;
   openSheet(
     '<div class="success-check">✓</div>' +
     '<div class="sheet-name">You\'re in, ' + esc(first) + '!</div>' +
-    '<div class="badge-row"><span class="badge solid">' + esc(secNow.section) + '</span>' +
+    '<div class="badge-row"><span class="badge solid">' + esc(sec.section) + '</span>' +
     '<span class="badge gray">Checked in ' + fmtTime(rec.t) + '</span></div>' +
     '<div class="sheet-btns"><button class="btn-primary" id="suDone">Done</button></div>' +
-    '<button class="small-link" id="suUndo">Oops — that wasn\'t me · tap to undo (no password)</button>' +
+    '<button class="small-link" id="suUndo">Oops — that wasn\'t me, undo</button>' +
     '<div class="countdown">Closing in <span id="suCount">' + successLeft + '</span>s</div>');
   on('suDone', 'click', finishSuccess);
-  on('suUndo', 'click', () => {
-    delete store.checks[key];
-    saveStore(); renderAll(); closeSheet();
-    toast('Undone — tap the right name to check in');
-  });
+  on('suUndo', 'click', () => { delete store.checks[key]; saveStore(); renderAll(); closeSheet(); });
   successTimer = setInterval(() => {
-    if ($('pinOverlay').classList.contains('visible')) return;
     successLeft--;
     const c = $('suCount'); if (c) c.textContent = Math.max(successLeft, 0);
     if (successLeft <= 0) finishSuccess();
@@ -975,20 +703,19 @@ function doCheckIn(sec, p) {
 }
 function finishSuccess() { closeSheet(); clearSearch(); }
 function showAlreadyHere(sec, p) {
+  const rec = store.checks[playerKey(p, sec)];
   const key = playerKey(p, sec);
-  const rec = store.checks[key];
-  sheetCtx = { key, section: sec.section, started: false };
   openSheet(
     '<div class="sheet-label">Already checked in</div>' +
     '<div class="sheet-name">' + esc(displayName(p)) + '</div>' +
-    '<div class="badge-row"><span class="badge solid">✓ Here since ' + fmtTime(rec ? rec.t : NaN) + '</span>' +
+    '<div class="badge-row"><span class="badge solid">✓ Here since ' + fmtTime(rec.t) + '</span>' +
     '<span class="badge gray">' + esc(sec.section) + '</span></div>' +
-    '<div class="sheet-btns"><button class="btn-primary" id="ahUndo">Ask TD to Undo</button>' +
+    '<div class="sheet-btns"><button class="btn-primary" id="ahUndo">Undo check-in</button>' +
     '<button class="btn-secondary" id="ahDone">Done</button></div>' +
-    '<div class="countdown">Players: you do not have a password. Only the Tournament Director can undo.</div>');
+    '<div class="countdown">Undo asks for the TD password.</div>');
   on('ahDone', 'click', finishSuccess);
   on('ahUndo', 'click', () => {
-    openPin('Tournament Director PIN Required', () => {
+    openPin('Undo check-in — enter password', () => {
       delete store.checks[key];
       saveStore(); renderAll(); closeSheet();
       toast('Check-in removed — ' + displayName(p));
@@ -996,7 +723,6 @@ function showAlreadyHere(sec, p) {
   });
 }
 function showStartedInfo(sec, p) {
-  sheetCtx = { key: playerKey(p, sec), section: sec.section, started: true };
   openSheet(
     '<div class="sheet-label">You\'re already playing</div>' +
     '<div class="sheet-name">' + esc(displayName(p)) + '</div>' +
@@ -1006,6 +732,7 @@ function showStartedInfo(sec, p) {
   on('stDone', 'click', finishSuccess);
 }
 
+/* ── search display + OSK (no editable element anywhere) ── */
 function renderSearch() {
   const el = $('searchDisplay');
   el.innerHTML = query
@@ -1034,7 +761,7 @@ function typeChar(k) {
   if (k === '__back') query = query.slice(0, -1);
   else if (query.length < 24) query += k;
   renderSearch();
-  if (data) queueList();
+  if (data) renderList();
 }
 const NAME_ROWS = [
   ['Q','W','E','R','T','Y','U','I','O','P'],
@@ -1075,29 +802,24 @@ function kbPress(k) {
   typeChar(k);
 }
 
-function csvCell(v) {
-  let s = String(v ?? '');
-  if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
-  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}
+/* ── CSV export ── */
+function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
 function openExport() {
   const rows = [['Section','Player','USCF ID','Rating','Status','Check-in Time','Source']];
   data.sections.forEach(sec => {
-    [...sec.players].sort((a, b) => a._sort.localeCompare(b._sort)).forEach(p => {
+    [...sec.players].sort((a,b) => lastNameKey(a).localeCompare(lastNameKey(b))).forEach(p => {
       const rec = store.checks[playerKey(p, sec)];
       const status = isStarted(sec) ? 'STARTED' : (rec ? 'HERE' : 'NOT HERE');
       rows.push([sec.section, p.name, p.id1 || '', p.rating || '',
-        status, rec ? fmtDateTime(rec.t) : '', rec ? rec.source : '']);
+        status, rec ? new Date(rec.t).toLocaleString() : '', rec ? rec.source : '']);
     });
   });
   exportCsv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
   $('exportTitle').textContent = 'Presence — ' + data.event.name;
   $('exportText').textContent = exportCsv;
   $('exportOverlay').classList.add('visible');
-  syncInert();
 }
-function closeExport() { $('exportOverlay').classList.remove('visible'); syncInert(); }
-function fallbackCopy() {
+function fallbackCopy(text) {
   const pre = $('exportText');
   const range = document.createRange();
   range.selectNodeContents(pre);
@@ -1112,34 +834,22 @@ function copyExport() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(exportCsv)
       .then(() => toast('CSV copied to clipboard'))
-      .catch(() => fallbackCopy());
-  } else fallbackCopy();
-}
-function downloadExport() {
-  const blob = new Blob(['\uFEFF' + exportCsv], { type:'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'presence-' + String(data.event.date || 'event').replace(/[^0-9A-Za-z-]+/g, '-') + '.csv';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  toast('Download started — if no file appears, use Copy all');
+      .catch(() => fallbackCopy(exportCsv));
+  } else fallbackCopy(exportCsv);
 }
 
+/* ── password gate (TD mode + undo) ── */
 function openPin(title, cb) {
   $('pinTitle').textContent = title;
   authCb = cb || null;
   pinBuf = '';
   renderPin();
   $('pinOverlay').classList.add('visible');
-  syncInert();
 }
 function closePin() {
   $('pinOverlay').classList.remove('visible');
   pinBuf = ''; authCb = null;
   renderPin();
-  syncInert();
 }
 function renderPin() {
   let html = '';
@@ -1149,7 +859,6 @@ function renderPin() {
   $('pinDots').innerHTML = html;
 }
 function pinPress(k) {
-  lastTouch = Date.now();
   if (k === 'C') { closePin(); return; }
   if (k === '⌫') { pinBuf = pinBuf.slice(0, -1); renderPin(); return; }
   if (pinBuf.length >= ADMIN_PIN.length) return;
@@ -1166,6 +875,7 @@ function pinPress(k) {
   }
 }
 
+/* ── wake lock ── */
 let wakeLock = null;
 async function requestWakeLock() {
   try {
@@ -1176,78 +886,8 @@ async function requestWakeLock() {
   } catch (e) {}
 }
 
-function runSelfTest() {
-  const T = [];
-  const t = (name, fn) => { try { T.push([!!fn(), name]); } catch (e) { T.push([false, name + ' — threw: ' + e.message]); } };
-  t('esc() neutralizes HTML in names', () => esc('<img src=x onerror=alert(1)>').indexOf('<') === -1);
-  t('fold: MÜLLER → muller', () => foldStr('MÜLLER').out === 'muller');
-  t('fold: José → jose', () => foldStr('José').out === 'jose');
-  t('fold: O’Brien → o\'brien', () => foldStr('O’Brien').out === "o'brien");
-  t('fold: Straße → strasse', () => foldStr('Straße').out === 'strasse');
-  t('fold: St. John → st john', () => foldStr('St. John').out === 'st john');
-  t('highlight maps through diacritics', () => hl('García, Ana', 'garcia') === '<mark>García</mark>, Ana');
-  t('highlight survives İ', () => hl('İREM, Can', 'irem').startsWith('<mark>İREM</mark>'));
-  t('highlight escapes unmatched tail', () => hl('<b>Bo</b>', 'bo') === '&lt;b&gt;<mark>Bo</mark>&lt;/b&gt;');
-  t('CSV quotes commas/quotes/newlines', () => csvCell('a,b') === '"a,b"' && csvCell('say "hi"') === '"say ""hi"""' && csvCell('a\nb') === '"a\nb"');
-  t('CSV blocks formula injection', () => csvCell('=1+1').startsWith("'") && csvCell('@cmd').startsWith("'") && csvCell('-5') === '-5');
-  t('normalize survives null/missing fields', () => {
-    const c = normalizeData({ sections:[{ section:'X', players:[null, { name:null }, { name:'<b>Bo</b>', id1:123, rating:'1500P' }] }] });
-    const ps = c.sections[0].players;
-    return ps.length === 2 && ps[0].name === '(unnamed player)' && ps[1].id1 === '123' && ps[1].rating === 1500;
-  });
-  t('normalize rejects non-object JSON', () => { let x = false; try { normalizeData([1,2]); } catch (e) { x = true; } return x; });
-  t('duplicate names get distinct keys', () => {
-    const c = normalizeData({ sections:[{ section:'S', players:[{ name:'SMITH, John', pair_number:1 }, { name:'SMITH, John', pair_number:2 }] }] });
-    const s = c.sections[0];
-    return playerKey(s.players[0], s) !== playerKey(s.players[1], s);
-  });
-  t('keys prefixed (no __proto__ collision)', () => {
-    const c = normalizeData({ sections:[{ section:'S', players:[{ name:'__proto__' }] }] });
-    return playerKey(c.sections[0].players[0], c.sections[0]).startsWith('nm:');
-  });
-  t('fmtTime(Invalid Date) → —', () => fmtTime('garbage') === '—');
-  t('isStarted coercion', () => isStarted({ rounds_paired:'2' }) === true && isStarted({ pairings:{} }) === false && isStarted({ pairings:[{}] }) === true);
-  t('shortName fallbacks', () => shortName('Smith, Jr., John') === 'Smith, Jr., John' && shortName('') === '—');
-  t('ADMIN PIN is 8 digits', () => /^\d{8}$/.test(ADMIN_PIN));
-  t('sync hash accepts long secret', () => parseSyncHash('#sync=abcdefghijklmnop1234') === 'abcdefghijklmnop1234');
-  t('sync hash rejects short value', () => parseSyncHash('#sync=tooshort') === null);
-  t('sync hash off clears key', () => parseSyncHash('#sync=off') === 'off');
-  t('sync hash absent → null', () => parseSyncHash('') === null && parseSyncHash('#other=1') === null);
-  t('endpoint placeholder detected', () => endpointOk('https://x.YOUR-SUBDOMAIN.workers.dev/sync') === false && endpointOk('https://cl-checkin.foo.workers.dev/sync') === true);
-  t('sync guard blocks demo data', () => { const d = demoMode; demoMode = true; const r = canSync(); demoMode = d; return r === false; });
-  t('sync key empty or long', () => syncKey === '' || syncKey.length >= 16);
-
-  const fails = T.filter(x => !x[0]).length;
-  $('diagSum').textContent = (T.length - fails) + '/' + T.length + ' checks passed' + (fails ? ' — ' + fails + ' FAILED' : ' — all green');
-  $('diagSum').classList.toggle('bad', fails > 0);
-  const info = [
-    ['Build', BUILD],
-    ['User agent', navigator.userAgent],
-    ['Viewport (CSS px)', innerWidth + ' × ' + innerHeight + ' @ ' + devicePixelRatio + 'x'],
-    ['Touch points', navigator.maxTouchPoints || 0],
-    ['Protocol', location.protocol],
-    ['localStorage', storageOk ? 'writable ✓' : 'NOT SAVING ✗'],
-    ['Wake Lock API', ('wakeLock' in navigator) ? 'available' : 'absent (Firefox: use powercfg)'],
-    ['Clipboard API', (navigator.clipboard && navigator.clipboard.writeText) ? 'available' : 'fallback copy only'],
-    ['inert support', ('inert' in HTMLElement.prototype) ? 'yes' : 'no (visibility fallback active)'],
-    ['Roster source', demoMode ? 'DEMO sample' : (winningPath || 'not loaded yet') + (liveFetchOk ? ' · LIVE' : ' · cached/offline')],
-    ['Cloud endpoint', syncEndpointOk() ? syncHost() : 'SYNC_URL not configured in kiosk.html'],
-    ['Cloud key', syncKey ? 'present on this device (not in repo)' : 'not provisioned — open #sync=SECRET once'],
-    ['Cloud state', syncState + (syncLastOk ? ' · last push ' + fmtTime(syncLastOk) : ' · no push yet') + (syncLastErr ? ' · ' + syncLastErr : '')]
-  ];
-  $('diagBody').innerHTML =
-    '<div class="hd">EDGE-CASE CHECKS</div>' +
-    T.map(([ok, name]) => '<div class="' + (ok ? 'ok' : 'bad') + '">' + esc(name) + '</div>').join('') +
-    '<div class="hd">DEVICE</div>' +
-    info.map(([k, v]) => '<div><b>' + esc(k) + ':</b> ' + esc(v) + '</div>').join('');
-  $('diagOverlay').classList.add('visible');
-  syncInert();
-}
-function closeDiag() { $('diagOverlay').classList.remove('visible'); syncInert(); }
-
+/* ── bindings + boot ── */
 function bindAll() {
-  $('tdBuild').textContent = BUILD;
-
   on('searchDisplay', 'click', () => showKb(true));
   on('searchClear', 'click', () => { clearSearch(); showKb(true); });
   on('kbToggle', 'click', () => showKb(!kbOpen));
@@ -1258,19 +898,6 @@ function bindAll() {
       document.querySelectorAll('.sf-btn').forEach(x => x.classList.toggle('active', x === b));
       if (data) renderList();
     }));
-
-  on('roster', 'click', e => {
-    const b = e.target.closest('.row');
-    if (!b) return;
-    const row = lastMatches[+b.dataset.i];
-    if (row) handleTap(row);
-  });
-  on('secChips', 'click', e => {
-    const b = e.target.closest('button.chip');
-    if (!b) return;
-    sectionFilter = b.dataset.sec;
-    renderChips(); renderList();
-  });
 
   $('keyboard').addEventListener('pointerdown', e => {
     const btn = e.target.closest('.key');
@@ -1292,7 +919,7 @@ function bindAll() {
     clockTaps.push(now);
     if (clockTaps.length >= 5) {
       clockTaps = [];
-      openPin('TD MODE — Enter ADMIN PIN', () => { tdMode = true; $('tdBar').classList.add('visible'); updateSyncUi(); });
+      openPin('TD mode — enter password', () => { tdMode = true; $('tdBar').classList.add('visible'); });
     }
   });
 
@@ -1304,65 +931,40 @@ function bindAll() {
   });
   on('pinOverlay', 'click', e => { if (e.target === $('pinOverlay')) closePin(); });
 
+  /* physical keyboard support — nothing is ever focused, so no system OSK.
+     Browser shortcuts (Ctrl/Cmd/Alt combos) are left untouched. */
   document.addEventListener('keydown', e => {
-    lastTouch = Date.now();
-    const k = e.key;
-    if (e.ctrlKey || e.metaKey) {
-      const lk = k.toLowerCase();
-      if ((e.shiftKey && lk !== 'v') || ['f','g','p','s','o','u','l','k','h','j','+','-','=','0'].includes(lk)) e.preventDefault();
-      return;
-    }
-    if (e.altKey) { e.preventDefault(); return; }
-    if (['F1','F3','F6','F7','F11'].includes(k)) { e.preventDefault(); return; }
-
-    if ($('diagOverlay').classList.contains('visible')) {
-      if (k === 'Escape') { closeDiag(); e.preventDefault(); }
-      else if (k.length === 1) e.preventDefault();
-      return;
-    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('pinOverlay').classList.contains('visible')) {
-      if (/^[0-9]$/.test(k)) { pinPress(k); e.preventDefault(); }
-      else if (k === 'Backspace') { pinPress('⌫'); e.preventDefault(); }
-      else if (k === 'Escape') { closePin(); e.preventDefault(); }
-      else if (k.length === 1) e.preventDefault();
+      if (/^[0-9]$/.test(e.key)) { pinPress(e.key); e.preventDefault(); }
+      else if (e.key === 'Backspace') { pinPress('⌫'); e.preventDefault(); }
+      else if (e.key === 'Escape') { closePin(); e.preventDefault(); }
       return;
     }
     if ($('exportOverlay').classList.contains('visible')) {
-      if (k === 'Escape') { closeExport(); e.preventDefault(); }
-      else if (k.length === 1) e.preventDefault();
+      if (e.key === 'Escape') $('exportOverlay').classList.remove('visible');
       return;
     }
     if ($('sheetOverlay').classList.contains('visible')) {
-      if (k === 'Escape') { closeSheet(); e.preventDefault(); }
-      else if (k === 'Enter') {
+      if (e.key === 'Escape') { closeSheet(); e.preventDefault(); }
+      else if (e.key === 'Enter') {
         const b = $('sheetBody').querySelector('.btn-primary');
         if (b) { b.click(); e.preventDefault(); }
       }
-      else if (k.length === 1) e.preventDefault();
       return;
     }
-    if ($('app').classList.contains('hidden')) {
-      if (k === 'Enter' && $('loaderror').classList.contains('visible')) { loadData(); e.preventDefault(); }
-      else if (k.length === 1) e.preventDefault();
-      return;
-    }
-    if (k === 'Escape') { showKb(false); return; }
-    if (k === '/') { e.preventDefault(); return; }
-    if (k === 'Enter') {
-      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
-      if (lastMatches.length === 1) handleTap(lastMatches[0]);
-      return;
-    }
-    if (k === 'Backspace') { typeChar('__back'); e.preventDefault(); return; }
-    if (k.length === 1) {
-      const ch = k.toUpperCase();
-      if (/^[A-Z0-9 '\-]$/.test(ch)) typeChar(ch);
-      e.preventDefault();
+    if ($('app').classList.contains('hidden')) return;
+    if (e.key === 'Escape') { showKb(false); return; }
+    if (e.key === '/') { e.preventDefault(); return; }   /* block Firefox quick-find */
+    if (e.key === 'Enter') { if (lastMatches.length === 1) handleTap(lastMatches[0]); return; }
+    if (e.key === 'Backspace') { typeChar('__back'); e.preventDefault(); return; }
+    if (e.key.length === 1) {
+      const ch = e.key.toUpperCase();
+      if (/^[A-Z0-9 '\-]$/.test(ch)) { typeChar(ch); e.preventDefault(); }
     }
   });
 
   on('tdExit', 'click', () => { tdMode = false; $('tdBar').classList.remove('visible'); });
-  on('tdSync', 'click', openSyncSheet);
 
   let resetArmed = false, resetTimer = null;
   on('tdReset', 'click', () => {
@@ -1380,14 +982,16 @@ function bindAll() {
   });
 
   on('tdExport', 'click', openExport);
-  on('exportDownload', 'click', downloadExport);
+  on('exportDownload', 'click', () => {
+    const blob = new Blob(['\uFEFF' + exportCsv], { type:'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'presence-' + (data.event.date || '').replace(/\//g,'-') + '.csv';
+    a.click(); URL.revokeObjectURL(a.href);
+  });
   on('exportCopy', 'click', copyExport);
-  on('exportClose', 'click', closeExport);
-  on('exportOverlay', 'click', e => { if (e.target === $('exportOverlay')) closeExport(); });
-
-  on('diagRerun', 'click', runSelfTest);
-  on('diagClose', 'click', closeDiag);
-  on('diagOverlay', 'click', e => { if (e.target === $('diagOverlay')) closeDiag(); });
+  on('exportClose', 'click', () => $('exportOverlay').classList.remove('visible'));
+  on('exportOverlay', 'click', e => { if (e.target === $('exportOverlay')) $('exportOverlay').classList.remove('visible'); });
 
   on('neRetry', 'click', loadData);
   on('errRetry', 'click', loadData);
@@ -1397,44 +1001,24 @@ function bindAll() {
   setInterval(() => {
     $('clock').textContent = new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
     if ($('loaderror').classList.contains('visible')) {
-      errRetryLeft--;
-      $('errCount').textContent = Math.max(errRetryLeft, 0);
-      if (errRetryLeft <= 0) { errRetryLeft = ERR_RETRY_SECS; loadData(); }
-      return;
-    }
-    if ($('diagOverlay').classList.contains('visible')) return;
-    const idle = Date.now() - lastTouch;
-    if ($('pinOverlay').classList.contains('visible') && idle > IDLE_MS) { closePin(); return; }
-    if ($('exportOverlay').classList.contains('visible')) { if (idle > IDLE_MS) closeExport(); return; }
-    if ($('app').classList.contains('hidden')) return;
-    if (tdMode) {
-      if (idle > TD_IDLE_MS) {
-        tdMode = false; $('tdBar').classList.remove('visible');
-        closeSheet(); clearSearch();
-        toast('TD mode ended — idle');
+      if (!tdMode) {
+        errRetryLeft--;
+        $('errCount').textContent = Math.max(errRetryLeft, 0);
+        if (errRetryLeft <= 0) { errRetryLeft = ERR_RETRY_SECS; loadData(); }
       }
       return;
     }
-    if (idle > IDLE_MS) { closeSheet(); clearSearch(); lastTouch = Date.now(); }
+    if ($('app').classList.contains('hidden')) return;
+    if (tdMode || $('pinOverlay').classList.contains('visible') || $('exportOverlay').classList.contains('visible')) return;
+    if (Date.now() - lastTouch > IDLE_MS) { closeSheet(); clearSearch(); lastTouch = Date.now(); }
   }, 1000);
 
   document.addEventListener('pointerdown', () => { lastTouch = Date.now(); requestWakeLock(); }, true);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) requestWakeLock(); });
-  document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive:false });
-  document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive:false });
-  document.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
-  document.addEventListener('dragstart', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body,.sheet-code')) e.preventDefault(); });
-  document.addEventListener('selectstart', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body,.sheet-code')) e.preventDefault(); });
-  document.addEventListener('contextmenu', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body,.sheet-code')) e.preventDefault(); });
+  document.addEventListener('contextmenu', e => {
+    if (!['PRE','TEXTAREA','INPUT'].includes(e.target.tagName)) e.preventDefault();
+  });
   document.addEventListener('dblclick', e => e.preventDefault());
-  document.addEventListener('gesturestart', e => e.preventDefault());
-
-  const fault = msg => {
-    console.error(msg);
-    if (Date.now() - lastErrToast > 10000) { lastErrToast = Date.now(); toast('Script error — open ?selftest=1 to diagnose'); }
-  };
-  window.addEventListener('error', e => fault(e.error || e.message));
-  window.addEventListener('unhandledrejection', e => fault(e.reason));
 }
 
 try {
@@ -1442,11 +1026,8 @@ try {
   probeStorage();
   showKb(true);
   bindAll();
-  updateSyncUi();
-  if (PARAMS.has('demo')) enterDemo(); else loadData();
+  loadData();
   setInterval(loadData, REFRESH_MS);
-  setInterval(() => pushPresence(false), SYNC_EVERY_MS);
-  if (PARAMS.has('selftest')) runSelfTest();
 } catch (err) {
   const r = $('roster');
   if (r) r.innerHTML = '<div class="list-empty"><span class="big">Script fault</span>' + esc(err.message) + '</div>';
