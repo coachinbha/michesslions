@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000" />
+<title>TD Station — MI Chess Lions</title>
+<!--
+  MI CHESS LIONS — TD STATION (remote, read-only presence view)
+  build 2026-12-16.1
+  · Polls https://td-station.windsorchesslions.workers.dev/presence every 10s.
+  · Roster comes from the Worker's /roster proxy (site pairings.json).
+  · No writes, no password — read access is open by design.
+  · Optional: td.html?event=EVENT NAME&date=YYYY-MM-DD to view a past event.
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#fff; --text:#000; --g100:#f8f8f8; --g200:#e5e5e5; --g400:#999; --g600:#555; --warn:#cc3333; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html { -webkit-text-size-adjust:100%; }
+  html, body { overscroll-behavior:none; }
+  body { font-family:'Montserrat',sans-serif; background:var(--bg); color:var(--text);
+    font-size:15px; line-height:1.4; overflow:hidden; }
+  button, input { font-family:'Montserrat',sans-serif; }
+  button { cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid #000; outline-offset:2px; }
+  .topbar button:focus-visible, .tdbar button:focus-visible { outline-color:#fff; }
+
+  #app { position:fixed; inset:0; display:flex; flex-direction:column; }
+  #app.hidden { display:none; }
+
+  .topbar { background:#000; color:#fff; display:flex; align-items:center; gap:0.7rem; padding:0 1rem; height:48px; flex-shrink:0;
+    font-size:0.7rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; }
+  .topbar .brand { white-space:nowrap; font-weight:900; }
+  .topbar .ev { flex:1; opacity:0.55; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; }
+  .head-count { font-weight:900; font-size:0.9rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .head-count small { font-weight:700; opacity:0.55; font-size:0.58rem; }
+  .net { display:flex; align-items:center; gap:0.3rem; flex-shrink:0; }
+  .net-dot { width:7px; height:7px; border-radius:50%; background:#fff; opacity:0.9; }
+  .net-dot.stale { opacity:0.25; }
+  .net-label { font-size:0.55rem; font-weight:700; letter-spacing:0.5px; opacity:0.7; }
+  .clock { font-variant-numeric:tabular-nums; font-weight:900; font-size:0.95rem; padding:0.5rem 0.15rem; }
+
+  .tdbar { display:flex; background:#000; color:#fff; border-top:1px solid rgba(255,255,255,0.25);
+    align-items:center; gap:0.45rem; padding:0.4rem 1rem; flex-shrink:0;
+    font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+  .tdbar .lbl { flex:1; opacity:0.65; }
+  .tdbar button { background:none; border:1.5px solid rgba(255,255,255,0.5); color:#fff;
+    font-size:0.58rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:0.45rem 0.75rem; }
+  .tdbar button:active { background:#fff; color:#000; }
+
+  .toast { position:fixed; top:56px; left:50%; transform:translate(-50%,-12px); background:#000; color:#fff;
+    border:2px solid #fff; box-shadow:0 6px 24px rgba(0,0,0,0.35); padding:0.6rem 1.1rem; max-width:92vw; text-align:center;
+    font-size:0.66rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
+    opacity:0; pointer-events:none; transition:opacity 0.2s ease, transform 0.2s ease; z-index:4500; }
+  .toast.visible { opacity:1; transform:translate(-50%,0); }
+
+  .searchbar { display:flex; gap:0.45rem; padding:0.55rem 1rem; border-bottom:2px solid #000; flex-shrink:0; }
+  .search-wrap { flex:1; position:relative; display:flex; }
+  .search-input { flex:1; border:2px solid var(--g200); background:var(--g100);
+    padding:0 2.5rem 0 0.9rem; min-height:52px; outline:none;
+    font-size:clamp(1rem,2.6vh,1.3rem); font-weight:900; text-transform:uppercase; letter-spacing:1px; color:#000; }
+  .search-input:focus { border-color:#000; background:#fff; }
+  .search-input::placeholder { color:var(--g400); font-weight:700; font-size:0.78rem; letter-spacing:0.5px; text-transform:none; }
+  .search-clear { position:absolute; right:0.25rem; top:50%; transform:translateY(-50%); background:none; border:none;
+    font-size:1rem; color:var(--g400); padding:0.5rem 0.6rem; display:none; }
+  .search-clear.visible { display:block; }
+
+  .chips { display:flex; align-items:center; gap:0.45rem; padding:0.45rem 1rem; border-bottom:1px solid var(--g200); flex-shrink:0; }
+  .sec-scroll { flex:1; display:flex; gap:0.35rem; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--g200) transparent; }
+  .sec-scroll::-webkit-scrollbar { height:6px; }
+  .sec-scroll::-webkit-scrollbar-track { background:transparent; }
+  .sec-scroll::-webkit-scrollbar-thumb { background:var(--g200); }
+  .chip { border:2px solid var(--g200); background:#fff; color:var(--g600); white-space:nowrap;
+    padding:0.4rem 0.7rem; font-size:0.6rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; }
+  .chip.active { background:#000; color:#fff; border-color:#000; }
+  .chip.started { border-style:dashed; color:var(--g400); cursor:default; }
+  .status-filter { display:flex; gap:0.3rem; flex-shrink:0; }
+  .sf-btn { border:2px solid var(--g200); background:#fff; color:var(--g400);
+    padding:0.4rem 0.6rem; font-size:0.58rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; }
+  .sf-btn.active { background:#000; color:#fff; border-color:#000; }
+
+  .roster { flex:1; overflow-y:auto; overscroll-behavior:contain; padding:0 1rem 0.75rem;
+    scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
+  .roster::-webkit-scrollbar, .sheet::-webkit-scrollbar, .export-text::-webkit-scrollbar { width:10px; }
+  .roster::-webkit-scrollbar-track, .sheet::-webkit-scrollbar-track, .export-text::-webkit-scrollbar-track { background:var(--g100); border-left:1px solid var(--g200); }
+  .roster::-webkit-scrollbar-thumb, .sheet::-webkit-scrollbar-thumb, .export-text::-webkit-scrollbar-thumb { background:#000; border:3px solid var(--g100); }
+  .row { display:flex; align-items:center; gap:0.75rem; width:100%; text-align:left; background:#fff; border:none;
+    border-bottom:1px solid var(--g200); padding:0.55rem 0.3rem; min-height:58px; }
+  .row:hover { background:var(--g100); }
+  .row.here { background:var(--g100); }
+  .row.started { opacity:0.6; }
+  .tick { width:27px; height:27px; flex-shrink:0; border:2px solid var(--g200); background:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:0.95rem; font-weight:900; color:#fff; }
+  .row.here .tick { background:#000; border-color:#000; }
+  .row.started .tick { color:var(--g400); font-size:0.7rem; }
+  .row.flash .tick { animation:pop 0.35s cubic-bezier(0.34,1.4,0.64,1); }
+  @keyframes pop { from{transform:scale(0.4);opacity:0;} to{transform:scale(1);opacity:1;} }
+  .row .info { flex:1; min-width:0; }
+  .row .nm { font-size:clamp(0.95rem,2.3vh,1.15rem); font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
+  .row .nm mark { background:#000; color:#fff; padding:0 2px; }
+  .row .sub { font-size:0.6rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; color:var(--g400); margin-top:1px; }
+  .row .right { flex-shrink:0; text-align:right; }
+  .pill { display:inline-block; padding:0.3rem 0.6rem; font-size:0.56rem; font-weight:700; letter-spacing:0.5px;
+    text-transform:uppercase; border:2px solid var(--g200); color:var(--g400); }
+  .row.here .pill { background:#000; color:#fff; border-color:#000; }
+  .row .time { display:block; font-size:0.56rem; font-weight:700; color:var(--g400); margin-top:2px; font-variant-numeric:tabular-nums; }
+  .list-empty { padding:2.5rem 1rem; text-align:center; color:var(--g400); font-size:0.78rem; font-weight:700;
+    letter-spacing:0.5px; text-transform:uppercase; line-height:2; }
+  .list-empty .big { display:block; font-size:1.35rem; color:#000; margin-bottom:0.4rem; letter-spacing:-0.3px; }
+  .pulse-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#000; margin-right:0.5rem;
+    animation:pulse 1.2s ease-in-out infinite; vertical-align:middle; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:3000; display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity 0.2s ease; }
+  .overlay.center { align-items:center; }
+  .overlay.visible { opacity:1; pointer-events:all; }
+  .sheet { background:#fff; width:100%; max-width:560px; border-top:4px solid #000; padding:1.25rem 1.25rem 1.4rem; text-align:center;
+    transform:translateY(24px); transition:transform 0.25s cubic-bezier(0.34,1.2,0.64,1); max-height:88vh; overflow-y:auto;
+    scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
+  .overlay.visible .sheet { transform:translateY(0); }
+  .sheet-label { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--g400); margin-bottom:0.5rem; }
+  .sheet-name { font-size:clamp(1.4rem,4.5vh,2.2rem); font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; line-height:1.1; margin-bottom:0.8rem; }
+  .badge-row { display:flex; gap:0.4rem; flex-wrap:wrap; justify-content:center; margin-bottom:1rem; }
+  .badge { border:2px solid #000; padding:0.35rem 0.75rem; font-size:0.68rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+  .badge.solid { background:#000; color:#fff; }
+  .badge.gray { border-color:var(--g200); color:var(--g600); background:var(--g100); }
+  .sheet-note { font-size:0.78rem; color:var(--g600); line-height:1.7; max-width:420px; margin:0 auto 1rem; }
+  .sheet-btns { display:flex; gap:0.55rem; }
+  .btn-primary { flex:1; padding:1.05rem 1rem; background:#000; color:#fff; border:2px solid #000;
+    font-size:clamp(0.85rem,2.3vh,1.1rem); font-weight:900; letter-spacing:0.7px; text-transform:uppercase; }
+  .btn-primary:active { background:#fff; color:#000; }
+
+  .export-sheet { background:#fff; border-top:4px solid #000; width:min(700px,94vw); max-height:86vh; display:flex; flex-direction:column;
+    padding:1.1rem; gap:0.65rem; }
+  .export-sheet h3 { font-size:0.72rem; font-weight:900; letter-spacing:0.8px; text-transform:uppercase; }
+  .export-text { flex:1; min-height:200px; max-height:52vh; overflow:auto; border:2px solid var(--g200); padding:0.65rem;
+    font-family:monospace; font-size:0.7rem; line-height:1.6; white-space:pre; background:#fff;
+    user-select:text; cursor:text; scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
+  .export-btns { display:flex; gap:0.45rem; }
+  .export-btns button { flex:1; border:2px solid #000; background:#fff; padding:0.65rem; font-size:0.64rem; font-weight:700;
+    letter-spacing:0.5px; text-transform:uppercase; }
+  .export-btns button.primary { background:#000; color:#fff; }
+
+  .state-screen { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:2rem; gap:0.9rem; overflow-y:auto; }
+  .state-screen.visible { display:flex; }
+  .state-screen .icon { font-size:3.5rem; opacity:0.15; }
+  .state-screen h1 { font-size:clamp(1.4rem,4.5vh,2.2rem); font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; }
+  .state-screen p { color:var(--g600); font-size:0.85rem; max-width:440px; }
+  .state-screen .btn-row { display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center; }
+  .state-screen .btn-row button { border:2px solid #000; background:#fff; padding:0.75rem 1.6rem; font-size:0.7rem; font-weight:700;
+    letter-spacing:0.5px; text-transform:uppercase; }
+  .state-screen .btn-row button.primary { background:#000; color:#fff; }
+  .err-list { width:min(560px,92vw); border:2px solid var(--g200); background:var(--g100); text-align:left;
+    font-family:monospace; font-size:0.68rem; line-height:1.9; padding:0.7rem 0.9rem; color:var(--g600); }
+  .err-list b { color:#000; }
+  .err-hint { width:min(560px,92vw); border-left:3px solid #000; background:var(--g100); text-align:left;
+    font-size:0.72rem; line-height:1.8; padding:0.7rem 0.9rem; color:var(--g600); }
+  .err-hint code { background:#000; color:#fff; padding:1px 5px; font-family:monospace; font-size:0.68rem; }
+  .countdown { font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:var(--g400); margin-top:0.7rem; }
+
+  @media (max-aspect-ratio: 4/5) { .topbar .ev { display:none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="topbar">
+    <span class="brand">♞ TD Station</span>
+    <span class="ev" id="evName">Connecting…</span>
+    <span class="head-count" id="headCount">—</span>
+    <span class="net"><span class="net-dot" id="netDot"></span><span class="net-label" id="netLabel">…</span></span>
+    <span class="clock" id="clock">--:--</span>
+  </div>
+
+  <div class="tdbar">
+    <span class="lbl">Remote view · read-only · <span id="tdUpdated">—</span> · refresh in <span id="nextIn">10</span>s</span>
+    <button id="btnRefresh">Refresh</button>
+    <button id="btnExport">Export CSV</button>
+  </div>
+
+  <div class="searchbar">
+    <div class="search-wrap">
+      <input class="search-input" id="q" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Search name or USCF ID…  ( / to focus, Esc to clear )" />
+      <button class="search-clear" id="searchClear">✕</button>
+    </div>
+  </div>
+
+  <div class="chips">
+    <div class="sec-scroll" id="secChips"></div>
+    <div class="status-filter">
+      <button class="sf-btn active" data-sf="all">All</button>
+      <button class="sf-btn" data-sf="here">Here</button>
+      <button class="sf-btn" data-sf="missing">Missing</button>
+    </div>
+  </div>
+
+  <div class="roster" id="roster"><div class="list-empty"><span class="pulse-dot"></span>Connecting to TD Station…</div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="state-screen" id="loaderror">
+  <div class="icon">♟</div>
+  <h1>Can't reach TD Station</h1>
+  <p>The Worker did not respond. Attempts:</p>
+  <div class="err-list" id="errList"></div>
+  <div class="err-hint">Check that the Worker is deployed and the KV namespace is bound.<br>
+    <code>GET /presence</code> on the Worker should return JSON.</div>
+  <div class="btn-row"><button class="primary" id="errRetry">Retry now</button></div>
+  <p class="countdown">Auto-retrying in <span id="errCount">15</span>s</p>
+</div>
+
+<div class="overlay" id="sheetOverlay"><div class="sheet" id="sheetBody"></div></div>
+
+<div class="overlay center" id="exportOverlay">
+  <div class="export-sheet">
+    <h3 id="exportTitle">Export</h3>
+    <pre class="export-text" id="exportText"></pre>
+    <div class="export-btns">
+      <button class="primary" id="exportDownload">Download file</button>
+      <button id="exportCopy">Copy all</button>
+      <button id="exportClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   MI CHESS LIONS — TD STATION (td.html, remote read-only presence)
+   build 2026-12-16.1
+   Polls the TD Station Worker; merges with the site roster (via the
+   Worker's /roster proxy) to show Here / Missing per section.
+   Falls back to a presence-only list if the roster is unavailable.
+════════════════════════════════════════════════════════════════════ */
+const API = 'https://td-station.windsorchesslions.workers.dev';
+const POLL_SECS = 10;
+const ROSTER_MS = 60000;
+const FETCH_TIMEOUT = 8000;
+const ERR_RETRY_SECS = 15;
+const PARAMS = new URLSearchParams(location.search);
+const PARAM_EVENT = PARAMS.get('event') || '';
+const PARAM_DATE  = PARAMS.get('date') || '';
+
+let presence = null, roster = null;
+let recs = {}, here = {};                 /* all records (incl. undos) / present only */
+let query = '', sectionFilter = -1, statusFilter = 'all';
+let lastMatches = [], newKeys = new Set(), prevHereKeys = null, prevEvent = null;
+let lastPresenceOk = false, lastPresenceAt = 0, lastRosterAt = 0;
+let pollLeft = POLL_SECS, errRetryLeft = ERR_RETRY_SECS, firstPresence = true;
+let exportCsv = '', toastTimer = null, effCache = null;
+
+const $ = id => document.getElementById(id);
+const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shortName(n) {
+  if (!n) return '—';
+  const p = n.split(',');
+  return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : n.trim();
+}
+const displayName = p => (p.player_title ? p.player_title + ' ' : '') + shortName(p.name);
+function lastNameKey(p) {
+  const n = p.name.trim();
+  if (n.includes(',')) return n.split(',')[0].trim().toLowerCase();
+  const parts = n.split(/\s+/);
+  return parts[parts.length - 1].toLowerCase();
+}
+const fmtTime = t => new Date(t).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+const fmtClock = t => new Date(t).toLocaleTimeString([], { hour:'numeric', minute:'2-digit', second:'2-digit' });
+const playerKey = (p, sec) => p.id1 ? 'id:' + p.id1 : 'nm:' + p.name.trim().toLowerCase() + '|' + sec.section;
+const isStarted = sec => (sec.rounds_paired > 0) || (sec.pairings && sec.pairings.length > 0);
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('visible'), 2600);
+}
+async function fetchJson(url) {
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
+  try {
+    const res = await fetch(url, { cache:'no-store', signal:ctrl.signal });
+    clearTimeout(to);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } catch (e) {
+    clearTimeout(to);
+    throw new Error(e.name === 'AbortError' ? 'timeout (' + (FETCH_TIMEOUT/1000) + 's)' : (e.message || String(e)));
+  }
+}
+
+/* ── data ── */
+async function loadPresence() {
+  const qs = PARAM_EVENT ? '?event=' + encodeURIComponent(PARAM_EVENT) + (PARAM_DATE ? '&date=' + encodeURIComponent(PARAM_DATE) : '') : '';
+  try {
+    const j = await fetchJson(API + '/presence' + qs);
+    if (!j || !j.ok) throw new Error('bad response');
+    presence = j;
+    recs = {}; here = {};
+    (j.checks || []).forEach(c => { recs[c.key] = c; if (c.present) here[c.key] = c; });
+
+    const curKeys = new Set(Object.keys(here));
+    newKeys = new Set();
+    if (prevHereKeys && prevEvent === j.event) {
+      curKeys.forEach(k => { if (!prevHereKeys.has(k)) newKeys.add(k); });
+    }
+    prevHereKeys = curKeys; prevEvent = j.event;
+    if (!firstPresence && newKeys.size) {
+      if (newKeys.size === 1) {
+        const c = recs[[...newKeys][0]];
+        toast('✓ ' + shortName(c.name) + ' — ' + c.section);
+      } else toast(newKeys.size + ' new check-ins');
+    }
+    firstPresence = false;
+
+    lastPresenceOk = true; lastPresenceAt = Date.now(); pollLeft = POLL_SECS;
+    $('loaderror').classList.remove('visible');
+    $('app').classList.remove('hidden');
+    renderAll(); updateNet();
+  } catch (e) {
+    lastPresenceOk = false; updateNet();
+    if (!presence && !roster) showError([['GET /presence', e.message]]);
+  }
+}
+async function loadRoster() {
+  try {
+    const j = await fetchJson(API + '/roster');
+    if (j && j.sections && j.sections.length) { roster = j; lastRosterAt = Date.now(); }
+    if (presence || roster) {
+      $('loaderror').classList.remove('visible');
+      $('app').classList.remove('hidden');
+      renderAll();
+    }
+  } catch (e) { lastRosterAt = Date.now(); /* presence-only mode is fine */ }
+}
+function showError(attempts) {
+  $('app').classList.add('hidden');
+  $('errList').innerHTML = attempts.map(([u, e]) => '<b>' + esc(u) + '</b> → ' + esc(e)).join('<br>');
+  errRetryLeft = ERR_RETRY_SECS;
+  $('errCount').textContent = errRetryLeft;
+  $('loaderror').classList.add('visible');
+}
+function updateNet() {
+  $('netDot').classList.toggle('stale', !lastPresenceOk);
+  $('netLabel').textContent = lastPresenceOk ? 'LIVE' : 'OFF';
+  $('netDot').title = lastPresenceOk ? 'Connected — last update ' + fmtClock(lastPresenceAt) : 'Connection problem — retrying';
+  $('tdUpdated').textContent = lastPresenceAt ? 'updated ' + fmtClock(lastPresenceAt) : '—';
+}
+
+/* ── effective sections: roster + cloud records merged ── */
+function effective() {
+  const evName = (presence && presence.event) || (roster && roster.event && roster.event.name) || '';
+  const evDate = (presence && presence.date) || (roster && roster.event && roster.event.date) || '';
+  const merged = !!(roster && roster.sections && (!presence || !presence.event || (roster.event && roster.event.name === presence.event)));
+  const secs = merged ? roster.sections.map(s => ({ section:s.section, started:isStarted(s), players:[...s.players] })) : [];
+  const seen = new Set();
+  secs.forEach(s => s.players.forEach(p => seen.add(playerKey(p, s))));
+  Object.values(recs).forEach(c => {
+    if (seen.has(c.key)) return;
+    let s = secs.find(x => x.section === (c.section || '—'));
+    if (!s) { s = { section:c.section || '—', started:false, players:[] }; secs.push(s); }
+    const p = { name:c.name || '(unknown)', rating:c.rating || 0 };
+    if (c.id) p.id1 = c.id;
+    s.players.push(p); seen.add(c.key);
+  });
+  return { secs, merged, evName, evDate };
+}
+function totals(eff) {
+  if (!eff.merged) return { h:Object.keys(here).length, t:null };
+  let h = 0, t = 0;
+  eff.secs.forEach(sec => {
+    if (sec.started) return;
+    sec.players.forEach(p => { if (here[playerKey(p, sec)]) h++; });
+    t += sec.players.length;
+  });
+  return { h, t };
+}
+
+/* ── rendering ── */
+function renderAll() {
+  effCache = effective();
+  const c = totals(effCache);
+  const label = effCache.evName ? effCache.evName + (effCache.evDate ? ' · ' + effCache.evDate : '') : 'Waiting for event…';
+  $('evName').textContent = label + (effCache.merged ? '' : ' · roster unavailable');
+  document.title = 'TD Station — ' + (effCache.evName || 'MI Chess Lions');
+  $('headCount').innerHTML = (c.t === null ? c.h : c.h + '/' + c.t) + ' <small>here</small>';
+  renderChips(c); renderList();
+}
+function renderChips(c) {
+  const eff = effCache;
+  const allLbl = c.t === null ? 'All · ' + c.h : 'All · ' + c.h + '/' + c.t;
+  let html = '<button class="chip' + (sectionFilter === -1 ? ' active' : '') + '" data-sec="-1">' + allLbl + '</button>';
+  eff.secs.forEach((sec, i) => {
+    if (sec.started) {
+      html += '<div class="chip started" title="Pairings posted — check-in closed for this section">▶ ' + esc(sec.section) + '</div>';
+    } else {
+      let h = 0;
+      sec.players.forEach(p => { if (here[playerKey(p, sec)]) h++; });
+      html += '<button class="chip' + (sectionFilter === i ? ' active' : '') + '" data-sec="' + i + '">' +
+        esc(sec.section) + ' · ' + h + '/' + sec.players.length + '</button>';
+    }
+  });
+  $('secChips').innerHTML = html;
+  $('secChips').querySelectorAll('button.chip').forEach(b =>
+    b.addEventListener('click', () => { sectionFilter = +b.dataset.sec; renderChips(totals(effCache)); renderList(); }));
+}
+function hl(text) {
+  const q = query.trim().toLowerCase();
+  const idx = text.toLowerCase().indexOf(q);
+  if (!q || idx === -1) return esc(text);
+  return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
+}
+function renderList() {
+  const eff = effCache;
+  const rosterEl = $('roster');
+  const scroll = rosterEl.scrollTop;
+  const q = query.trim().toLowerCase();
+  const rows = [];
+  let anyStarted = false, anyEligible = false;
+  eff.secs.forEach((sec, si) => {
+    const started = sec.started;
+    if (started) anyStarted = true; else anyEligible = true;
+    if (!started && sectionFilter !== -1 && si !== sectionFilter) return;
+    if (started && !q) return;
+    sec.players.forEach(p => {
+      const key = playerKey(p, sec);
+      const rec = here[key];
+      if (!started && statusFilter === 'here' && !rec) return;
+      if (!started && statusFilter === 'missing' && rec) return;
+      if (q) {
+        const match = displayName(p).toLowerCase().includes(q)
+          || p.name.toLowerCase().includes(q)
+          || (p.id1 && String(p.id1).startsWith(q));
+        if (!match) return;
+      }
+      rows.push({ sec, p, started, rec, key, tomb:recs[key] });
+    });
+  });
+  rows.sort((a, b) =>
+    (a.started - b.started) ||
+    lastNameKey(a.p).localeCompare(lastNameKey(b.p)) ||
+    a.p.name.localeCompare(b.p.name));
+  lastMatches = rows;
+
+  if (!rows.length) {
+    if (!q && !eff.secs.length) {
+      rosterEl.innerHTML = '<div class="list-empty"><span class="pulse-dot"></span>Waiting for check-ins…</div>';
+    } else if (!q && !anyEligible) {
+      rosterEl.innerHTML = '<div class="list-empty"><span class="big">✓ Check-in closed</span>All sections have started.</div>';
+    } else if (q) {
+      rosterEl.innerHTML = '<div class="list-empty">No match for "' + esc(query) + '"</div>';
+    } else {
+      rosterEl.innerHTML = '<div class="list-empty">No players in this view' +
+        (!eff.merged && statusFilter === 'missing' ? '<br>Roster unavailable — missing players can\'t be computed' : '') + '</div>';
+    }
+    return;
+  }
+
+  let html = '';
+  rows.forEach(({ sec, p, started, rec, key, tomb }, i) => {
+    const cls = (started ? ' started' : (rec ? ' here' : '')) + (newKeys.has(key) ? ' flash' : '');
+    const tick = started ? '▶' : (rec ? '✓' : '');
+    const pill = started ? 'Playing' : (rec ? '✓ Here' : 'Not here');
+    let time = '';
+    if (!started && rec) time = fmtTime(rec.t) + (rec.source === 'TD' ? ' · TD' : '');
+    else if (!started && tomb && !tomb.present) time = '↩ ' + fmtTime(tomb.t);
+    html += '<button class="row' + cls + '" data-i="' + i + '">' +
+      '<span class="tick">' + tick + '</span>' +
+      '<span class="info"><span class="nm">' + hl(displayName(p)) + '</span>' +
+      '<span class="sub">' + esc(sec.section) + ' · ' + (p.rating > 0 ? p.rating : 'Unrated') +
+      (p.id1 ? ' · ' + esc(p.id1) : '') + '</span></span>' +
+      '<span class="right"><span class="pill">' + pill + '</span>' +
+      (time ? '<span class="time">' + time + '</span>' : '') +
+      '</span></button>';
+  });
+  rosterEl.innerHTML = html;
+  rosterEl.scrollTop = scroll;
+  rosterEl.querySelectorAll('.row').forEach(el =>
+    el.addEventListener('click', () => showInfo(lastMatches[+el.dataset.i])));
+  newKeys = new Set();
+}
+function showInfo(row) {
+  const { sec, p, started, rec, tomb } = row;
+  let badges = '<span class="badge solid">' + esc(sec.section) + '</span>' +
+    '<span class="badge">' + (p.rating > 0 ? p.rating : 'Unrated') + '</span>' +
+    (p.id1 ? '<span class="badge gray">' + esc(p.id1) + '</span>' : '');
+  if (started) badges += '<span class="badge gray">▶ Playing</span>';
+  else if (rec) badges += '<span class="badge solid">✓ Here since ' + fmtTime(rec.t) + '</span>' +
+    '<span class="badge gray">' + esc(rec.source || 'KIOSK') + (rec.device ? ' · ' + esc(rec.device) : '') + '</span>';
+  else if (tomb && !tomb.present) badges += '<span class="badge gray">↩ Undone ' + fmtTime(tomb.t) + '</span>';
+  else badges += '<span class="badge gray">Not here</span>';
+  $('sheetBody').innerHTML =
+    '<div class="sheet-label">Player</div>' +
+    '<div class="sheet-name">' + esc(displayName(p)) + '</div>' +
+    '<div class="badge-row">' + badges + '</div>' +
+    '<div class="sheet-note">Read-only remote view — check-ins and undos happen at the kiosk.</div>' +
+    '<div class="sheet-btns"><button class="btn-primary" id="infoDone">Done</button></div>';
+  $('sheetOverlay').classList.add('visible');
+  on('infoDone', 'click', () => $('sheetOverlay').classList.remove('visible'));
+}
+
+/* ── CSV export ── */
+function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
+function openExport() {
+  const eff = effCache || effective();
+  const rows = [['Section','Player','USCF ID','Rating','Status','Check-in Time','Source','Device']];
+  eff.secs.forEach(sec => {
+    [...sec.players].sort((a,b) => lastNameKey(a).localeCompare(lastNameKey(b))).forEach(p => {
+      const rec = here[playerKey(p, sec)];
+      const status = sec.started ? 'STARTED' : (rec ? 'HERE' : 'NOT HERE');
+      rows.push([sec.section, p.name, p.id1 || '', p.rating || '',
+        status, rec ? new Date(rec.t).toLocaleString() : '', rec ? rec.source : '', rec ? (rec.device || '') : '']);
+    });
+  });
+  exportCsv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  $('exportTitle').textContent = 'Presence — ' + (eff.evName || 'event');
+  $('exportText').textContent = exportCsv;
+  $('exportOverlay').classList.add('visible');
+}
+function fallbackCopy() {
+  const pre = $('exportText');
+  const range = document.createRange();
+  range.selectNodeContents(pre);
+  const sel = window.getSelection();
+  sel.removeAllRanges(); sel.addRange(range);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  sel.removeAllRanges();
+  toast(ok ? 'CSV copied to clipboard' : 'Select the text and copy manually');
+}
+function copyExport() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(exportCsv)
+      .then(() => toast('CSV copied to clipboard'))
+      .catch(() => fallbackCopy());
+  } else fallbackCopy();
+}
+
+/* ── bindings + boot ── */
+function bindAll() {
+  const q = $('q');
+  q.addEventListener('input', () => {
+    query = q.value;
+    $('searchClear').classList.toggle('visible', query.length > 0);
+    if (effCache) renderList();
+  });
+  on('searchClear', 'click', () => { q.value = ''; query = ''; $('searchClear').classList.remove('visible'); if (effCache) renderList(); q.focus(); });
+
+  document.querySelectorAll('.sf-btn').forEach(b =>
+    b.addEventListener('click', () => {
+      statusFilter = b.dataset.sf;
+      document.querySelectorAll('.sf-btn').forEach(x => x.classList.toggle('active', x === b));
+      if (effCache) renderList();
+    }));
+
+  on('btnRefresh', 'click', () => { pollLeft = POLL_SECS; loadPresence(); loadRoster(); });
+  on('btnExport', 'click', openExport);
+  on('errRetry', 'click', () => { loadPresence(); loadRoster(); });
+
+  on('sheetOverlay', 'click', e => { if (e.target === $('sheetOverlay')) $('sheetOverlay').classList.remove('visible'); });
+  on('exportDownload', 'click', () => {
+    const eff = effCache || effective();
+    const blob = new Blob(['\uFEFF' + exportCsv], { type:'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'presence-' + (eff.evDate || '').replace(/\//g,'-') + '.csv';
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  on('exportCopy', 'click', copyExport);
+  on('exportClose', 'click', () => $('exportOverlay').classList.remove('visible'));
+  on('exportOverlay', 'click', e => { if (e.target === $('exportOverlay')) $('exportOverlay').classList.remove('visible'); });
+
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if ($('exportOverlay').classList.contains('visible')) {
+      if (e.key === 'Escape') $('exportOverlay').classList.remove('visible');
+      return;
+    }
+    if ($('sheetOverlay').classList.contains('visible')) {
+      if (e.key === 'Escape' || e.key === 'Enter') { $('sheetOverlay').classList.remove('visible'); e.preventDefault(); }
+      return;
+    }
+    if (e.key === 'Escape') { q.value = ''; query = ''; $('searchClear').classList.remove('visible'); if (effCache) renderList(); q.blur(); return; }
+    if (e.key === '/' && document.activeElement !== q) { q.focus(); e.preventDefault(); }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { pollLeft = POLL_SECS; loadPresence(); if (Date.now() - lastRosterAt > ROSTER_MS) loadRoster(); }
+  });
+  window.addEventListener('online', () => { loadPresence(); loadRoster(); });
+
+  setInterval(() => {
+    $('clock').textContent = new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+    if ($('loaderror').classList.contains('visible')) {
+      errRetryLeft--;
+      $('errCount').textContent = Math.max(errRetryLeft, 0);
+      if (errRetryLeft <= 0) { errRetryLeft = ERR_RETRY_SECS; loadPresence(); loadRoster(); }
+      return;
+    }
+    if (document.hidden) { $('nextIn').textContent = '—'; return; }
+    pollLeft--;
+    if (pollLeft <= 0) { pollLeft = POLL_SECS; loadPresence(); }
+    $('nextIn').textContent = pollLeft;
+    if (Date.now() - lastRosterAt > ROSTER_MS) loadRoster();
+  }, 1000);
+}
+
+try {
+  bindAll();
+  loadPresence();
+  loadRoster();
+} catch (err) {
+  $('roster').innerHTML = '<div class="list-empty"><span class="big">Script fault</span>' + esc(err.message) + '</div>';
+  console.error(err);
+}
+</script>
+</body>
+</html>
