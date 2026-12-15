@@ -6,14 +6,21 @@
 <meta name="theme-color" content="#000000" />
 <title>Check-In — MI Chess Lions</title>
 <!--
-  MI CHESS LIONS CHECK-IN KIOSK · build 2026-12-14.3
+  MI CHESS LIONS CHECK-IN KIOSK · build 2026-12-16.1
   · The page contains NO <input>/<textarea>/contenteditable — it can never
     request the system on-screen keyboard. Typing = built-in OSK or hardware keys.
   · Labeled KEYBOARD ON / KEYBOARD OFF toggle at the top right of the search bar.
   · Data: /pairings.json (repo root) with ./ fallbacks; presence in localStorage.
+  · REMOTE SYNC: every check-in / undo / TD toggle / reset is queued in a
+    persistent outbox and pushed to the TD Station Cloudflare Worker:
+      https://td-station.windsorchesslions.workers.dev
+    localStorage remains the instant source of truth — sync is fire-and-forget
+    and survives offline periods. Demo mode never syncs.
+  · Remote read-only TD view: td.html (same folder).
   · Sections with rounds_paired > 0 are excluded from check-in automatically.
   · Password 95139513 (in-page by design): gates TD mode (5 quick taps on the
-    clock) and "Undo check-in" on an already-checked-in player.
+    clock) and "Undo check-in". Same value is the Worker write token.
+  · Optional device label: kiosk.html?device=kiosk-2
   · Launch (Firefox kiosk, normal profile so localStorage persists):
       "$(command -v firefox || command -v firefox-esr)" --kiosk "https://michesslions.com/kiosk.html"
 -->
@@ -47,6 +54,7 @@
   .net { display:flex; align-items:center; gap:0.3rem; flex-shrink:0; }
   .net-dot { width:7px; height:7px; border-radius:50%; background:#fff; opacity:0.9; }
   .net-dot.stale { opacity:0.25; }
+  .net-dot.pending { animation:pulse 1.2s ease-in-out infinite; }
   .net-label { font-size:0.55rem; font-weight:700; letter-spacing:0.5px; opacity:0.7; }
   .demo-chip { display:none; background:none; border:1.5px dashed #fff; color:#fff; font-size:0.55rem; font-weight:700;
     letter-spacing:0.5px; text-transform:uppercase; padding:0.25rem 0.5rem; }
@@ -253,11 +261,12 @@
     <span class="storage-warn" id="storageWarn"></span>
     <span class="head-count" id="headCount">—</span>
     <span class="net"><span class="net-dot" id="netDot"></span><span class="net-label" id="netLabel">…</span></span>
+    <span class="net" title="Remote sync to TD Station"><span class="net-dot" id="syncDot"></span><span class="net-label" id="syncLabel">SYNC</span></span>
     <span class="clock" id="clock">--:--</span>
   </div>
 
   <div class="tdbar" id="tdBar">
-    <span class="lbl">TD mode · build 2026-12-14.3 — tap a row to toggle · <span id="tdUpdated"></span></span>
+    <span class="lbl">TD mode · build 2026-12-16.1 — tap a row to toggle · <span id="tdUpdated"></span></span>
     <button id="tdExport">Export CSV</button>
     <button class="danger" id="tdReset">Reset</button>
     <button id="tdExit">Exit TD</button>
@@ -345,15 +354,18 @@ setTimeout(function () {
 
 <script>
 /* ════════════════════════════════════════════════════════════════════
-   MI CHESS LIONS — CHECK-IN KIOSK  (kiosk.html, local-only presence)
-   build 2026-12-14.3
+   MI CHESS LIONS — CHECK-IN KIOSK  (kiosk.html)
+   build 2026-12-16.1
    No editable elements exist → the system OSK is never requested.
    Data : /pairings.json at the Pages repo root, with ./ fallbacks.
    Rule : sections with rounds_paired > 0 (or non-empty pairings) have
           started — their players are excluded from check-in.
-   Store: localStorage, keyed per event.
+   Store: localStorage, keyed per event (instant source of truth).
+   Sync : persistent outbox → TD Station Worker (fire-and-forget,
+          retried every 15s and on 'online'; demo mode never syncs).
    Auth : password 95139513 (in-page by design). Gates TD mode
           (5 quick taps on the clock) and undoing a check-in.
+          Same value is the Worker write token (X-TD-Token).
 ════════════════════════════════════════════════════════════════════ */
 const CANDIDATES = ['/pairings.json', './pairings.json', 'pairings.json'];
 const ADMIN_PIN  = '95139513';
@@ -364,6 +376,13 @@ const ERR_RETRY_SECS = 15;
 const FETCH_TIMEOUT = 8000;
 const CACHE_KEY  = 'cl_roster_cache_v1';
 
+const SYNC_URL   = 'https://td-station.windsorchesslions.workers.dev';
+const SYNC_TOKEN = '95139513';
+const OUTBOX_KEY = 'cl_outbox_v1';
+const SYNC_BATCH = 100;
+const SYNC_RETRY_MS = 15000;
+const DEVICE = (new URLSearchParams(location.search).get('device') || 'kiosk-1').slice(0, 40);
+
 let data = null, store = { checks:{} }, storeKey = null;
 let storageOk = true, liveFetchOk = false, demoMode = false;
 let winningPath = null, lastFetch = null, exportCsv = '';
@@ -372,6 +391,7 @@ let kbOpen = true, kbMode = 'name', tdMode = false;
 let lastMatches = [], lastTouch = Date.now();
 let successTimer = null, successLeft = 0, errRetryLeft = ERR_RETRY_SECS;
 let clockTaps = [], pinBuf = '', authCb = null, toastTimer = null;
+let outbox = [], syncing = false, lastSyncOk = null, lastSyncAt = 0, lastSyncAttempt = 0, reconciledKey = null;
 
 const $ = id => document.getElementById(id);
 const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
@@ -448,6 +468,88 @@ function saveStore() {
   catch (e) { storageOk = false; $('storageWarn').textContent = '⚠ not saving'; }
 }
 
+/* ── remote sync (persistent outbox → TD Station Worker) ── */
+function loadOutbox() {
+  try {
+    const raw = localStorage.getItem(OUTBOX_KEY);
+    if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) outbox = a; }
+  } catch (e) {}
+}
+function saveOutbox() {
+  try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(outbox)); } catch (e) {}
+}
+function enqueueSync(op) {
+  if (demoMode || !data || !data.event) return;
+  op.event = data.event.name;
+  op.date = data.event.date || '';
+  op.device = DEVICE;
+  /* collapse: only the newest op per player survives in the queue */
+  outbox = outbox.filter(o => !(o.event === op.event && o.date === op.date && o.key === op.key));
+  outbox.push(op);
+  if (outbox.length > 1000) outbox = outbox.slice(-1000);
+  saveOutbox(); updateSyncUi(); flushOutbox();
+}
+function syncSet(p, sec, rec) {
+  enqueueSync({ key:playerKey(p, sec), present:true, name:p.name, id:p.id1 || '', section:sec.section,
+    rating:p.rating || 0, t:rec.t, updated:rec.t, source:rec.source || 'KIOSK' });
+}
+function syncDel(p, sec) {
+  const now = Date.now();
+  enqueueSync({ key:playerKey(p, sec), present:false, name:p.name, id:p.id1 || '', section:sec.section,
+    rating:p.rating || 0, t:now, updated:now, source:tdMode ? 'TD' : 'KIOSK' });
+}
+async function flushOutbox() {
+  if (syncing || demoMode || !outbox.length) return;
+  syncing = true; lastSyncAttempt = Date.now(); updateSyncUi();
+  const sent = outbox.slice(0, SYNC_BATCH);
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
+  try {
+    const res = await fetch(SYNC_URL + '/sync', {
+      method:'POST',
+      headers:{ 'content-type':'application/json', 'x-td-token':SYNC_TOKEN },
+      body:JSON.stringify({ ops:sent }),
+      signal:ctrl.signal
+    });
+    clearTimeout(to);
+    const j = await res.json().catch(() => null);
+    if (res.ok && j && j.ok) {
+      outbox = outbox.filter(o => !sent.includes(o));
+      saveOutbox(); lastSyncOk = true; lastSyncAt = Date.now();
+    } else { lastSyncOk = false; }
+  } catch (e) { clearTimeout(to); lastSyncOk = false; }
+  syncing = false; updateSyncUi();
+  if (outbox.length && lastSyncOk) setTimeout(flushOutbox, 250);
+}
+function updateSyncUi() {
+  const dot = $('syncDot'), lbl = $('syncLabel');
+  if (!dot || !lbl) return;
+  dot.classList.remove('stale', 'pending');
+  if (demoMode) { dot.classList.add('stale'); lbl.textContent = 'SYNC —'; dot.title = 'Demo mode — remote sync off'; return; }
+  if (outbox.length) {
+    if (lastSyncOk === false) {
+      dot.classList.add('stale'); lbl.textContent = 'SYNC ⚠';
+      dot.title = 'Remote sync failing — retrying (' + outbox.length + ' queued)';
+    } else {
+      dot.classList.add('pending'); lbl.textContent = 'SYNC ↑' + outbox.length;
+      dot.title = outbox.length + ' update(s) queued for TD Station';
+    }
+  } else {
+    lbl.textContent = 'SYNC ✓';
+    dot.title = lastSyncAt ? 'TD Station synced ' + fmtTime(lastSyncAt) : 'TD Station sync ready';
+  }
+}
+/* Push the full local state once per event load — heals any past gaps.
+   The Worker skips ops that aren't newer than what it already has. */
+function reconcileRemote() {
+  if (demoMode || !storeKey || reconciledKey === storeKey) return;
+  reconciledKey = storeKey;
+  Object.entries(store.checks).forEach(([key, rec]) => {
+    enqueueSync({ key, present:true, name:rec.name || '', id:rec.id || '', section:rec.section || '',
+      rating:rec.rating || 0, t:rec.t, updated:rec.t, source:rec.source || 'KIOSK' });
+  });
+}
+
 /* ── data ── */
 async function loadData() {
   if (demoMode) return;
@@ -486,6 +588,7 @@ function applyData(fresh) {
   if (fresh.no_pairings || !fresh.sections || !fresh.sections.length) { data = null; showNoEvent(); return; }
   data = fresh;
   loadStore();
+  reconcileRemote();
   closeSheet();
   if (sectionFilter !== -1 && (!data.sections[sectionFilter] || isStarted(data.sections[sectionFilter]))) sectionFilter = -1;
   document.title = 'Check-In — ' + data.event.name;
@@ -495,6 +598,7 @@ function applyData(fresh) {
   $('app').classList.remove('hidden');
   renderAll();
   updateNet();
+  updateSyncUi();
 }
 function updateNet() {
   $('netDot').classList.toggle('stale', !liveFetchOk && !demoMode);
@@ -531,6 +635,7 @@ function exitDemo() {
   demoMode = false; data = null; storeKey = null; winningPath = null;
   $('demoChip').classList.remove('visible');
   $('roster').innerHTML = '<div class="list-empty"><span class="pulse-dot"></span>Loading roster…</div>';
+  updateSyncUi();
   loadData();
 }
 
@@ -646,9 +751,14 @@ function handleTap(row) {
   if (started) { showStartedInfo(sec, p); return; }
   const key = playerKey(p, sec);
   if (tdMode) {
-    if (store.checks[key]) delete store.checks[key];
-    else store.checks[key] = { t:Date.now(), name:p.name, id:p.id1 || '', section:sec.section, rating:p.rating || 0, source:'TD' };
-    saveStore(); renderAll();
+    if (store.checks[key]) {
+      delete store.checks[key];
+      saveStore(); syncDel(p, sec);
+    } else {
+      store.checks[key] = { t:Date.now(), name:p.name, id:p.id1 || '', section:sec.section, rating:p.rating || 0, source:'TD' };
+      saveStore(); syncSet(p, sec, store.checks[key]);
+    }
+    renderAll();
     return;
   }
   if (store.checks[key]) showAlreadyHere(sec, p);
@@ -680,6 +790,7 @@ function doCheckIn(sec, p) {
   if (!store.checks[key]) {
     store.checks[key] = { t:Date.now(), name:p.name, id:p.id1 || '', section:sec.section, rating:p.rating || 0, source:'KIOSK' };
     saveStore();
+    syncSet(p, sec, store.checks[key]);
   }
   renderAll();
   const rec = store.checks[key];
@@ -694,7 +805,7 @@ function doCheckIn(sec, p) {
     '<button class="small-link" id="suUndo">Oops — that wasn\'t me, undo</button>' +
     '<div class="countdown">Closing in <span id="suCount">' + successLeft + '</span>s</div>');
   on('suDone', 'click', finishSuccess);
-  on('suUndo', 'click', () => { delete store.checks[key]; saveStore(); renderAll(); closeSheet(); });
+  on('suUndo', 'click', () => { delete store.checks[key]; saveStore(); syncDel(p, sec); renderAll(); closeSheet(); });
   successTimer = setInterval(() => {
     successLeft--;
     const c = $('suCount'); if (c) c.textContent = Math.max(successLeft, 0);
@@ -717,7 +828,7 @@ function showAlreadyHere(sec, p) {
   on('ahUndo', 'click', () => {
     openPin('Undo check-in — enter password', () => {
       delete store.checks[key];
-      saveStore(); renderAll(); closeSheet();
+      saveStore(); syncDel(p, sec); renderAll(); closeSheet();
       toast('Check-in removed — ' + displayName(p));
     });
   });
@@ -976,6 +1087,13 @@ function bindAll() {
     }
     clearTimeout(resetTimer); resetArmed = false;
     $('tdReset').textContent = 'Reset';
+    /* remote reset = tombstone every known check-in; supersedes queued ops */
+    const prev = Object.entries(store.checks);
+    outbox = [];
+    const now = Date.now();
+    prev.forEach(([key, rec]) => enqueueSync({ key, present:false, name:rec.name || '', id:rec.id || '',
+      section:rec.section || '', rating:rec.rating || 0, t:now, updated:now, source:'TD' }));
+    saveOutbox();
     store = { checks:{} };
     saveStore(); renderAll();
     toast('All check-ins reset');
@@ -998,8 +1116,11 @@ function bindAll() {
   on('errDemo', 'click', enterDemo);
   on('demoChip', 'click', exitDemo);
 
+  window.addEventListener('online', () => flushOutbox());
+
   setInterval(() => {
     $('clock').textContent = new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+    if (outbox.length && !syncing && Date.now() - lastSyncAttempt > SYNC_RETRY_MS) flushOutbox();
     if ($('loaderror').classList.contains('visible')) {
       if (!tdMode) {
         errRetryLeft--;
@@ -1024,6 +1145,8 @@ function bindAll() {
 try {
   window.__kioskBoot = true;
   probeStorage();
+  loadOutbox();
+  updateSyncUi();
   showKb(true);
   bindAll();
   loadData();
