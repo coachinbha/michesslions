@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" translate="no">
 <head>
@@ -8,36 +7,27 @@
 <meta name="google" content="notranslate" />
 <title>Check-In — MI Chess Lions</title>
 <!--
-  MI CHESS LIONS CHECK-IN KIOSK · build 2026-12-15.2
-  · NO <input>/<textarea>/contenteditable anywhere — the system OSK can never
+  MI CHESS LIONS CHECK-IN KIOSK · release 2026-12-16.2
+  ─────────────────────────────────────────────────────────────────────
+  DEPLOY: commit this file to the GitHub Pages repo root → michesslions.com/kiosk.html
+  EDIT ONE LINE: SYNC_URL (search for "YOUR-SUBDOMAIN") → your Worker's /sync URL.
+
+  · No <input>/<textarea>/contenteditable anywhere → the system OSK can never
     appear. Typing = built-in OSK or hardware keys.
-  · Data: /pairings.json (repo root) with ./ fallbacks; presence in localStorage.
+  · Roster: /pairings.json (repo root) with ./ fallbacks. Presence: localStorage.
   · Sections with rounds_paired > 0 (or non-empty pairings) are excluded.
-  · ADMIN PIN 95139513 (in-page by design): gates TD mode (5 quick taps on the
-    clock) and "Ask TD to Undo" on an established check-in. The success
-    sheet's "that wasn't me" correction is self-serve — no password.
-  · Hardened for public-kiosk use: pinch/ctrl-wheel zoom, quick-find (' and /),
-    F7 caret browsing, F11/F6/F3/F1, middle-click autoscroll, text drag, and
-    context menu (except the export/diagnostics text) are suppressed. Hidden
-    overlays are visibility:hidden + inert, so Tab can never reach invisible
-    buttons. Roster JSON is sanitized (missing names/ids/ratings, non-arrays,
-    duplicate names, HTML in names, CSV formula injection, Invalid Dates).
-  · Search is diacritic/case-insensitive with correct highlight mapping
-    (MÜLLER→muller, José→jose, O’Brien→o'brien, Straße→strasse, St.→st).
-  · SURFACE GO / FIREFOX KIOSK SETUP (one-time, admin PowerShell):
-      Keep the screen awake while plugged in (Firefox has no Wake Lock API):
-        powercfg /change monitor-timeout-ac 0
-        powercfg /change standby-timeout-ac 0
-      Relaunch loop so the kiosk self-heals if Firefox ever closes:
-        while ($true) { & "$env:ProgramFiles\Mozilla Firefox\firefox.exe" --kiosk "https://michesslions.com/kiosk.html"; Start-Sleep -Seconds 2 }
-      Optional about:config: apz.allow_zooming=false (kills pinch at the
-      engine level), browser.sessionstore.resume_from_crash=true.
-      Windows Settings ▸ Accounts ▸ Other users ▸ Kiosk (assigned access)
-      can lock the whole device to Firefox so edge swipes can't reach the
-      desktop. Use a NORMAL profile (not private) so localStorage persists.
-  · On-device verification: open  kiosk.html?selftest=1  for a built-in
-    edge-case test suite + device diagnostics, or  kiosk.html?demo=1  to
-    preview the sample roster without live data.
+  · ADMIN PIN 95139513 is intentionally public. Gates TD mode (5 quick taps on
+    the clock) and "Ask TD to Undo". The success sheet's "that wasn't me"
+    correction is self-serve — no password.
+  · SYNC KEY IS NEVER IN THIS FILE / NEVER IN GITHUB. One-time, on the device:
+        https://michesslions.com/kiosk.html#sync=YOUR-WORKER-SECRET
+    Stored in this device's localStorage; the hash is stripped immediately.
+    Clear it with #sync=off . TD bar ▸ Cloud shows status and setup.
+  · Push cadence: on every change (throttled) + every 30s. Offline-safe:
+    localStorage stays authoritative and the mirror catches up.
+  · QA: kiosk.html?selftest=1 (edge cases + device diagnostics), ?demo=1 (sample).
+  · SURFACE GO / FIREFOX: see deployment guide (powercfg, relaunch loop,
+    assigned access). Use a NORMAL Firefox profile so localStorage persists.
 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,7 +49,6 @@
   #app { position:fixed; inset:0; display:flex; flex-direction:column; }
   #app.hidden { display:none; }
 
-  /* top bar */
   .topbar { background:#000; color:#fff; display:flex; align-items:center; gap:0.7rem; padding:0 1rem; height:48px; flex-shrink:0;
     font-size:0.7rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; }
   .topbar .brand { white-space:nowrap; font-weight:900; }
@@ -76,25 +65,23 @@
   .clock { font-variant-numeric:tabular-nums; font-weight:900; font-size:0.95rem; padding:0.5rem 0.35rem; }
   .storage-warn { color:#ffbbbb; font-size:0.58rem; font-weight:700; white-space:nowrap; }
 
-  /* toast */
   .toast { position:fixed; top:56px; left:50%; transform:translate(-50%,-12px); background:#000; color:#fff;
     border:2px solid #fff; box-shadow:0 6px 24px rgba(0,0,0,0.35); padding:0.6rem 1.1rem; max-width:92vw; text-align:center;
     font-size:0.66rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
     opacity:0; pointer-events:none; transition:opacity 0.2s ease, transform 0.2s ease; z-index:4500; }
   .toast.visible { opacity:1; transform:translate(-50%,0); }
 
-  /* TD bar */
   .tdbar { display:none; background:#000; color:#fff; border-top:1px solid rgba(255,255,255,0.25);
-    align-items:center; gap:0.45rem; padding:0.4rem 1rem; flex-shrink:0;
+    align-items:center; gap:0.45rem; padding:0.4rem 1rem; flex-shrink:0; flex-wrap:wrap;
     font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
   .tdbar.visible { display:flex; }
-  .tdbar .lbl { flex:1; opacity:0.65; }
+  .tdbar .lbl { flex:1; opacity:0.65; min-width:140px; }
   .tdbar button { background:none; border:1.5px solid rgba(255,255,255,0.5); color:#fff;
     font-size:0.58rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:0.5rem 0.75rem; }
   .tdbar button:active { background:#fff; color:#000; }
   .tdbar button.danger { border-color:var(--warn); color:#ff9999; }
+  .tdbar button.live { border-color:#fff; }
 
-  /* search (display only — never focuses an editable element) */
   .searchbar { display:flex; gap:0.45rem; padding:0.55rem 1rem; border-bottom:2px solid #000; flex-shrink:0; }
   .search-wrap { flex:1; position:relative; display:flex; min-width:0; }
   .search-display { flex:1; display:flex; align-items:center; border:2px solid var(--g200); background:var(--g100);
@@ -109,7 +96,6 @@
     font-size:1rem; color:var(--g400); padding:0.6rem 0.7rem; display:none; }
   .search-clear.visible { display:block; }
 
-  /* labeled keyboard on/off toggle */
   .kb-toggle { display:flex; align-items:center; justify-content:center; gap:0.5rem; flex-shrink:0;
     border:2px solid var(--g200); background:#fff; color:var(--g600); padding:0 0.85rem; min-width:112px; }
   .kb-toggle .kb-ico { font-size:1.15rem; line-height:1; }
@@ -120,7 +106,6 @@
   .kb-toggle.active { background:#000; color:#fff; border-color:#000; }
   .kb-toggle.active .kb-word { opacity:0.75; }
 
-  /* chips */
   .chips { display:flex; align-items:center; gap:0.45rem; padding:0.45rem 1rem; border-bottom:1px solid var(--g200); flex-shrink:0; }
   .sec-scroll { flex:1; display:flex; gap:0.35rem; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--g200) transparent; }
   .sec-scroll::-webkit-scrollbar { height:6px; }
@@ -136,7 +121,6 @@
     padding:0.5rem 0.65rem; font-size:0.58rem; font-weight:700; letter-spacing:0.4px; text-transform:uppercase; }
   .sf-btn.active { background:#000; color:#fff; border-color:#000; }
 
-  /* roster */
   .roster { flex:1; overflow-y:auto; overscroll-behavior:contain; padding:0 1rem 0.75rem;
     scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
   .roster::-webkit-scrollbar, .sheet::-webkit-scrollbar, .export-text::-webkit-scrollbar,
@@ -174,7 +158,6 @@
     animation:pulse 1.2s ease-in-out infinite; vertical-align:middle; }
   @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
 
-  /* OSK */
   .keyboard { display:none; flex-shrink:0; background:var(--g100); border-top:2px solid #000;
     padding:0.45rem; height:clamp(185px,30vh,255px); flex-direction:column; gap:0.35rem; }
   .keyboard.visible { display:flex; }
@@ -187,8 +170,6 @@
   .key.space { flex:5; }
   .keyboard.id-mode .kb-row { max-width:420px; margin:0 auto; width:100%; }
 
-  /* overlays / sheet — hidden overlays are visibility:hidden so Tab can never
-     reach invisible buttons; #app gets [inert] while any overlay is open. */
   .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:3000; display:flex; align-items:flex-end; justify-content:center;
     opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.2s ease, visibility 0s linear 0.2s; }
   .overlay.center { align-items:center; }
@@ -205,7 +186,13 @@
     text-transform:uppercase; max-width:100%; overflow-wrap:anywhere; }
   .badge.solid { background:#000; color:#fff; }
   .badge.gray { border-color:var(--g200); color:var(--g600); background:var(--g100); }
-  .sheet-note { font-size:0.78rem; color:var(--g600); line-height:1.7; max-width:420px; margin:0 auto 1rem; }
+  .badge.warn { border-color:var(--warn); color:var(--warn); }
+  .sheet-note { font-size:0.78rem; color:var(--g600); line-height:1.7; max-width:440px; margin:0 auto 1rem; }
+  .sheet-code { font-family:monospace; font-size:0.68rem; background:var(--g100); border:2px solid var(--g200);
+    padding:0.65rem 0.7rem; margin:0 auto 1rem; max-width:460px; text-align:left; overflow-wrap:anywhere;
+    user-select:text; -webkit-user-select:text; line-height:1.7; }
+  .kv { max-width:460px; margin:0 auto 1rem; text-align:left; font-size:0.74rem; line-height:1.95; color:var(--g600); }
+  .kv b { color:#000; font-weight:700; }
   .sheet-btns { display:flex; gap:0.55rem; }
   .btn-primary { flex:2; padding:1.05rem 1rem; background:#000; color:#fff; border:2px solid #000;
     font-size:clamp(0.85rem,2.3vh,1.1rem); font-weight:900; letter-spacing:0.7px; text-transform:uppercase; }
@@ -221,7 +208,6 @@
     text-transform:uppercase; color:var(--g400); text-decoration:underline; padding:0.5rem; }
   .countdown { font-size:0.6rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:var(--g400); margin-top:0.7rem; }
 
-  /* ADMIN PIN pad */
   .pin-sheet { background:#fff; border-top:4px solid #000; padding:1.5rem; width:min(340px,92vw); text-align:center; }
   .pin-title { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.9rem; }
   .pin-dots { display:flex; gap:0.5rem; justify-content:center; margin-bottom:1rem; }
@@ -233,7 +219,6 @@
   .pin-sheet.shake { animation:shake 0.3s; }
   @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
 
-  /* export + diagnostics (selectable text, not editable fields) */
   .export-sheet, .diag-sheet { background:#fff; border-top:4px solid #000; width:min(700px,94vw); max-height:86vh;
     display:flex; flex-direction:column; padding:1.1rem; gap:0.65rem; }
   .export-sheet h3, .diag-sheet h3 { font-size:0.72rem; font-weight:900; letter-spacing:0.8px; text-transform:uppercase; }
@@ -255,7 +240,6 @@
   .diag-sum { font-size:0.72rem; font-weight:900; letter-spacing:0.6px; text-transform:uppercase; }
   .diag-sum.bad { color:var(--warn); }
 
-  /* full-page states */
   .state-screen { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; padding:2rem; gap:0.9rem; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#000 var(--g100); }
   .state-screen.visible { display:flex; }
@@ -299,6 +283,7 @@
 
   <div class="tdbar" id="tdBar">
     <span class="lbl">TD mode · build <span id="tdBuild"></span> — tap a row to toggle · <span id="tdUpdated"></span></span>
+    <button id="tdSync">Cloud · …</button>
     <button id="tdExport">Export CSV</button>
     <button class="danger" id="tdReset">Reset</button>
     <button id="tdExit">Exit TD</button>
@@ -385,7 +370,6 @@
 </div>
 
 <script>
-/* Watchdog: if the main script below fails to parse/start, say so on screen. */
 window.__kioskBoot = false;
 setTimeout(function () {
   if (!window.__kioskBoot) {
@@ -398,21 +382,11 @@ setTimeout(function () {
 
 <script>
 /* ════════════════════════════════════════════════════════════════════
-   MI CHESS LIONS — CHECK-IN KIOSK  (kiosk.html, local-only presence)
-   build 2026-12-15.2 · hardened for Surface Go + Firefox --kiosk
-   No editable elements exist → the system OSK is never requested.
-   Data : /pairings.json at the Pages repo root, with ./ fallbacks.
-   Rule : sections with rounds_paired > 0 (or non-empty pairings) have
-          started — their players are excluded from check-in.
-   Store: localStorage, keyed per event.
-   Auth : ADMIN PIN 95139513 (in-page by design). Gates TD mode
-          (5 quick taps on the clock) and "Ask TD to Undo" on an
-          established check-in. The success sheet's instant
-          "that wasn't me" undo needs no PIN.
-   QA   : ?selftest=1 runs the edge-case suite + device diagnostics.
-          ?demo=1 previews the sample roster.
+   MI CHESS LIONS — CHECK-IN KIOSK · release 2026-12-16.2
+   ADMIN PIN 95139513 is public by design. The cloud sync key is
+   device-only (localStorage), provisioned via kiosk.html#sync=SECRET.
 ════════════════════════════════════════════════════════════════════ */
-const BUILD      = '2026-12-15.2';
+const BUILD      = '2026-12-16.2';
 const CANDIDATES = ['/pairings.json', './pairings.json', 'pairings.json'];
 const ADMIN_PIN  = '95139513';
 const REFRESH_MS = 60000;
@@ -422,26 +396,43 @@ const SUCCESS_SECS = 5;
 const ERR_RETRY_SECS = 15;
 const FETCH_TIMEOUT = 8000;
 const CACHE_KEY  = 'cl_roster_cache_v1';
-const PARAMS     = new URLSearchParams(location.search);
+
+/* ▼▼ EDIT THIS ONE LINE AFTER DEPLOYING THE WORKER ▼▼ */
+const SYNC_URL  = 'https://cl-checkin.YOUR-SUBDOMAIN.workers.dev/sync';
+/* ▲▲ EDIT THIS ONE LINE ▲▲ */
+const SYNC_EVERY_MS = 30000;
+const SYNC_MIN_GAP  = 3000;
+const SYNC_STORE_KEY = 'cl_sync_key_v1';
+
+const PARAMS = new URLSearchParams(location.search);
 
 let data = null, store = { checks:{} }, storeKey = null;
 let storageOk = true, liveFetchOk = false, demoMode = false, fetching = false;
 let winningPath = null, lastFetch = null, exportCsv = '';
-let query = '', sectionFilter = '', statusFilter = 'all';   /* filter by NAME, not index */
+let query = '', sectionFilter = '', statusFilter = 'all';
 let kbOpen = true, kbMode = 'name', tdMode = false;
 let lastMatches = [], lastTouch = Date.now(), sheetCtx = null;
 let successTimer = null, successLeft = 0, errRetryLeft = ERR_RETRY_SECS;
 let clockTaps = [], pinBuf = '', authCb = null, toastTimer = null;
 let listQueued = false, lastErrToast = 0;
+let syncKey = '', syncTimer = null, syncInFlight = false, syncLastAttempt = 0;
+let syncLastOk = 0, syncLastErr = '', syncState = 'off', syncLastEvent = '';
+
+(function provisionSync() {
+  try {
+    const v = parseSyncHash(location.hash);
+    if (v === 'off') localStorage.removeItem(SYNC_STORE_KEY);
+    else if (v) localStorage.setItem(SYNC_STORE_KEY, v);
+    if (v) history.replaceState(null, '', location.pathname + location.search);
+  } catch (e) {}
+  try { syncKey = localStorage.getItem(SYNC_STORE_KEY) || ''; } catch (e) {}
+})();
 
 const $ = id => document.getElementById(id);
 const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ── unicode folding: case/diacritic-insensitive search with an index map
-   back to the ORIGINAL string so <mark> highlighting never misaligns
-   (İ→i, ß→ss, ø→o, curly quotes→straight, punctuation dropped). ── */
 const FOLD = { 'ø':'o','Ø':'o','đ':'d','Đ':'d','ł':'l','Ł':'l','ß':'ss','æ':'ae','Æ':'ae',
   'œ':'oe','Œ':'oe','þ':'th','Þ':'th','ð':'d','Ð':'d','ı':'i',
   '’':"'",'‘':"'",'“':'"','”':'"','–':'-','—':'-','\u00A0':' ',
@@ -457,7 +448,7 @@ function foldStr(s) {
   for (let i = 0; i < s.length; i++) {
     const f = foldChar(s[i]);
     for (let j = 0; j < f.length; j++) {
-      if (f[j] === ' ' && (out === '' || out.endsWith(' '))) continue; /* collapse spaces */
+      if (f[j] === ' ' && (out === '' || out.endsWith(' '))) continue;
       out += f[j]; map.push(i);
     }
   }
@@ -473,7 +464,7 @@ function hl(text, qOverride) {
   if (idx === -1) return esc(text);
   const s = map[idx];
   let e = map[idx + fq.length - 1] + 1;
-  while (e < text.length && /[\u0300-\u036f]/.test(text[e])) e++; /* keep trailing accents */
+  while (e < text.length && /[\u0300-\u036f]/.test(text[e])) e++;
   return esc(text.slice(0, s)) + '<mark>' + esc(text.slice(s, e)) + '</mark>' + esc(text.slice(e));
 }
 
@@ -493,9 +484,6 @@ function lastNameKey(p) {
 const fmtTime = t => { const d = new Date(t); return isFinite(d.getTime())
   ? d.toLocaleTimeString([], { hour:'numeric', minute:'2-digit' }) : '—'; };
 const fmtDateTime = t => { const d = new Date(t); return isFinite(d.getTime()) ? d.toLocaleString() : ''; };
-/* Keys are always prefixed ('id:'/'nm:') so a player literally named
-   "__proto__" can never collide with Object.prototype. Duplicate names
-   without a USCF ID in one section are disambiguated by pair number. */
 const playerKey = (p, sec) => p.id1
   ? 'id:' + p.id1
   : 'nm:' + p.name.toLowerCase() + '|' + sec.section + (p._dup ? '|pn:' + p.pair_number : '');
@@ -510,9 +498,6 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('visible'), 2600);
 }
 
-/* ── roster sanitization: every field coerced, every array verified.
-   Malformed players become "(unnamed player)" instead of crashing the
-   render; search/sort strings are precomputed once per refresh. ── */
 function normalizeData(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Roster JSON is not an object');
   const ev = (raw.event && typeof raw.event === 'object') ? raw.event : {};
@@ -554,7 +539,6 @@ function normalizeData(raw) {
   return clean;
 }
 
-/* ── sample roster (explicit preview only; never shown silently) ── */
 function P(name, pn, id, rating, title) {
   const p = { name, pair_number:pn, rating:rating || 0, results:[], colors:[], ops:[], boards:[], cumulatives:[], score:0 };
   if (id) p.id1 = id;
@@ -580,7 +564,6 @@ const DEMO = {
   ]
 };
 
-/* ── storage ── */
 function probeStorage() {
   try { localStorage.setItem('cl_probe','1'); localStorage.removeItem('cl_probe'); }
   catch (e) { storageOk = false; }
@@ -603,9 +586,106 @@ function loadStore() {
 function saveStore() {
   try { localStorage.setItem(storeKey, JSON.stringify(store)); }
   catch (e) { storageOk = false; $('storageWarn').textContent = '⚠ not saving'; }
+  queueSync();
 }
 
-/* ── data ── */
+/* ── cloud mirror ── */
+function parseSyncHash(hash) {
+  let v = null;
+  try { v = new URLSearchParams(String(hash || '').replace(/^#/, '')).get('sync'); } catch (e) { return null; }
+  if (!v) return null;
+  if (v === 'off' || v === 'clear') return 'off';
+  return v.length >= 16 ? v : null;
+}
+function endpointOk(u) { return !!u && !/YOUR-SUBDOMAIN/.test(u); }
+function syncEndpointOk() { return endpointOk(SYNC_URL); }
+function syncHost() { try { return new URL(SYNC_URL).host; } catch (e) { return '—'; } }
+function canSync() { return !demoMode && !!data && !!data.event && syncEndpointOk() && !!syncKey; }
+function queueSync() {
+  clearTimeout(syncTimer);
+  const wait = Math.max(1200, SYNC_MIN_GAP - (Date.now() - syncLastAttempt));
+  syncTimer = setTimeout(() => pushPresence(false), wait);
+}
+async function pushPresence(manual) {
+  if (demoMode) { if (manual) toast('Demo data is never synced'); return; }
+  if (!data || !data.event) { if (manual) toast('Nothing to sync yet'); return; }
+  if (!syncEndpointOk() || !syncKey) {
+    syncState = 'off'; updateSyncUi();
+    if (manual) toast('Cloud sync not set up — tap Cloud for setup');
+    return;
+  }
+  if (syncInFlight) return;
+  syncInFlight = true; syncLastAttempt = Date.now(); updateSyncUi();
+  try {
+    const res = await fetch(SYNC_URL, {
+      method: 'POST', keepalive: true,
+      headers: { 'content-type': 'application/json', 'x-sync-key': syncKey },
+      body: JSON.stringify({
+        event: { name: data.event.name, date: data.event.date || '' },
+        checks: store.checks, seen: Date.now()
+      })
+    });
+    if (res.ok) { syncState = 'live'; syncLastOk = Date.now(); syncLastErr = ''; if (manual) toast('Cloud mirror updated'); }
+    else if (res.status === 403) { syncState = 'badkey'; syncLastErr = 'key rejected (403)'; if (manual) toast('Cloud key rejected — re-run setup'); }
+    else if (res.status === 429) { syncState = 'rate'; syncLastErr = 'rate limited (429)'; if (manual) toast('Cloud busy — try again shortly'); }
+    else { syncState = 'error'; syncLastErr = 'HTTP ' + res.status; if (manual) toast('Cloud error ' + res.status); }
+  } catch (e) {
+    syncState = 'offline'; syncLastErr = 'network unreachable';
+    if (manual) toast('Cloud unreachable — will keep retrying');
+  } finally { syncInFlight = false; updateSyncUi(); }
+}
+function updateSyncUi() {
+  const b = $('tdSync'); if (!b) return;
+  const label = { off:'Cloud off', live:'Cloud ✓', offline:'Cloud ⚠', badkey:'Cloud ✗', rate:'Cloud !', error:'Cloud !' };
+  b.textContent = (label[syncState] || 'Cloud') + (syncInFlight ? ' …' : '');
+  b.title = 'Cloud mirror · ' + syncState + (syncLastOk ? ' · last push ' + fmtTime(syncLastOk) : ' · no push yet');
+  b.classList.toggle('danger', syncState === 'badkey' || syncState === 'error');
+  b.classList.toggle('live', syncState === 'live');
+}
+function openSyncSheet() {
+  sheetCtx = null;
+  const configured = syncEndpointOk() && !!syncKey;
+  const stateLabel = { off:'Not set up', live:'Syncing', offline:'Offline — retrying',
+    badkey:'Key rejected', rate:'Rate limited', error:'Error' }[syncState] || syncState;
+  const c = data ? totals() : { h:0, t:0 };
+  openSheet(
+    '<div class="sheet-label">TD · cloud mirror</div>' +
+    '<div class="sheet-name">Sync status</div>' +
+    '<div class="badge-row"><span class="badge ' + (configured ? 'solid' : 'warn') + '">' + esc(stateLabel) + '</span>' +
+    '<span class="badge gray">Every 30s + on change</span></div>' +
+    '<div class="kv">' +
+      '<div><b>Endpoint:</b> ' + esc(syncHost()) + (syncEndpointOk() ? '' : ' — set SYNC_URL in kiosk.html') + '</div>' +
+      '<div><b>Key on this device:</b> ' + (syncKey ? 'stored locally ✓ (never in GitHub)' : 'not set') + '</div>' +
+      '<div><b>Last successful push:</b> ' + (syncLastOk ? fmtTime(syncLastOk) : 'never') + '</div>' +
+      (syncLastErr ? '<div><b>Last problem:</b> ' + esc(syncLastErr) + '</div>' : '') +
+      '<div><b>Event:</b> ' + esc(data && data.event ? data.event.name : '—') + '</div>' +
+      '<div><b>Checked in:</b> ' + c.h + '/' + c.t + '</div>' +
+    '</div>' +
+    (configured ? '' :
+      '<div class="sheet-note">One-time setup on this device: open the address below once in the kiosk browser, replacing the placeholder with the <b>SYNC_KEY</b> secret from your Cloudflare Worker. It is saved to this device only and stripped from the URL — it never appears in the repo.</div>' +
+      '<div class="sheet-code">' + esc(location.origin + location.pathname) + '#sync=YOUR-WORKER-SECRET</div>') +
+    '<div class="sheet-btns"><button class="btn-primary" id="syNow">Sync now</button>' +
+    '<button class="btn-secondary" id="syDone">Done</button></div>' +
+    (syncKey ? '<button class="small-link" id="syForget">Forget sync key on this device</button>' : ''));
+  on('syNow', 'click', async () => { await pushPresence(true); openSyncSheet(); });
+  on('syDone', 'click', closeSheet);
+  if (syncKey) {
+    let armed = false, t = null;
+    on('syForget', 'click', () => {
+      const b = $('syForget'); if (!b) return;
+      if (!armed) {
+        armed = true; b.textContent = 'Tap again to forget';
+        clearTimeout(t); t = setTimeout(() => { armed = false; const x = $('syForget'); if (x) x.textContent = 'Forget sync key on this device'; }, 3000);
+        return;
+      }
+      clearTimeout(t);
+      try { localStorage.removeItem(SYNC_STORE_KEY); } catch (e) {}
+      syncKey = ''; syncState = 'off'; updateSyncUi(); closeSheet();
+      toast('Cloud key removed from this device');
+    });
+  }
+}
+
 async function loadData() {
   if (demoMode || fetching) return;
   fetching = true;
@@ -621,7 +701,7 @@ async function loadData() {
         if (!res.ok) { attempts.push([path, 'HTTP ' + res.status]); continue; }
         const text = await res.text();
         const fresh = JSON.parse(text);
-        applyData(fresh);                       /* throws on invalid shape → next path */
+        applyData(fresh);
         winningPath = path; liveFetchOk = true; lastFetch = Date.now();
         try { localStorage.setItem(CACHE_KEY, text); } catch (e) {}
         updateNet();
@@ -647,14 +727,11 @@ function applyData(fresh) {
   if (!clean.sections.length) { data = null; showNoEvent(); return; }
   data = clean;
   loadStore();
-  /* section filter is keyed by NAME so a reordered roster can't point it
-     at the wrong section */
+  if (storeKey && storeKey !== syncLastEvent) { syncLastEvent = storeKey; pushPresence(false); }
   if (sectionFilter) {
     const sec = data.sections.find(s => s.section === sectionFilter);
     if (!sec || isStarted(sec)) sectionFilter = '';
   }
-  /* an open sheet survives a refresh only if its player still exists and
-     the section's started-state still matches */
   if (sheetCtx) {
     const sec = data.sections.find(s => s.section === sheetCtx.section);
     const ok = sec && sec.players.some(p => playerKey(p, sec) === sheetCtx.key) &&
@@ -701,13 +778,12 @@ function enterDemo() {
   applyData(DEMO);
 }
 function exitDemo() {
-  demoMode = false; data = null; storeKey = null; winningPath = null;
+  demoMode = false; data = null; storeKey = null; winningPath = null; syncLastEvent = '';
   $('demoChip').classList.remove('visible');
   $('roster').innerHTML = '<div class="list-empty"><span class="pulse-dot"></span>Loading roster…</div>';
   loadData();
 }
 
-/* ── rendering (delegated clicks bound once; typing coalesced via rAF) ── */
 function sectionStats(sec) {
   let h = 0;
   sec.players.forEach(p => { if (store.checks[playerKey(p, sec)]) h++; });
@@ -807,8 +883,6 @@ function renderList() {
   roster.scrollTop = scroll;
 }
 
-/* ── modal plumbing: background goes inert so Tab/Enter can never reach
-   controls behind a scrim ── */
 function syncInert() {
   const pin = $('pinOverlay').classList.contains('visible');
   const exp = $('exportOverlay').classList.contains('visible');
@@ -822,7 +896,6 @@ function syncInert() {
   } catch (e) {}
 }
 
-/* ── check-in flow ── */
 function handleTap(row) {
   lastTouch = Date.now();
   const { sec, p, started } = row;
@@ -863,8 +936,6 @@ function showConfirm(sec, p) {
   on('cfNo', 'click', closeSheet);
 }
 function doCheckIn(sec, p) {
-  /* re-resolve against the CURRENT roster: the section may have started
-     while the confirm sheet was open */
   const secNow = data && data.sections.find(s => s.section === sec.section);
   if (!secNow || isStarted(secNow)) {
     closeSheet(); if (data) renderAll();
@@ -890,15 +961,13 @@ function doCheckIn(sec, p) {
     '<button class="small-link" id="suUndo">Oops — that wasn\'t me · tap to undo (no password)</button>' +
     '<div class="countdown">Closing in <span id="suCount">' + successLeft + '</span>s</div>');
   on('suDone', 'click', finishSuccess);
-  /* self-serve correction inside the success window — no PIN. Undoing an
-     ESTABLISHED check-in ("Ask TD to Undo") still requires the admin PIN. */
   on('suUndo', 'click', () => {
     delete store.checks[key];
     saveStore(); renderAll(); closeSheet();
     toast('Undone — tap the right name to check in');
   });
   successTimer = setInterval(() => {
-    if ($('pinOverlay').classList.contains('visible')) return; /* don't tick down under a PIN pad */
+    if ($('pinOverlay').classList.contains('visible')) return;
     successLeft--;
     const c = $('suCount'); if (c) c.textContent = Math.max(successLeft, 0);
     if (successLeft <= 0) finishSuccess();
@@ -937,7 +1006,6 @@ function showStartedInfo(sec, p) {
   on('stDone', 'click', finishSuccess);
 }
 
-/* ── search display + OSK (no editable element anywhere) ── */
 function renderSearch() {
   const el = $('searchDisplay');
   el.innerHTML = query
@@ -1007,7 +1075,6 @@ function kbPress(k) {
   typeChar(k);
 }
 
-/* ── CSV export (quoted, \r-safe, Excel formula-injection guarded) ── */
 function csvCell(v) {
   let s = String(v ?? '');
   if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
@@ -1060,7 +1127,6 @@ function downloadExport() {
   toast('Download started — if no file appears, use Copy all');
 }
 
-/* ── ADMIN PIN gate (TD mode + established check-in undo) ── */
 function openPin(title, cb) {
   $('pinTitle').textContent = title;
   authCb = cb || null;
@@ -1100,8 +1166,6 @@ function pinPress(k) {
   }
 }
 
-/* ── wake lock (Chromium-only; Firefox relies on the powercfg settings in
-   the header comment — the guard makes this a safe no-op there) ── */
 let wakeLock = null;
 async function requestWakeLock() {
   try {
@@ -1112,41 +1176,46 @@ async function requestWakeLock() {
   } catch (e) {}
 }
 
-/* ── built-in self-test + device diagnostics (?selftest=1) ── */
 function runSelfTest() {
   const T = [];
   const t = (name, fn) => { try { T.push([!!fn(), name]); } catch (e) { T.push([false, name + ' — threw: ' + e.message]); } };
   t('esc() neutralizes HTML in names', () => esc('<img src=x onerror=alert(1)>').indexOf('<') === -1);
   t('fold: MÜLLER → muller', () => foldStr('MÜLLER').out === 'muller');
   t('fold: José → jose', () => foldStr('José').out === 'jose');
-  t('fold: O’Brien → o\'brien (curly quote)', () => foldStr('O’Brien').out === "o'brien");
-  t('fold: Straße → strasse (length-changing)', () => foldStr('Straße').out === 'strasse');
-  t('fold: St. John → st john (punctuation)', () => foldStr('St. John').out === 'st john');
-  t('highlight maps back through diacritics', () => hl('García, Ana', 'garcia') === '<mark>García</mark>, Ana');
-  t('highlight survives İ (length-changing lowercase)', () => hl('İREM, Can', 'irem').startsWith('<mark>İREM</mark>'));
-  t('highlight escapes the unmatched tail', () => hl('<b>Bo</b>', 'bo') === '&lt;b&gt;<mark>Bo</mark>&lt;/b&gt;');
+  t('fold: O’Brien → o\'brien', () => foldStr('O’Brien').out === "o'brien");
+  t('fold: Straße → strasse', () => foldStr('Straße').out === 'strasse');
+  t('fold: St. John → st john', () => foldStr('St. John').out === 'st john');
+  t('highlight maps through diacritics', () => hl('García, Ana', 'garcia') === '<mark>García</mark>, Ana');
+  t('highlight survives İ', () => hl('İREM, Can', 'irem').startsWith('<mark>İREM</mark>'));
+  t('highlight escapes unmatched tail', () => hl('<b>Bo</b>', 'bo') === '&lt;b&gt;<mark>Bo</mark>&lt;/b&gt;');
   t('CSV quotes commas/quotes/newlines', () => csvCell('a,b') === '"a,b"' && csvCell('say "hi"') === '"say ""hi"""' && csvCell('a\nb') === '"a\nb"');
-  t('CSV blocks Excel formula injection', () => csvCell('=1+1').startsWith("'") && csvCell('@cmd').startsWith("'") && csvCell('-5') === '-5');
-  t('normalize survives null players / missing fields', () => {
+  t('CSV blocks formula injection', () => csvCell('=1+1').startsWith("'") && csvCell('@cmd').startsWith("'") && csvCell('-5') === '-5');
+  t('normalize survives null/missing fields', () => {
     const c = normalizeData({ sections:[{ section:'X', players:[null, { name:null }, { name:'<b>Bo</b>', id1:123, rating:'1500P' }] }] });
     const ps = c.sections[0].players;
     return ps.length === 2 && ps[0].name === '(unnamed player)' && ps[1].id1 === '123' && ps[1].rating === 1500;
   });
-  t('normalize rejects non-object JSON', () => { let threw = false; try { normalizeData([1,2]); } catch (e) { threw = true; } return threw; });
+  t('normalize rejects non-object JSON', () => { let x = false; try { normalizeData([1,2]); } catch (e) { x = true; } return x; });
   t('duplicate names get distinct keys', () => {
     const c = normalizeData({ sections:[{ section:'S', players:[{ name:'SMITH, John', pair_number:1 }, { name:'SMITH, John', pair_number:2 }] }] });
     const s = c.sections[0];
     return playerKey(s.players[0], s) !== playerKey(s.players[1], s);
   });
-  t('keys are prefixed (no __proto__ collision)', () => {
+  t('keys prefixed (no __proto__ collision)', () => {
     const c = normalizeData({ sections:[{ section:'S', players:[{ name:'__proto__' }] }] });
     return playerKey(c.sections[0].players[0], c.sections[0]).startsWith('nm:');
   });
   t('fmtTime(Invalid Date) → —', () => fmtTime('garbage') === '—');
-  t('isStarted: string rounds / fake pairings object', () =>
-    isStarted({ rounds_paired:'2' }) === true && isStarted({ pairings:{} }) === false && isStarted({ pairings:[{}] }) === true);
-  t('shortName: multi-comma + empty fallbacks', () => shortName('Smith, Jr., John') === 'Smith, Jr., John' && shortName('') === '—');
+  t('isStarted coercion', () => isStarted({ rounds_paired:'2' }) === true && isStarted({ pairings:{} }) === false && isStarted({ pairings:[{}] }) === true);
+  t('shortName fallbacks', () => shortName('Smith, Jr., John') === 'Smith, Jr., John' && shortName('') === '—');
   t('ADMIN PIN is 8 digits', () => /^\d{8}$/.test(ADMIN_PIN));
+  t('sync hash accepts long secret', () => parseSyncHash('#sync=abcdefghijklmnop1234') === 'abcdefghijklmnop1234');
+  t('sync hash rejects short value', () => parseSyncHash('#sync=tooshort') === null);
+  t('sync hash off clears key', () => parseSyncHash('#sync=off') === 'off');
+  t('sync hash absent → null', () => parseSyncHash('') === null && parseSyncHash('#other=1') === null);
+  t('endpoint placeholder detected', () => endpointOk('https://x.YOUR-SUBDOMAIN.workers.dev/sync') === false && endpointOk('https://cl-checkin.foo.workers.dev/sync') === true);
+  t('sync guard blocks demo data', () => { const d = demoMode; demoMode = true; const r = canSync(); demoMode = d; return r === false; });
+  t('sync key empty or long', () => syncKey === '' || syncKey.length >= 16);
 
   const fails = T.filter(x => !x[0]).length;
   $('diagSum').textContent = (T.length - fails) + '/' + T.length + ' checks passed' + (fails ? ' — ' + fails + ' FAILED' : ' — all green');
@@ -1158,10 +1227,13 @@ function runSelfTest() {
     ['Touch points', navigator.maxTouchPoints || 0],
     ['Protocol', location.protocol],
     ['localStorage', storageOk ? 'writable ✓' : 'NOT SAVING ✗'],
-    ['Wake Lock API', ('wakeLock' in navigator) ? 'available' : 'absent (Firefox: use powercfg, see header)'],
+    ['Wake Lock API', ('wakeLock' in navigator) ? 'available' : 'absent (Firefox: use powercfg)'],
     ['Clipboard API', (navigator.clipboard && navigator.clipboard.writeText) ? 'available' : 'fallback copy only'],
     ['inert support', ('inert' in HTMLElement.prototype) ? 'yes' : 'no (visibility fallback active)'],
-    ['Roster source', demoMode ? 'DEMO sample' : (winningPath || 'not loaded yet') + (liveFetchOk ? ' · LIVE' : ' · cached/offline')]
+    ['Roster source', demoMode ? 'DEMO sample' : (winningPath || 'not loaded yet') + (liveFetchOk ? ' · LIVE' : ' · cached/offline')],
+    ['Cloud endpoint', syncEndpointOk() ? syncHost() : 'SYNC_URL not configured in kiosk.html'],
+    ['Cloud key', syncKey ? 'present on this device (not in repo)' : 'not provisioned — open #sync=SECRET once'],
+    ['Cloud state', syncState + (syncLastOk ? ' · last push ' + fmtTime(syncLastOk) : ' · no push yet') + (syncLastErr ? ' · ' + syncLastErr : '')]
   ];
   $('diagBody').innerHTML =
     '<div class="hd">EDGE-CASE CHECKS</div>' +
@@ -1173,7 +1245,6 @@ function runSelfTest() {
 }
 function closeDiag() { $('diagOverlay').classList.remove('visible'); syncInert(); }
 
-/* ── bindings + boot ── */
 function bindAll() {
   $('tdBuild').textContent = BUILD;
 
@@ -1188,7 +1259,6 @@ function bindAll() {
       if (data) renderList();
     }));
 
-  /* delegated row + chip clicks: bound once, never per-render */
   on('roster', 'click', e => {
     const b = e.target.closest('.row');
     if (!b) return;
@@ -1222,7 +1292,7 @@ function bindAll() {
     clockTaps.push(now);
     if (clockTaps.length >= 5) {
       clockTaps = [];
-      openPin('TD MODE — Enter ADMIN PIN', () => { tdMode = true; $('tdBar').classList.add('visible'); });
+      openPin('TD MODE — Enter ADMIN PIN', () => { tdMode = true; $('tdBar').classList.add('visible'); updateSyncUi(); });
     }
   });
 
@@ -1234,20 +1304,16 @@ function bindAll() {
   });
   on('pinOverlay', 'click', e => { if (e.target === $('pinOverlay')) closePin(); });
 
-  /* Physical keyboard. Nothing is ever focused into an editable element,
-     so the system OSK never appears. Browser chrome/zoom/find shortcuts
-     are cancelled where content is allowed to cancel them; copy/paste and
-     reload (F5/Ctrl+R) stay available for the TD. */
   document.addEventListener('keydown', e => {
     lastTouch = Date.now();
     const k = e.key;
     if (e.ctrlKey || e.metaKey) {
       const lk = k.toLowerCase();
       if ((e.shiftKey && lk !== 'v') || ['f','g','p','s','o','u','l','k','h','j','+','-','=','0'].includes(lk)) e.preventDefault();
-      return; /* Ctrl+C / Ctrl+A / Ctrl+V / Ctrl+R pass through */
+      return;
     }
     if (e.altKey) { e.preventDefault(); return; }
-    if (['F1','F3','F6','F7','F11'].includes(k)) { e.preventDefault(); return; } /* help/find/focus/caret/fullscreen */
+    if (['F1','F3','F6','F7','F11'].includes(k)) { e.preventDefault(); return; }
 
     if ($('diagOverlay').classList.contains('visible')) {
       if (k === 'Escape') { closeDiag(); e.preventDefault(); }
@@ -1277,13 +1343,13 @@ function bindAll() {
     }
     if ($('app').classList.contains('hidden')) {
       if (k === 'Enter' && $('loaderror').classList.contains('visible')) { loadData(); e.preventDefault(); }
-      else if (k.length === 1) e.preventDefault(); /* no quick-find on error screens */
+      else if (k.length === 1) e.preventDefault();
       return;
     }
     if (k === 'Escape') { showKb(false); return; }
-    if (k === '/') { e.preventDefault(); return; }            /* Firefox quick-find */
+    if (k === '/') { e.preventDefault(); return; }
     if (k === 'Enter') {
-      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; /* native activation, no double-fire */
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
       if (lastMatches.length === 1) handleTap(lastMatches[0]);
       return;
     }
@@ -1291,11 +1357,12 @@ function bindAll() {
     if (k.length === 1) {
       const ch = k.toUpperCase();
       if (/^[A-Z0-9 '\-]$/.test(ch)) typeChar(ch);
-      e.preventDefault(); /* typed OR swallowed — never leaks to quick-find/scroll */
+      e.preventDefault();
     }
   });
 
   on('tdExit', 'click', () => { tdMode = false; $('tdBar').classList.remove('visible'); });
+  on('tdSync', 'click', openSyncSheet);
 
   let resetArmed = false, resetTimer = null;
   on('tdReset', 'click', () => {
@@ -1327,8 +1394,6 @@ function bindAll() {
   on('errDemo', 'click', enterDemo);
   on('demoChip', 'click', exitDemo);
 
-  /* 1s heartbeat: clock, error auto-retry (always — kiosk must self-heal),
-     idle reset for players, idle auto-close for PIN/export, idle TD exit. */
   setInterval(() => {
     $('clock').textContent = new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
     if ($('loaderror').classList.contains('visible')) {
@@ -1353,22 +1418,17 @@ function bindAll() {
     if (idle > IDLE_MS) { closeSheet(); clearSearch(); lastTouch = Date.now(); }
   }, 1000);
 
-  /* kiosk containment: activity tracking, wake lock, and suppression of
-     zoom / autoscroll / drag / selection / context menu everywhere except
-     the selectable export & diagnostics text. */
   document.addEventListener('pointerdown', () => { lastTouch = Date.now(); requestWakeLock(); }, true);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) requestWakeLock(); });
   document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive:false });
   document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive:false });
   document.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
-  document.addEventListener('dragstart', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body')) e.preventDefault(); });
-  document.addEventListener('selectstart', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body')) e.preventDefault(); });
-  document.addEventListener('contextmenu', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body,.sheet-code')) e.preventDefault(); });
+  document.addEventListener('selectstart', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body,.sheet-code')) e.preventDefault(); });
+  document.addEventListener('contextmenu', e => { if (!e.target.closest || !e.target.closest('.export-text,.diag-body,.sheet-code')) e.preventDefault(); });
   document.addEventListener('dblclick', e => e.preventDefault());
   document.addEventListener('gesturestart', e => e.preventDefault());
 
-  /* surface unexpected runtime faults on-screen (throttled) instead of
-     dying silently behind a frozen roster */
   const fault = msg => {
     console.error(msg);
     if (Date.now() - lastErrToast > 10000) { lastErrToast = Date.now(); toast('Script error — open ?selftest=1 to diagnose'); }
@@ -1382,8 +1442,10 @@ try {
   probeStorage();
   showKb(true);
   bindAll();
+  updateSyncUi();
   if (PARAMS.has('demo')) enterDemo(); else loadData();
   setInterval(loadData, REFRESH_MS);
+  setInterval(() => pushPresence(false), SYNC_EVERY_MS);
   if (PARAMS.has('selftest')) runSelfTest();
 } catch (err) {
   const r = $('roster');
@@ -1393,4 +1455,3 @@ try {
 </script>
 </body>
 </html>
-```
