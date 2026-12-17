@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,7 @@
 
     <!-- Primary Meta Tags -->
     <meta name="description" content="Chess Lions has coached championship-winning teams since 2016 across South Lyon, Novi, Canton, and Farmington Hills, Michigan. Partnered with local libraries, sponsored by area businesses, and serving 200+ students internationally. Learn our story.">
-    <meta name="keywords" content="chess coach Michigan, chess club Metro Detroit, chess Lions South Lyon, chess instruction Michigan, Michigan chess championship, youth chess program Michigan, chess club Farmington Hills, chess club Novi">
+    <meta name="keywords" content="chess coach Michigan, chess club Metro Detroit, chess Lions South Lyon, chess instruction Michigan, Michigan chess championship, youth chess program Michigan, chess club Farmington Hills, chess club Novi, chess club Canton">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Chess Lions - I2V2 Academy LLC">
 
@@ -45,7 +44,7 @@
       "@type": "LocalBusiness",
       "name": "Chess Lions",
       "image": "https://michesslions.com/WCL business card 1050x600.png",
-      "description": "Chess Lions is a championship-producing chess coaching organization serving Metro Detroit, Michigan. Founded in 2016, we offer beginner to advanced instruction for kids and adults in South Lyon, Novi, Canton, and Farmington Hills. Partnered with the Salem-South Lyon District Library and sponsored by local businesses.",
+      "description": "Chess Lions is a championship-producing chess coaching organization serving Metro Detroit, Michigan. Founded in 2016, we offer beginner to advanced instruction for kids and adults in South Lyon, Novi, Canton, and Farmington Hills. Partnered with local libraries and sponsored by local businesses.",
       "@id": "https://michesslions.com",
       "url": "https://michesslions.com",
       "telephone": "(734) 560-2802",
@@ -838,9 +837,9 @@
 
         .library-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
-            max-width: 900px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -852,6 +851,9 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .library-card::before {
@@ -925,6 +927,7 @@
             font-size: 1rem;
             line-height: 1.6;
             color: #555;
+            margin-bottom: 1rem;
         }
 
         .library-card .official-badge {
@@ -949,7 +952,7 @@
 
         .library-card .library-register {
             display: inline-block;
-            margin-top: 1.25rem;
+            margin-top: auto; /* Pushes button to the bottom of the flex container */
             padding: 0.65rem 1.5rem;
             background: var(--text-color);
             color: var(--bg-color) !important;
@@ -1614,7 +1617,7 @@
                     </svg>
                     <h3>Salem-South Lyon District Library</h3>
                     <div class="schedule-badge">Every 3rd Tuesday</div>
-                    <p>Join us at the Salem-South Lyon District Library for an evening of chess learning and friendly competition. All skill levels welcome!</p>
+                    <p>Join us at the Salem-South Lyon District Library for an evening of chess learning, strategic thinking, and friendly competition. Our program is designed to help players of all skill levels improve their game in a supportive and engaging community environment!</p>
                     <div class="official-badge">
                         <svg viewBox="0 0 24 24">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -1634,7 +1637,7 @@
                     </svg>
                     <h3>Lyon Township Public Library</h3>
                     <div class="schedule-badge">Every 1st Tuesday</div>
-                    <p>Our Lyon Township chess club meets monthly for instruction, practice games, and community building. New members always welcome!</p>
+                    <p>Our Lyon Township chess club meets monthly for dedicated instruction, practice games, and community building. Whether you are learning the basics or refining advanced strategies, new members of all ages are always welcome to join our growing chess family!</p>
                     <div class="official-badge">
                         <svg viewBox="0 0 24 24">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -1643,6 +1646,26 @@
                         Official Library Program
                     </div>
                     <a href="https://www.ltpl.org/events/upcoming?keywords=Chess%20Club" class="library-register" target="_blank" rel="noopener noreferrer">Register to Attend &rarr;</a>
+                </div>
+                <div class="library-card" data-aos="fade-up" data-aos-delay="400">
+                    <svg class="library-icon" viewBox="0 0 24 24">
+                        <path d="M3 21h18"></path>
+                        <path d="M5 21V7l7-4 7 4v14"></path>
+                        <path d="M9 21v-6h6v6"></path>
+                        <path d="M10 10h1"></path>
+                        <path d="M13 10h1"></path>
+                    </svg>
+                    <h3>Canton Public Library</h3>
+                    <div class="schedule-badge">Select Mondays</div>
+                    <p>Join us at the Canton Public Library for open play and chess instruction tailored for ages 6-12. A fantastic opportunity for young players to learn, practice, and grow in a welcoming, supportive environment that we have now brought to Canton!</p>
+                    <div class="official-badge">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Official Library Program
+                    </div>
+                    <a href="https://cantonpl.librarycalendar.com/event/chess-lions-open-play-ages-6-12-8731" class="library-register" target="_blank" rel="noopener noreferrer">Register to Attend &rarr;</a>
                 </div>
             </div>
         </div>
