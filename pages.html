@@ -15,6 +15,10 @@
             --border-color: #e2e8f0;
         }
 
+        /* Required: .sitemap-item uses display:flex, which would override
+           the browser's default [hidden] styling */
+        [hidden] { display: none !important; }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
@@ -50,6 +54,97 @@
             color: #dc2626;
             border-color: #fecaca;
             background-color: #fef2f2;
+        }
+
+        /* --- Search UI --- */
+        .search-area {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg-color);
+            padding: 0.75rem 0 1rem;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        #search-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.75rem 2.75rem 0.75rem 2.6rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-color);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        #search-input::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        #clear-search {
+            position: absolute;
+            right: 0.6rem;
+            display: none;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        #clear-search.visible { display: block; }
+
+        #clear-search:hover {
+            color: var(--text-color);
+            background: var(--border-color);
+        }
+
+        .results-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            padding-left: 0.25rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+            color: var(--text-secondary);
+        }
+
+        mark {
+            background: #fde68a;
+            color: inherit;
+            border-radius: 3px;
+            padding: 0 1px;
         }
 
         .sitemap-list {
@@ -125,92 +220,246 @@
     </div>
 
     <script>
+        // ----- Search state -----
+        const pages = [];   // one entry per <url> in the sitemap
+        let searchInput, clearBtn, countEl, noResultsEl;
+        let filterTimer = null;
+
         async function loadSitemap() {
             const container = document.getElementById('sitemap-container');
-            
+
             try {
                 // Fetch the sitemap.xml file
                 const response = await fetch('sitemap.xml');
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                 const text = await response.text();
-                
+
                 const parser = new DOMParser();
                 const xmlDoc = parser.parseFromString(text, "text/xml");
-                
+
                 if (xmlDoc.querySelector("parsererror")) {
                     throw new Error("Invalid XML format in sitemap.xml");
                 }
 
                 const urlNodes = Array.from(xmlDoc.querySelectorAll('url'));
+                container.classList.remove('loading');
+
                 if (urlNodes.length === 0) {
                     container.innerHTML = '<p class="error">No URLs found in sitemap.xml</p>';
                     return;
                 }
 
-                container.innerHTML = '<ul class="sitemap-list" id="sitemap-list"></ul>';
+                buildSearchUI(container);
                 const list = document.getElementById('sitemap-list');
 
                 // Process in batches to avoid overwhelming the browser/network
                 const batchSize = 5;
                 for (let i = 0; i < urlNodes.length; i += batchSize) {
                     const batch = urlNodes.slice(i, i + batchSize);
-                    
+
                     await Promise.all(batch.map(async (node) => {
-                        const loc = node.querySelector('loc')?.textContent || '';
-                        const lastmod = node.querySelector('lastmod')?.textContent || '';
-                        
+                        const loc = node.querySelector('loc')?.textContent?.trim() || '';
+                        const lastmod = node.querySelector('lastmod')?.textContent?.trim() || '';
+
                         if (!loc) return;
 
                         const li = document.createElement('li');
                         li.className = 'sitemap-item';
-                        
+
                         const titleEl = document.createElement('div');
                         titleEl.className = 'page-title';
                         titleEl.textContent = 'Loading title...';
-                        
+
                         const linkEl = document.createElement('a');
                         linkEl.href = loc;
                         linkEl.className = 'page-url';
                         linkEl.textContent = loc;
                         linkEl.target = '_blank';
                         linkEl.rel = 'noopener noreferrer';
-                        
-                        const metaEl = document.createElement('div');
-                        metaEl.className = 'meta';
-                        if (lastmod) {
-                            try {
-                                const date = new Date(lastmod);
-                                metaEl.textContent = `Last modified: ${date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}`;
-                            } catch (e) {
-                                metaEl.textContent = `Last modified: ${lastmod}`;
-                            }
-                        }
 
                         li.appendChild(titleEl);
                         li.appendChild(linkEl);
-                        if (lastmod) li.appendChild(metaEl);
+
+                        if (lastmod) {
+                            const metaEl = document.createElement('div');
+                            metaEl.className = 'meta';
+                            const date = new Date(lastmod);
+                            metaEl.textContent = isNaN(date.getTime())
+                                ? `Last modified: ${lastmod}`
+                                : `Last modified: ${date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}`;
+                            li.appendChild(metaEl);
+                        }
+
                         list.appendChild(li);
+
+                        // Register the page for searching
+                        const page = {
+                            li, titleEl, linkEl, loc, lastmod,
+                            title: '',
+                            fallback: generateFallbackTitle(loc),
+                            resolved: false,
+                            highlighted: false,
+                            searchable: ''
+                        };
+                        page.searchable = buildSearchable(page);
+                        pages.push(page);
+                        applyFilter(); // keep count / active filter in sync as items stream in
 
                         // Try to fetch the actual page to get its <title>
                         try {
                             const pageResponse = await fetch(loc);
                             if (!pageResponse.ok) throw new Error(`HTTP ${pageResponse.status}`);
                             const pageText = await pageResponse.text();
-                            const pageParser = new DOMParser();
-                            const pageDoc = pageParser.parseFromString(pageText, "text/html");
-                            const title = pageDoc.querySelector('title')?.textContent || 'No Title';
-                            titleEl.textContent = title.trim();
+                            const pageDoc = new DOMParser().parseFromString(pageText, "text/html");
+                            page.title = pageDoc.querySelector('title')?.textContent?.trim() || 'No Title';
+                            titleEl.textContent = page.title;
                         } catch (err) {
                             console.warn(`Could not fetch title for ${loc}:`, err);
-                            // Graceful fallback: generate a readable name from the URL
-                            titleEl.textContent = generateFallbackTitle(loc);
+                            titleEl.textContent = page.fallback;
                             titleEl.classList.add('fallback');
+                        } finally {
+                            page.resolved = true;
+                            page.searchable = buildSearchable(page);
+                            applyFilter(); // real title may change matches/highlights
                         }
                     }));
                 }
             } catch (error) {
-                container.innerHTML = `<p class="error">Error loading sitemap: ${error.message}<br><small>Make sure this HTML file is hosted on the same domain as sitemap.xml to avoid browser CORS restrictions.</small></p>`;
+                container.classList.remove('loading');
+                container.innerHTML = `<p class="error">Error loading sitemap: ${escapeHtml(error.message)}<br><small>Make sure this HTML file is hosted on the same domain as sitemap.xml to avoid browser CORS restrictions.</small></p>`;
             }
+        }
+
+        // ----- Search UI -----
+        function buildSearchUI(container) {
+            container.innerHTML = `
+                <div class="search-area" role="search">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input id="search-input" type="search"
+                               placeholder="Search pages by title, URL, or date…"
+                               autocomplete="off" spellcheck="false"
+                               aria-label="Search pages"
+                               title="Press / to focus, Esc to clear">
+                        <button id="clear-search" type="button" aria-label="Clear search" title="Clear search">✕</button>
+                    </div>
+                    <div id="results-count" class="results-count" aria-live="polite"></div>
+                </div>
+                <ul class="sitemap-list" id="sitemap-list"></ul>
+                <p id="no-results" class="no-results" hidden></p>
+            `;
+
+            searchInput = document.getElementById('search-input');
+            clearBtn = document.getElementById('clear-search');
+            countEl = document.getElementById('results-count');
+            noResultsEl = document.getElementById('no-results');
+
+            // Debounced live filtering
+            searchInput.addEventListener('input', () => {
+                clearTimeout(filterTimer);
+                filterTimer = setTimeout(applyFilter, 100);
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                applyFilter();
+                searchInput.focus();
+            });
+
+            // Keyboard shortcuts: "/" focuses search, Esc clears it
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                const tag = document.activeElement?.tagName;
+                if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+                    e.preventDefault();
+                    searchInput.focus();
+                    searchInput.select();
+                } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+                    if (searchInput.value) {
+                        searchInput.value = '';
+                        applyFilter();
+                    } else {
+                        searchInput.blur();
+                    }
+                }
+            });
+        }
+
+        // Everything we want to be searchable for a page, lowercased
+        function buildSearchable(page) {
+            let decoded = page.loc;
+            try { decoded = decodeURIComponent(page.loc); } catch (e) { /* keep raw */ }
+            return [page.title, page.fallback, page.loc, decoded, page.lastmod]
+                .join(' ')
+                .toLowerCase();
+        }
+
+        function applyFilter() {
+            if (!searchInput) return;
+
+            if (pages.length === 0) {
+                countEl.textContent = 'Loading pages…';
+                noResultsEl.hidden = true;
+                return;
+            }
+
+            const query = searchInput.value.trim();
+            const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+            let visible = 0;
+
+            for (const page of pages) {
+                // Every term must match somewhere (AND search, any field)
+                const match = terms.every(t => page.searchable.includes(t));
+                page.li.hidden = !match;
+                if (match) {
+                    visible++;
+                    // Only touch the DOM when highlighting is needed or being removed
+                    if (terms.length || page.highlighted) {
+                        renderPageText(page, terms);
+                        page.highlighted = terms.length > 0;
+                    }
+                }
+            }
+
+            clearBtn.classList.toggle('visible', query.length > 0);
+            countEl.textContent = terms.length
+                ? `Showing ${visible} of ${pages.length} pages`
+                : `${pages.length} page${pages.length === 1 ? '' : 's'}`;
+
+            noResultsEl.hidden = visible !== 0;
+            if (visible === 0) noResultsEl.textContent = `No pages match “${query}”.`;
+        }
+
+        function renderPageText(page, terms) {
+            const displayTitle = page.resolved
+                ? (page.title || page.fallback)
+                : 'Loading title...';
+            page.titleEl.innerHTML = highlightText(displayTitle, terms);
+            page.linkEl.innerHTML = highlightText(page.loc, terms);
+        }
+
+        // ----- Safe highlighting helpers -----
+        function escapeHtml(s) {
+            return s.replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function escapeRegExp(s) {
+            return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function highlightText(text, terms) {
+            if (!terms.length) return escapeHtml(text);
+            // Longer terms first so "chess lions" wins over "chess"
+            const sorted = terms.slice().sort((a, b) => b.length - a.length);
+            const re = new RegExp('(' + sorted.map(escapeRegExp).join('|') + ')', 'gi');
+            // split() with one capture group alternates: text, match, text, match...
+            return text.split(re)
+                .map((part, i) => i % 2 === 1
+                    ? '<mark>' + escapeHtml(part) + '</mark>'
+                    : escapeHtml(part))
+                .join('');
         }
 
         function generateFallbackTitle(url) {
