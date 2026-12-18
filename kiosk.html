@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000" />
 <title>Check-In — MI Chess Lions</title>
 <!--
-  MI CHESS LIONS CHECK-IN KIOSK · build 2026-12-20.1
+  MI CHESS LIONS CHECK-IN KIOSK · build 2026-12-20.2
   · WELCOME GREETER: boots to "Chess Lions Event Check In" + club logo
     (/WCL business card 1050x600.png at the repo root, ./ fallback) + a
     "Check in your players" button. After a check-in: "Check in another
@@ -15,9 +15,9 @@
     "Are you still there?" prompt with a 10s countdown. Any tap/key/wheel
     dismisses it and restarts the 60s clock; 10s of silence → greeter.
     TD mode and the export window are exempt from the idle timer.
-  · TD-GATED UNDO: removing a check-in always goes through a "Please call
-    a TD" staff gate — the password screen is branded TD ONLY and the TD
-    types the code. Includes the instant "oops" undo after a check-in.
+  · UNDO RULES: the instant "Oops — that wasn't me" link right after a
+    check-in is self-serve (no password). Undoing a player who is ALREADY
+    checked in requires a TD: "Call a TD to undo" → TD-only staff pad.
   · The page contains NO <input>/<textarea>/contenteditable — it can never
     request the system on-screen keyboard. Typing = built-in OSK or hardware keys.
   · Labeled KEYBOARD ON / KEYBOARD OFF toggle at the top right of the search bar.
@@ -34,7 +34,8 @@
   · Remote read-only TD view: td.html (same folder).
   · Sections with rounds_paired > 0 are excluded from check-in automatically.
   · Password 95139513 (in-page by design): gates TD mode (5 quick taps on the
-    clock) and every check-in undo. Same value is the Worker write token.
+    clock) and undoing an already checked-in player. Same value is the Worker
+    write token.
   · Optional device label: kiosk.html?device=kiosk-2
   · Launch (Firefox kiosk, normal profile so localStorage persists):
       "$(command -v firefox || command -v firefox-esr)" --kiosk "https://michesslions.com/kiosk.html"
@@ -312,7 +313,7 @@
   </div>
 
   <div class="tdbar" id="tdBar">
-    <span class="lbl">TD mode · build 2026-12-20.1 — tap a row to toggle · <span id="tdUpdated"></span></span>
+    <span class="lbl">TD mode · build 2026-12-20.2 — tap a row to toggle · <span id="tdUpdated"></span></span>
     <button id="tdExport">Export CSV</button>
     <button class="danger" id="tdReset">Reset</button>
     <button id="tdExit">Exit TD</button>
@@ -426,16 +427,17 @@ setTimeout(function () {
 <script>
 /* ════════════════════════════════════════════════════════════════════
    MI CHESS LIONS — CHECK-IN KIOSK  (kiosk.html)
-   build 2026-12-20.1
+   build 2026-12-20.2
    No editable elements exist → the system OSK is never requested.
    Greeter: boots to the welcome screen; "Done" after a check-in returns
           to it. Idle: 60s → "Are you still there?" prompt → 10s more
           without interaction → greeter. Any tap/key dismisses the
           prompt and restarts the 60s clock. TD mode and the export
           window are exempt from the idle timer.
-   Undo : every check-in removal (including the instant "oops" undo)
-          goes through a "Please call a TD" staff gate — the TD types
-          the password, the player never does.
+   Undo : the instant "Oops — that wasn't me" link right after your own
+          check-in is self-serve (no password). Undoing a player who is
+          ALREADY checked in goes through the "Please call a TD" staff
+          gate — the TD types the password, the player never does.
    Data : /pairings.json at the Pages repo root, with ./ fallbacks.
    Logo : /WCL business card 1050x600.png at the repo root (URL-encoded
           spaces), ./ fallback; hidden if it can't be loaded.
@@ -449,8 +451,8 @@ setTimeout(function () {
           local state + queued ops for this event are dropped. The
           Worker also refuses ops older than the last reset time.
    Auth : password 95139513 (in-page by design). Gates TD mode
-          (5 quick taps on the clock) and every check-in undo.
-          Same value is the Worker write token (X-TD-Token).
+          (5 quick taps on the clock) and undoing an already checked-in
+          player. Same value is the Worker write token (X-TD-Token).
 ════════════════════════════════════════════════════════════════════ */
 const CANDIDATES = ['/pairings.json', './pairings.json', 'pairings.json'];
 const LOGO_CANDIDATES = ['/WCL%20business%20card%201050x600.png', './WCL%20business%20card%201050x600.png'];
@@ -999,7 +1001,8 @@ function showConfirm(sec, p) {
   on('cfYes', 'click', () => doCheckIn(sec, p));
   on('cfNo', 'click', closeSheet);
 }
-/* Every player-facing undo goes through the TD staff gate. */
+/* Undoing an ALREADY checked-in player → TD staff gate.
+   (The instant "oops" undo right after your own check-in stays self-serve.) */
 function requestTdUndo(sec, p) {
   const key = playerKey(p, sec);
   openPin('Please call a TD', () => {
@@ -1028,11 +1031,12 @@ function doCheckIn(sec, p) {
     '<span class="badge gray">Checked in ' + fmtTime(rec.t) + '</span></div>' +
     '<div class="sheet-btns"><button class="btn-primary" id="suAnother">Check in another person</button>' +
     '<button class="btn-secondary" id="suDone">Done</button></div>' +
-    '<button class="small-link" id="suUndo">Oops — wrong person? Call a TD to undo</button>' +
+    '<button class="small-link" id="suUndo">Oops — that wasn\'t me, undo</button>' +
     '<div class="countdown">Back to welcome in <span id="suCount">' + successLeft + '</span>s</div>');
   on('suAnother', 'click', backToRoster);
   on('suDone', 'click', finishSuccess);
-  on('suUndo', 'click', () => { closeSheet(); requestTdUndo(sec, p); });
+  /* self-serve: only available for the few seconds right after your own check-in */
+  on('suUndo', 'click', () => { delete store.checks[key]; saveStore(); syncDel(p, sec); renderAll(); backToRoster(); });
   successTimer = setInterval(() => {
     successLeft--;
     const c = $('suCount'); if (c) c.textContent = Math.max(successLeft, 0);
@@ -1173,7 +1177,7 @@ function copyExport() {
   } else fallbackCopy(exportCsv);
 }
 
-/* ── password gate (TD mode + every undo) — staff only ── */
+/* ── password gate (TD mode + already-here undo) — staff only ── */
 function openPin(title, cb, note, cancelLabel) {
   clearInterval(successTimer);   /* no sheet countdown may fire behind the pad */
   $('pinTitle').textContent = title;
