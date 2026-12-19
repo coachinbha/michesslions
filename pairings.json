@@ -6,7 +6,7 @@
     "state": "MI",
     "country": "USA",
     "td": "Vaishnavi",
-    "time_stamp": "12/19/2026 - 13:43",
+    "time_stamp": "12/19/2026 - 14:06",
     "affiliate": ""
   },
   "options": {
@@ -112,7 +112,7 @@
       "rounds_played": 2,
       "final_round": false,
       "reportStatus": {
-        "kind": "partialMode1",
+        "kind": "hidden",
         "roundsPlayed": 2,
         "finalRound": 4,
         "gamesRemaining": 0,
@@ -546,6 +546,7 @@
           "org1": "USCF",
           "org2": "USCF",
           "class": " ",
+          "byes": "4z",
           "tiebreaks": [
           ],
           "results": [
@@ -917,7 +918,7 @@
       "rounds_played": 2,
       "final_round": false,
       "reportStatus": {
-        "kind": "partialMode1",
+        "kind": "hidden",
         "roundsPlayed": 2,
         "finalRound": 4,
         "gamesRemaining": 0,
@@ -2027,12 +2028,12 @@
     },
     {
       "section": "U800",
-      "rounds_paired": 3,
-      "rounds_played": 2,
+      "rounds_paired": 4,
+      "rounds_played": 3,
       "final_round": false,
       "reportStatus": {
-        "kind": "partialMode1",
-        "roundsPlayed": 2,
+        "kind": "hidden",
+        "roundsPlayed": 3,
         "finalRound": 4,
         "gamesRemaining": 0,
         "prizesClinched": 0,
@@ -2054,224 +2055,224 @@
         4,
         6,
         8,
-        10,
-        13,
-        14,
-        15,
-        20,
-        38,
-        50,
         57,
         59,
         60,
         1,
-        9,
-        24,
-        36,
         2,
         5,
-        7,
+        9,
+        10,
         11,
         12,
+        13,
+        14,
+        15,
         16,
         17,
         18,
         19,
-        21,
-        22,
+        20,
         23,
-        26,
+        24,
         27,
         29,
+        38,
+        49,
+        50,
+        52,
+        56,
+        7,
+        33,
+        36,
+        21,
+        22,
+        25,
+        26,
         30,
         31,
-        33,
+        32,
         34,
+        35,
         37,
+        39,
+        43,
+        45,
         46,
         47,
         48,
-        49,
         51,
-        52,
         54,
         55,
-        56,
+        58,
         62,
-        25,
+        63,
         28,
-        32,
-        35,
-        39,
         40,
         41,
         42,
-        43,
         44,
-        45,
         53,
-        58,
-        61,
-        63
+        61
       ],
       "pairings": [
         {
-          "white": 3,
-          "black": 20,
+          "white": 59,
+          "black": 3,
           "board": 22
         },
         {
-          "white": 15,
-          "black": 4,
+          "white": 4,
+          "black": 57,
           "board": 23
         },
         {
-          "white": 38,
-          "black": 6,
+          "white": 6,
+          "black": 60,
           "board": 24
         },
         {
-          "white": 50,
-          "black": 8,
+          "white": 8,
+          "black": 1,
           "board": 25
         },
         {
-          "white": 57,
-          "black": 10,
+          "white": 2,
+          "black": 19,
           "board": 26
         },
         {
-          "white": 13,
-          "black": 59,
+          "white": 18,
+          "black": 5,
           "board": 27
         },
         {
-          "white": 60,
-          "black": 14,
+          "white": 20,
+          "black": 9,
           "board": 28
         },
         {
-          "white": 1,
-          "black": 36,
+          "white": 10,
+          "black": 23,
           "board": 29
         },
         {
-          "white": 9,
-          "black": 24,
+          "white": 24,
+          "black": 11,
           "board": 30
         },
         {
-          "white": 31,
-          "black": 2,
+          "white": 12,
+          "black": 27,
           "board": 31
         },
         {
-          "white": 5,
-          "black": 30,
+          "white": 29,
+          "black": 13,
           "board": 32
         },
         {
-          "white": 7,
-          "black": 33,
+          "white": 14,
+          "black": 50,
           "board": 33
         },
         {
-          "white": 11,
-          "black": 34,
+          "white": 49,
+          "black": 15,
           "board": 34
         },
         {
-          "white": 37,
-          "black": 12,
+          "white": 16,
+          "black": 52,
           "board": 35
         },
         {
-          "white": 46,
-          "black": 16,
+          "white": 17,
+          "black": 56,
           "board": 36
         },
         {
-          "white": 47,
-          "black": 17,
+          "white": 33,
+          "black": 38,
           "board": 37
         },
         {
-          "white": 54,
-          "black": 18,
+          "white": 36,
+          "black": 7,
           "board": 38
         },
         {
-          "white": 19,
-          "black": 48,
+          "white": 51,
+          "black": 21,
           "board": 39
         },
         {
-          "white": 21,
-          "black": 49,
+          "white": 22,
+          "black": 46,
           "board": 40
         },
         {
-          "white": 52,
-          "black": 22,
+          "white": 45,
+          "black": 25,
           "board": 41
         },
         {
-          "white": 23,
-          "black": 51,
+          "white": 26,
+          "black": 48,
           "board": 42
         },
         {
-          "white": 56,
-          "black": 26,
+          "white": 30,
+          "black": 54,
           "board": 43
         },
         {
-          "white": 27,
-          "black": 55,
+          "white": 47,
+          "black": 31,
           "board": 44
         },
         {
-          "white": 29,
-          "black": 62,
+          "white": 32,
+          "black": 58,
           "board": 45
         },
         {
-          "white": 25,
-          "black": 42,
+          "white": 34,
+          "black": 43,
           "board": 46
         },
         {
-          "white": 43,
-          "black": 28,
+          "white": 62,
+          "black": 35,
           "board": 47
         },
         {
-          "white": 44,
-          "black": 32,
+          "white": 55,
+          "black": 37,
           "board": 48
         },
         {
-          "white": 35,
-          "black": 53,
+          "white": 63,
+          "black": 39,
           "board": 49
         },
         {
-          "white": 39,
-          "black": 61,
+          "white": 28,
+          "black": 42,
           "board": 50
         },
         {
-          "white": 58,
-          "black": 40,
+          "white": 40,
+          "black": 53,
           "board": 51
         },
         {
-          "white": 41,
-          "black": 63,
+          "white": 61,
+          "black": 41,
           "board": 52
         },
         {
-          "white": 45,
+          "white": 44,
           "black": 0,
           "board": 0
         }
@@ -2297,30 +2298,35 @@
           "results": [
             "W",
             "D",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             32,
             24,
-            36
+            36,
+            8
           ],
           "boards": [
             22,
             22,
-            29
+            29,
+            25
           ],
           "cumulatives": [
             1,
             1.5,
-            1.5
+            2.5,
+            2.5
           ],
-          "score": 1.5,
-          "place": "15-18"
+          "score": 2.5,
+          "place": "8"
         },
         {
           "name": "Mazon, Axel",
@@ -2338,30 +2344,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             33,
             39,
-            31
+            31,
+            19
           ],
           "boards": [
             23,
             38,
-            31
+            31,
+            26
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Alday, Quetzaly",
@@ -2379,30 +2390,35 @@
           "results": [
             "W",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             34,
             26,
-            20
+            20,
+            59
           ],
           "boards": [
             24,
             23,
+            22,
             22
           ],
           "cumulatives": [
             1,
             2,
-            2
+            3,
+            3
           ],
-          "score": 2,
-          "place": "1-14"
+          "score": 3,
+          "place": "1-7"
         },
         {
           "name": "Kanutri, Deepak",
@@ -2420,30 +2436,35 @@
           "results": [
             "W",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             35,
             29,
-            15
+            15,
+            57
           ],
           "boards": [
             25,
             24,
+            23,
             23
           ],
           "cumulatives": [
             1,
             2,
-            2
+            3,
+            3
           ],
-          "score": 2,
-          "place": "1-14"
+          "score": 3,
+          "place": "1-7"
         },
         {
           "name": "Mahimai, Matresh",
@@ -2461,30 +2482,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             36,
             40,
-            30
+            30,
+            18
           ],
           "boards": [
             26,
             39,
-            32
+            32,
+            27
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Singh, Mudit",
@@ -2502,30 +2528,35 @@
           "results": [
             "W",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             37,
             31,
-            38
+            38,
+            60
           ],
           "boards": [
             27,
             25,
+            24,
             24
           ],
           "cumulatives": [
             1,
             2,
-            2
+            3,
+            3
           ],
-          "score": 2,
-          "place": "1-14"
+          "score": 3,
+          "place": "1-7"
         },
         {
           "name": "Ngo, Edison",
@@ -2543,30 +2574,35 @@
           "results": [
             "L",
             "W",
+            "D",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             38,
             61,
-            33
+            33,
+            36
           ],
           "boards": [
             28,
             40,
-            33
+            33,
+            38
           ],
           "cumulatives": [
             0,
             1,
-            1
+            1.5,
+            1.5
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 1.5,
+          "place": "32-34"
         },
         {
           "name": "Alday-Rodriguez, R",
@@ -2584,30 +2620,35 @@
           "results": [
             "W",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             39,
             33,
-            50
+            50,
+            1
           ],
           "boards": [
             29,
             26,
+            25,
             25
           ],
           "cumulatives": [
             1,
             2,
-            2
+            3,
+            3
           ],
-          "score": 2,
-          "place": "1-14"
+          "score": 3,
+          "place": "1-7"
         },
         {
           "name": "Wang, Chris",
@@ -2625,30 +2666,35 @@
           "results": [
             "W",
             "D",
+            "D",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             40,
             36,
-            24
+            24,
+            20
           ],
           "boards": [
             30,
             27,
-            30
+            30,
+            28
           ],
           "cumulatives": [
             1,
             1.5,
-            1.5
+            2,
+            2
           ],
-          "score": 1.5,
-          "place": "15-18"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Balchunas, Nathan",
@@ -2666,30 +2712,35 @@
           "results": [
             "W",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             41,
             47,
-            57
+            57,
+            23
           ],
           "boards": [
             31,
             28,
-            26
+            26,
+            29
           ],
           "cumulatives": [
             1,
             2,
+            2,
             2
           ],
           "score": 2,
-          "place": "1-14"
+          "place": "9-31"
         },
         {
           "name": "Nambu, Karthik",
@@ -2707,30 +2758,35 @@
           "results": [
             "W",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             42,
             38,
-            34
+            34,
+            24
           ],
           "boards": [
             32,
             29,
-            34
+            34,
+            30
           ],
           "cumulatives": [
             1,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Shanmugavelu, K S",
@@ -2748,30 +2804,35 @@
           "results": [
             "W",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             43,
             50,
-            37
+            37,
+            27
           ],
           "boards": [
             33,
             30,
-            35
+            35,
+            31
           ],
           "cumulatives": [
             1,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Song, Seokyeon",
@@ -2789,30 +2850,35 @@
           "results": [
             "W",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             44,
             49,
-            59
+            59,
+            29
           ],
           "boards": [
             34,
             31,
-            27
+            27,
+            32
           ],
           "cumulatives": [
             1,
             2,
+            2,
             2
           ],
           "score": 2,
-          "place": "1-14"
+          "place": "9-31"
         },
         {
           "name": "Prayag, Vishal",
@@ -2830,30 +2896,35 @@
           "results": [
             "W",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             45,
             54,
-            60
+            60,
+            50
           ],
           "boards": [
             35,
             32,
-            28
+            28,
+            33
           ],
           "cumulatives": [
             1,
             2,
+            2,
             2
           ],
           "score": 2,
-          "place": "1-14"
+          "place": "9-31"
         },
         {
           "name": "Esquivel, Madison",
@@ -2871,30 +2942,35 @@
           "results": [
             "W",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             46,
             51,
-            4
+            4,
+            49
           ],
           "boards": [
             36,
             33,
-            23
+            23,
+            34
           ],
           "cumulatives": [
             1,
             2,
+            2,
             2
           ],
           "score": 2,
-          "place": "1-14"
+          "place": "9-31"
         },
         {
           "name": "Jiang, Max",
@@ -2912,30 +2988,35 @@
           "results": [
             "W",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             48,
             60,
-            46
+            46,
+            52
           ],
           "boards": [
             37,
             34,
-            36
+            36,
+            35
           ],
           "cumulatives": [
             1,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Yilmaz, Caan",
@@ -2953,30 +3034,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             49,
             42,
-            47
+            47,
+            56
           ],
           "boards": [
             38,
             41,
-            37
+            37,
+            36
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Sundara Rajan, Iniya",
@@ -2994,30 +3080,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             50,
             43,
-            54
+            54,
+            5
           ],
           "boards": [
             39,
             42,
-            38
+            38,
+            27
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Long, Henri Zimo",
@@ -3035,30 +3126,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             51,
             44,
-            48
+            48,
+            2
           ],
           "boards": [
             40,
             43,
-            39
+            39,
+            26
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Wong, Brandon",
@@ -3076,30 +3172,35 @@
           "results": [
             "W",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             52,
             62,
-            3
+            3,
+            9
           ],
           "boards": [
             41,
             35,
-            22
+            22,
+            28
           ],
           "cumulatives": [
             1,
             2,
+            2,
             2
           ],
           "score": 2,
-          "place": "1-14"
+          "place": "9-31"
         },
         {
           "name": "Patel, Arav",
@@ -3117,30 +3218,35 @@
           "results": [
             "W",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             53,
             57,
-            49
+            49,
+            51
           ],
           "boards": [
             42,
             36,
-            40
+            40,
+            39
           ],
           "cumulatives": [
+            1,
             1,
             1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Austin, Kasey",
@@ -3158,30 +3264,35 @@
           "results": [
             "L",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             54,
             45,
-            52
+            52,
+            46
           ],
           "boards": [
             43,
             44,
-            41
+            41,
+            40
           ],
           "cumulatives": [
             0,
             1,
+            1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Victor, Ethan",
@@ -3199,30 +3310,35 @@
           "results": [
             "W",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             55,
             59,
-            51
+            51,
+            10
           ],
           "boards": [
             44,
             37,
-            42
+            42,
+            29
           ],
           "cumulatives": [
             1,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Solomon, Graham",
@@ -3240,30 +3356,35 @@
           "results": [
             "W",
             "D",
+            "D",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             56,
             1,
-            9
+            9,
+            11
           ],
           "boards": [
             45,
             22,
+            30,
             30
           ],
           "cumulatives": [
             1,
             1.5,
-            1.5
+            2,
+            2
           ],
-          "score": 1.5,
-          "place": "15-18"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Mariselvan, Vidhul",
@@ -3281,30 +3402,35 @@
           "results": [
             "L",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             57,
             48,
-            42
+            42,
+            45
           ],
           "boards": [
             46,
             45,
-            46
+            46,
+            41
           ],
           "cumulatives": [
             0,
             0,
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         },
         {
           "name": "Chaabnia, Ilyes",
@@ -3322,30 +3448,35 @@
           "results": [
             "W",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             58,
             3,
-            56
+            56,
+            48
           ],
           "boards": [
             47,
             23,
-            43
+            43,
+            42
           ],
           "cumulatives": [
+            1,
             1,
             1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Challa, Vedamsh",
@@ -3363,30 +3494,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             59,
             53,
-            55
+            55,
+            12
           ],
           "boards": [
             48,
             46,
-            44
+            44,
+            31
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Vekariya, Neev",
@@ -3404,30 +3540,35 @@
           "results": [
             "L",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             60,
             52,
-            43
+            43,
+            42
           ],
           "boards": [
             49,
             47,
-            47
+            47,
+            50
           ],
           "cumulatives": [
+            0,
             0,
             0,
             0
           ],
           "score": 0,
-          "place": "49-63"
+          "place": "57-63"
         },
         {
           "name": "Ling, Leon",
@@ -3445,30 +3586,35 @@
           "results": [
             "W",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
+            "W",
             "W"
           ],
           "ops": [
             61,
             4,
-            62
+            62,
+            13
           ],
           "boards": [
             50,
             24,
-            45
+            45,
+            32
           ],
           "cumulatives": [
             1,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Potturu, Rithvika",
@@ -3486,30 +3632,35 @@
           "results": [
             "L",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             62,
             41,
-            5
+            5,
+            54
           ],
           "boards": [
             51,
             48,
-            32
+            32,
+            43
           ],
           "cumulatives": [
             0,
             1,
+            1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Dacharaju, Rudraan",
@@ -3527,30 +3678,35 @@
           "results": [
             "W",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             63,
             6,
-            2
+            2,
+            47
           ],
           "boards": [
             52,
             25,
-            31
+            31,
+            44
           ],
           "cumulatives": [
+            1,
             1,
             1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Dukkipati, Nanda S",
@@ -3568,30 +3724,35 @@
           "results": [
             "L",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             1,
             56,
-            44
+            44,
+            58
           ],
           "boards": [
             22,
             49,
-            48
+            48,
+            45
           ],
           "cumulatives": [
             0,
             0,
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         },
         {
           "name": "Kalapala, Aadvik",
@@ -3609,30 +3770,35 @@
           "results": [
             "W",
             "L",
+            "D",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             2,
             8,
-            7
+            7,
+            38
           ],
           "boards": [
             23,
             26,
-            33
+            33,
+            37
           ],
           "cumulatives": [
             1,
             1,
-            1
+            1.5,
+            1.5
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 1.5,
+          "place": "32-34"
         },
         {
           "name": "Vignesh, Rishabh",
@@ -3650,30 +3816,35 @@
           "results": [
             "L",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             3,
             58,
-            11
+            11,
+            43
           ],
           "boards": [
             24,
             50,
-            34
+            34,
+            46
           ],
           "cumulatives": [
             0,
             1,
+            1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Lee, Sion",
@@ -3691,30 +3862,35 @@
           "results": [
             "L",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             4,
             55,
-            53
+            53,
+            62
           ],
           "boards": [
             25,
             51,
-            49
+            49,
+            47
           ],
           "cumulatives": [
             0,
             0,
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         },
         {
           "name": "Vignesh, Varun",
@@ -3732,30 +3908,35 @@
           "results": [
             "W",
             "D",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             5,
             9,
-            1
+            1,
+            7
           ],
           "boards": [
             26,
             27,
-            29
+            29,
+            38
           ],
           "cumulatives": [
             1,
             1.5,
+            1.5,
             1.5
           ],
           "score": 1.5,
-          "place": "15-18"
+          "place": "32-34"
         },
         {
           "name": "Arya, Asmi",
@@ -3773,30 +3954,35 @@
           "results": [
             "L",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             6,
             63,
-            12
+            12,
+            55
           ],
           "boards": [
             27,
             52,
-            35
+            35,
+            48
           ],
           "cumulatives": [
             0,
             1,
+            1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Manojkumar, Jovidh",
@@ -3814,30 +4000,35 @@
           "results": [
             "W",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             7,
             11,
-            6
+            6,
+            33
           ],
           "boards": [
             28,
             29,
-            24
+            24,
+            37
           ],
           "cumulatives": [
             1,
             2,
+            2,
             2
           ],
           "score": 2,
-          "place": "1-14"
+          "place": "9-31"
         },
         {
           "name": "Peddi, Jaidev",
@@ -3855,30 +4046,35 @@
           "results": [
             "L",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             8,
             2,
-            61
+            61,
+            63
           ],
           "boards": [
             29,
             38,
-            50
+            50,
+            49
           ],
           "cumulatives": [
             0,
             0,
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         },
         {
           "name": "Berro, Liam",
@@ -3896,30 +4092,35 @@
           "results": [
             "L",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             9,
             5,
-            58
+            58,
+            53
           ],
           "boards": [
             30,
             39,
+            51,
             51
           ],
           "cumulatives": [
             0,
             0,
+            0,
             0
           ],
           "score": 0,
-          "place": "49-63"
+          "place": "57-63"
         },
         {
           "name": "Iyer, Karna",
@@ -3937,30 +4138,35 @@
           "results": [
             "L",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             10,
             30,
-            63
+            63,
+            61
           ],
           "boards": [
             31,
             48,
+            52,
             52
           ],
           "cumulatives": [
             0,
             0,
+            0,
             0
           ],
           "score": 0,
-          "place": "49-63"
+          "place": "57-63"
         },
         {
           "name": "Woodard, Zora Simo",
@@ -3978,30 +4184,35 @@
           "results": [
             "L",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
+            "B",
             "B"
           ],
           "ops": [
             11,
             17,
-            25
+            25,
+            28
           ],
           "boards": [
             32,
             41,
-            46
+            46,
+            50
           ],
           "cumulatives": [
+            0,
             0,
             0,
             0
           ],
           "score": 0,
-          "place": "49-63"
+          "place": "57-63"
         },
         {
           "name": "Celestin, Patrick",
@@ -4019,30 +4230,35 @@
           "results": [
             "L",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             12,
             18,
-            28
+            28,
+            34
           ],
           "boards": [
             33,
             42,
-            47
+            47,
+            46
           ],
           "cumulatives": [
             0,
             0,
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         },
         {
           "name": "Alday, Nathanael",
@@ -4060,30 +4276,35 @@
           "results": [
             "L",
             "L",
-            " "
+            "L",
+            "B"
           ],
           "colors": [
             "B",
             "W",
-            "W"
+            "W",
+            "-"
           ],
           "ops": [
             13,
             19,
-            32
+            32,
+            0
           ],
           "boards": [
             34,
             43,
-            48
+            48,
+            0
           ],
           "cumulatives": [
             0,
             0,
-            0
+            0,
+            1
           ],
           "score": 0,
-          "place": "49-63"
+          "place": "57-63"
         },
         {
           "name": "Chaabnia, Iskander",
@@ -4101,30 +4322,35 @@
           "results": [
             "L",
             "L",
-            "B"
+            "B",
+            " "
           ],
           "colors": [
             "W",
             "B",
-            "-"
+            "-",
+            "W"
           ],
           "ops": [
             14,
             22,
-            0
+            0,
+            25
           ],
           "boards": [
             35,
             44,
-            0
+            0,
+            41
           ],
           "cumulatives": [
             0,
             0,
+            1,
             1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         },
         {
           "name": "Chaabnia, Adam",
@@ -4142,30 +4368,35 @@
           "results": [
             "L",
             "B",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "-",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             15,
             0,
-            16
+            16,
+            22
           ],
           "boards": [
             36,
             0,
-            36
+            36,
+            40
           ],
           "cumulatives": [
             0,
             1,
+            1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Mekala, Shreya",
@@ -4183,30 +4414,35 @@
           "results": [
             "B",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "-",
             "B",
+            "W",
             "W"
           ],
           "ops": [
             0,
             10,
-            17
+            17,
+            31
           ],
           "boards": [
             0,
             28,
-            37
+            37,
+            44
           ],
           "cumulatives": [
+            1,
             1,
             1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Anglin, Kitai",
@@ -4224,30 +4460,35 @@
           "results": [
             "L",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "W",
+            "B",
             "B"
           ],
           "ops": [
             16,
             25,
-            19
+            19,
+            26
           ],
           "boards": [
             37,
             45,
-            39
+            39,
+            42
           ],
           "cumulatives": [
             0,
             1,
+            1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Vartanian, Garen Michael",
@@ -4265,30 +4506,35 @@
           "results": [
             "W",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             17,
             13,
-            21
+            21,
+            15
           ],
           "boards": [
             38,
             31,
-            40
+            40,
+            34
           ],
           "cumulatives": [
             1,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Carney, William",
@@ -4306,30 +4552,35 @@
           "results": [
             "W",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             18,
             12,
-            8
+            8,
+            14
           ],
           "boards": [
             39,
             30,
-            25
+            25,
+            33
           ],
           "cumulatives": [
             1,
             2,
+            2,
             2
           ],
           "score": 2,
-          "place": "1-14"
+          "place": "9-31"
         },
         {
           "name": "Burnett, Kameron Quion",
@@ -4347,30 +4598,35 @@
           "results": [
             "W",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             19,
             15,
-            23
+            23,
+            21
           ],
           "boards": [
             40,
             33,
-            42
+            42,
+            39
           ],
           "cumulatives": [
+            1,
             1,
             1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Gillery, Mark Andre",
@@ -4388,30 +4644,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             20,
             28,
-            22
+            22,
+            16
           ],
           "boards": [
             41,
             47,
-            41
+            41,
+            35
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Bakhtiyorov, Ali",
@@ -4429,30 +4690,35 @@
           "results": [
             "L",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
+            "B",
             "B"
           ],
           "ops": [
             21,
             27,
-            35
+            35,
+            40
           ],
           "boards": [
             42,
             46,
-            49
+            49,
+            51
           ],
           "cumulatives": [
+            0,
             0,
             0,
             0
           ],
           "score": 0,
-          "place": "49-63"
+          "place": "57-63"
         },
         {
           "name": "Wilson, Connor Eth",
@@ -4470,30 +4736,35 @@
           "results": [
             "W",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             22,
             14,
-            18
+            18,
+            30
           ],
           "boards": [
             43,
             32,
-            38
+            38,
+            43
           ],
           "cumulatives": [
+            1,
             1,
             1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Vundi, Naga Pavan",
@@ -4511,30 +4782,35 @@
           "results": [
             "L",
             "W",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             23,
             35,
-            27
+            27,
+            37
           ],
           "boards": [
             44,
             51,
-            44
+            44,
+            48
           ],
           "cumulatives": [
             0,
             1,
+            1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Shankarkumar, Sarvaa",
@@ -4552,30 +4828,35 @@
           "results": [
             "L",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             24,
             32,
-            26
+            26,
+            17
           ],
           "boards": [
             45,
             49,
-            43
+            43,
+            36
           ],
           "cumulatives": [
             0,
             1,
-            1
+            2,
+            2
           ],
-          "score": 1,
-          "place": "19-48"
+          "score": 2,
+          "place": "9-31"
         },
         {
           "name": "Rachakonda, Sahishnu Tej",
@@ -4593,30 +4874,35 @@
           "results": [
             "W",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             25,
             21,
-            10
+            10,
+            4
           ],
           "boards": [
             46,
             36,
-            26
+            26,
+            23
           ],
           "cumulatives": [
             1,
             2,
-            2
+            3,
+            3
           ],
-          "score": 2,
-          "place": "1-14"
+          "score": 3,
+          "place": "1-7"
         },
         {
           "name": "Bakhtiyorov, Umar",
@@ -4634,30 +4920,35 @@
           "results": [
             "L",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             26,
             34,
-            40
+            40,
+            32
           ],
           "boards": [
             47,
             50,
-            51
+            51,
+            45
           ],
           "cumulatives": [
             0,
             0,
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         },
         {
           "name": "Cummings, Thomas",
@@ -4675,30 +4966,35 @@
           "results": [
             "W",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             27,
             23,
-            13
+            13,
+            3
           ],
           "boards": [
             48,
             37,
-            27
+            27,
+            22
           ],
           "cumulatives": [
             1,
             2,
-            2
+            3,
+            3
           ],
-          "score": 2,
-          "place": "1-14"
+          "score": 3,
+          "place": "1-7"
         },
         {
           "name": "Pall, Matthew",
@@ -4716,30 +5012,35 @@
           "results": [
             "W",
             "W",
+            "W",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
             28,
             16,
-            14
+            14,
+            6
           ],
           "boards": [
             49,
             34,
-            28
+            28,
+            24
           ],
           "cumulatives": [
             1,
             2,
-            2
+            3,
+            3
           ],
-          "score": 2,
-          "place": "1-14"
+          "score": 3,
+          "place": "1-7"
         },
         {
           "name": "Johnson, Zaydin",
@@ -4757,30 +5058,35 @@
           "results": [
             "L",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             29,
             7,
-            39
+            39,
+            41
           ],
           "boards": [
             50,
             40,
-            50
+            50,
+            52
           ],
           "cumulatives": [
+            0,
             0,
             0,
             0
           ],
           "score": 0,
-          "place": "49-63"
+          "place": "57-63"
         },
         {
           "name": "Berro, Alan",
@@ -4798,30 +5104,35 @@
           "results": [
             "W",
             "L",
+            "L",
             " "
           ],
           "colors": [
             "W",
             "B",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             30,
             20,
-            29
+            29,
+            35
           ],
           "boards": [
             51,
             35,
-            45
+            45,
+            47
           ],
           "cumulatives": [
+            1,
             1,
             1,
             1
           ],
           "score": 1,
-          "place": "19-48"
+          "place": "35-56"
         },
         {
           "name": "Baboori, Arjunadit",
@@ -4839,30 +5150,35 @@
           "results": [
             "L",
             "L",
+            "W",
             " "
           ],
           "colors": [
             "B",
             "W",
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
             31,
             37,
-            41
+            41,
+            39
           ],
           "boards": [
             52,
             52,
-            52
+            52,
+            49
           ],
           "cumulatives": [
             0,
             0,
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "49-63"
+          "score": 1,
+          "place": "35-56"
         }
       ],
       "clubs": [
