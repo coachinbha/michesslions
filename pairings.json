@@ -6,7 +6,7 @@
     "state": "MI",
     "country": "USA",
     "td": "Vaishnavi",
-    "time_stamp": "12/19/2026 - 11:20",
+    "time_stamp": "12/19/2026 - 11:30",
     "affiliate": ""
   },
   "options": {
@@ -108,12 +108,12 @@
   "sections": [
     {
       "section": "Upper/1400+",
-      "rounds_paired": 1,
-      "rounds_played": 0,
+      "rounds_paired": 2,
+      "rounds_played": 1,
       "final_round": false,
       "reportStatus": {
         "kind": "hidden",
-        "roundsPlayed": 0,
+        "roundsPlayed": 1,
         "finalRound": 4,
         "gamesRemaining": 0,
         "prizesClinched": 0,
@@ -134,64 +134,64 @@
         1,
         2,
         3,
-        4,
         5,
         6,
-        7,
         8,
+        12,
+        17,
+        7,
+        15,
+        4,
         9,
         10,
         11,
-        12,
         13,
         14,
-        15,
-        16,
-        17
+        16
       ],
       "pairings": [
         {
-          "white": 1,
-          "black": 9,
+          "white": 6,
+          "black": 1,
           "board": 1
         },
         {
-          "white": 10,
-          "black": 2,
+          "white": 2,
+          "black": 12,
           "board": 2
         },
         {
-          "white": 3,
-          "black": 11,
+          "white": 8,
+          "black": 3,
           "board": 3
         },
         {
-          "white": 12,
-          "black": 4,
+          "white": 17,
+          "black": 5,
           "board": 4
         },
         {
-          "white": 5,
-          "black": 13,
+          "white": 4,
+          "black": 7,
           "board": 5
         },
         {
-          "white": 14,
-          "black": 6,
+          "white": 15,
+          "black": 9,
           "board": 6
         },
         {
-          "white": 7,
-          "black": 15,
+          "white": 13,
+          "black": 10,
           "board": 7
         },
         {
-          "white": 16,
-          "black": 8,
+          "white": 11,
+          "black": 14,
           "board": 8
         },
         {
-          "white": 17,
+          "white": 16,
           "black": 0,
           "board": 0
         }
@@ -216,22 +216,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "W",
             " "
           ],
           "colors": [
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            9
+            9,
+            6
           ],
           "boards": [
+            1,
             1
           ],
           "cumulatives": [
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         },
         {
           "name": "Liu, Boaz",
@@ -248,22 +253,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "W",
             " "
           ],
           "colors": [
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            10
+            10,
+            12
           ],
           "boards": [
+            2,
             2
           ],
           "cumulatives": [
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         },
         {
           "name": "Davila Hernandez,",
@@ -280,22 +290,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "W",
             " "
           ],
           "colors": [
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            11
+            11,
+            8
           ],
           "boards": [
+            3,
             3
           ],
           "cumulatives": [
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         },
         {
           "name": "Arshad, Shahzad Mahmood",
@@ -312,22 +327,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "L",
             " "
           ],
           "colors": [
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            12
+            12,
+            7
           ],
           "boards": [
-            4
+            4,
+            5
           ],
           "cumulatives": [
+            0,
             0
           ],
           "score": 0,
-          "place": "1-17"
+          "place": "11-17"
         },
         {
           "name": "Nelson, Robert Edw",
@@ -343,22 +363,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "W",
             " "
           ],
           "colors": [
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            13
+            13,
+            17
           ],
           "boards": [
-            5
+            5,
+            4
           ],
           "cumulatives": [
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         },
         {
           "name": "Bieda, John Raymon",
@@ -375,22 +400,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "W",
             " "
           ],
           "colors": [
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            14
+            14,
+            1
           ],
           "boards": [
-            6
+            6,
+            1
           ],
           "cumulatives": [
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         },
         {
           "name": "Haakonstad, Olaf",
@@ -407,22 +437,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "D",
             " "
           ],
           "colors": [
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            15
+            15,
+            4
           ],
           "boards": [
-            7
+            7,
+            5
           ],
           "cumulatives": [
-            0
+            0.5,
+            0.5
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 0.5,
+          "place": "9-10"
         },
         {
           "name": "Yaramala, Jashith",
@@ -438,22 +473,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "W",
             " "
           ],
           "colors": [
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            16
+            16,
+            3
           ],
           "boards": [
-            8
+            8,
+            3
           ],
           "cumulatives": [
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         },
         {
           "name": "Misevich, Stanley",
@@ -469,22 +509,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "L",
             " "
           ],
           "colors": [
+            "B",
             "B"
           ],
           "ops": [
-            1
+            1,
+            15
           ],
           "boards": [
-            1
+            1,
+            6
           ],
           "cumulatives": [
+            0,
             0
           ],
           "score": 0,
-          "place": "1-17"
+          "place": "11-17"
         },
         {
           "name": "Lu, Ivy",
@@ -501,22 +546,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "L",
             " "
           ],
           "colors": [
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            2
+            2,
+            13
           ],
           "boards": [
-            2
+            2,
+            7
           ],
           "cumulatives": [
+            0,
             0
           ],
           "score": 0,
-          "place": "1-17"
+          "place": "11-17"
         },
         {
           "name": "Nguyen, Linh",
@@ -532,22 +582,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "L",
             " "
           ],
           "colors": [
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            3
+            3,
+            14
           ],
           "boards": [
-            3
+            3,
+            8
           ],
           "cumulatives": [
+            0,
             0
           ],
           "score": 0,
-          "place": "1-17"
+          "place": "11-17"
         },
         {
           "name": "Ramesh, Kavya",
@@ -564,22 +619,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "W",
             " "
           ],
           "colors": [
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            4
+            4,
+            2
           ],
           "boards": [
-            4
+            4,
+            2
           ],
           "cumulatives": [
-            0
+            1,
+            1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         },
         {
           "name": "Liu, Aaron Li",
@@ -595,22 +655,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "L",
             " "
           ],
           "colors": [
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            5
+            5,
+            10
           ],
           "boards": [
-            5
+            5,
+            7
           ],
           "cumulatives": [
+            0,
             0
           ],
           "score": 0,
-          "place": "1-17"
+          "place": "11-17"
         },
         {
           "name": "Singh, Arjun",
@@ -627,22 +692,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "L",
             " "
           ],
           "colors": [
-            "W"
+            "W",
+            "B"
           ],
           "ops": [
-            6
+            6,
+            11
           ],
           "boards": [
-            6
+            6,
+            8
           ],
           "cumulatives": [
+            0,
             0
           ],
           "score": 0,
-          "place": "1-17"
+          "place": "11-17"
         },
         {
           "name": "Wilks, James D",
@@ -658,22 +728,27 @@
           "tiebreaks": [
           ],
           "results": [
+            "D",
             " "
           ],
           "colors": [
-            "B"
+            "B",
+            "W"
           ],
           "ops": [
-            7
+            7,
+            9
           ],
           "boards": [
-            7
+            7,
+            6
           ],
           "cumulatives": [
-            0
+            0.5,
+            0.5
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 0.5,
+          "place": "9-10"
         },
         {
           "name": "Zhang, Joseph",
@@ -689,22 +764,27 @@
           "tiebreaks": [
           ],
           "results": [
-            " "
+            "L",
+            "B"
           ],
           "colors": [
-            "W"
+            "W",
+            "-"
           ],
           "ops": [
-            8
-          ],
-          "boards": [
-            8
-          ],
-          "cumulatives": [
+            8,
             0
           ],
+          "boards": [
+            8,
+            0
+          ],
+          "cumulatives": [
+            0,
+            1
+          ],
           "score": 0,
-          "place": "1-17"
+          "place": "11-17"
         },
         {
           "name": "Goli, Sagar",
@@ -720,22 +800,27 @@
           "tiebreaks": [
           ],
           "results": [
-            "B"
+            "B",
+            " "
           ],
           "colors": [
-            "-"
+            "-",
+            "W"
           ],
           "ops": [
-            0
+            0,
+            5
           ],
           "boards": [
-            0
+            0,
+            4
           ],
           "cumulatives": [
+            1,
             1
           ],
-          "score": 0,
-          "place": "1-17"
+          "score": 1,
+          "place": "1-8"
         }
       ],
       "clubs": [
@@ -4787,6 +4872,11 @@
           "white": 4,
           "black": 11,
           "board": 71
+        },
+        {
+          "white": 10,
+          "black": 0,
+          "board": 0
         }
       ],
       "tiebreaks": [
