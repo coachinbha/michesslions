@@ -391,7 +391,7 @@ function updateNet() {
 function effective() {
   const evName = (presence && presence.event) || (roster && roster.event && roster.event.name) || '';
   const evDate = (presence && presence.date) || (roster && roster.event && roster.event.date) || '';
-  const merged = !!(roster && roster.sections && (!presence || !presence.event || (roster.event && roster.event.name === presence.event)));
+  const merged = !!(roster && roster.sections && (!presence || !presence.event || (roster.event && roster.event.name.trim() === presence.event.trim())));
   const secs = merged ? roster.sections.map(s => ({ section:s.section, started:isStarted(s), players:[...s.players] })) : [];
   const seen = new Set();
   secs.forEach(s => s.players.forEach(p => seen.add(playerKey(p, s))));
