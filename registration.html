@@ -189,6 +189,29 @@
             /* Custom CSS animation removed to sync perfectly with AOS */
         }
         .tournament-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        /* ── DATE BADGE STYLES ───────────────────────────────── */
+        .card-date {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.25rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--text-color);
+            background-color: var(--gray-100);
+        }
+        .card-date svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-color);
+            flex-shrink: 0;
+        }
+
         .tournament-card h3 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 1rem; text-align: center; line-height: 1.3; }
         .tournament-card p { font-size: 1rem; color: #666; margin-bottom: 1.5rem; text-align: center; }
 
@@ -387,6 +410,7 @@
             {
                 id: 'Jan-Open',
                 name: "Chess Lions: New Year Tournament at Holiday Inn Express",
+                date: "Jan 9, 2027",
                 description: 'Our first event for the new year, we look to keep on growing and spreading chess in our community! Still with 2 big ballrooms and a dedicated skittles room for parents.',
                 formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeCqgnDtHe43s-3p6RcpknMG3qoYMn3qK3h3tH8o6F6PcWDUA/viewform?embedded=true'
             },
@@ -436,6 +460,15 @@
                 card.setAttribute('data-aos-delay', (400 + index * 100).toString());
                 
                 card.innerHTML = `
+                    <div class="card-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span>${tournament.date || 'Date TBA'}</span>
+                    </div>
                     <h3>${tournament.name}</h3>
                     <p>${tournament.description}</p>
                     <button class="cta-button" onclick="openTournamentForm('${tournament.formUrl}', \`${tournament.name}\`)">
