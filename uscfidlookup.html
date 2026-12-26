@@ -555,6 +555,22 @@
 
         let csvData = null;
 
+        /* ── CONFIGURATION ── */
+        const WORKER_URL = "https://easy-ratings-pull.windsorchesslions.workers.dev/";
+
+        /* Bulk tuning — gentle on USCF, resilient to throttling */
+        const BULK_BATCH_SIZE        = 20;
+        const BATCH_PAUSE_MS         = 450;
+        const BATCH_ATTEMPTS         = 2;
+        const MAX_RETRY_ROUNDS       = 4;
+        const RETRY_BASE_PAUSE_MS    = 1500;
+        const FETCH_TIMEOUT_MS       = 20000;
+        const LARGE_ROSTER_THRESHOLD = 80;
+        const LARGE_ROSTER_BATCH     = 12;
+        const LARGE_ROSTER_PAUSE     = 900;
+        const THROTTLE_BACKOFF_MS    = 4000;
+        const MAX_PAUSE_MS           = 6000;
+
         function switchTab(tab) {
             const tabs = document.querySelectorAll('.tab');
             const contents = document.querySelectorAll('.tab-content');
@@ -613,19 +629,24 @@
             }
         }
 
+        /* Single-ID lookup via the consolidated Worker (POST {ids:[id]}) */
         async function fetchUSCFData(uscfId) {
-            const workerUrl = `https://yellow-bonus-c067.windsorchesslions.workers.dev/?id=${uscfId}`;
-            
-            const response = await fetch(workerUrl);
+            const response = await fetch(WORKER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids: [uscfId] })
+            });
 
             if (!response.ok) {
-                if (response.status === 404) {
-                    throw new Error('USCF ID not found');
-                }
+                if (response.status === 404) throw new Error('USCF ID not found');
                 throw new Error(`API error: ${response.status}`);
             }
 
-            return await response.json();
+            const json = await response.json();
+            const member = json.ratings && json.ratings[uscfId];
+            if (!member || member.error === 'Not found') throw new Error('USCF ID not found');
+            if (member.error) throw new Error(member.error);
+            return member;
         }
 
         function isExpired(expirationDate) {
@@ -727,6 +748,82 @@
             });
         }
 
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+        /* Permanent vs transient: only transient failures are worth retrying. */
+        function isTransientError(msg) {
+            if (!msg) return true;
+            const m = String(msg).toLowerCase();
+            if (m.includes('not found')) return false;
+            if (m.includes('404')) return false;
+            if (m.includes('403')) return false;
+            return true;
+        }
+
+        /* One POST with a hard client-side timeout. Throws on non-2xx (with .status). */
+        async function postIds(batch) {
+            const controller = new AbortController();
+            const t = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+            try {
+                const res = await fetch(WORKER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids: batch }),
+                    signal: controller.signal
+                });
+                if (!res.ok) {
+                    const e = new Error(`API error: ${res.status}`);
+                    e.status = res.status;
+                    throw e;
+                }
+                const json = await res.json();
+                return json.ratings || {};
+            } finally {
+                clearTimeout(t);
+            }
+        }
+
+        /* Process one batch with quick inline attempts.
+           Returns { originBlocked, throttleSignal } so the caller can adapt its pace. */
+        async function processBatch(batch, memberMap) {
+            let lastErr = 'Fetch failed';
+            let saw429 = false;
+            for (let attempt = 1; attempt <= BATCH_ATTEMPTS; attempt++) {
+                try {
+                    const ratingsMap = await postIds(batch);
+                    let upstreamErrors = 0;
+                    batch.forEach(id => {
+                        const m = ratingsMap[id];
+                        if (!m || m.error === 'Not found') {
+                            memberMap[id] = { error: 'USCF ID not found', transient: false };
+                        } else if (m.error) {
+                            memberMap[id] = { error: m.error, transient: isTransientError(m.error) };
+                            if (/upstream|fetch failed/i.test(m.error)) upstreamErrors++;
+                        } else {
+                            memberMap[id] = m;
+                        }
+                    });
+                    const throttleSignal = saw429 || upstreamErrors >= Math.max(2, Math.ceil(batch.length * 0.3));
+                    return { originBlocked: false, throttleSignal };
+                } catch (err) {
+                    lastErr = err.name === 'AbortError' ? 'Request timed out' : (err.message || 'Fetch failed');
+                    if (err.status === 403) {
+                        batch.forEach(id => { memberMap[id] = { error: 'Worker blocked (Origin/403)', transient: false }; });
+                        return { originBlocked: true, throttleSignal: false };
+                    }
+                    if (err.status === 429) {
+                        saw429 = true;
+                        await sleep(THROTTLE_BACKOFF_MS);
+                    } else if (attempt < BATCH_ATTEMPTS) {
+                        await sleep(700 * attempt);
+                    }
+                }
+            }
+            batch.forEach(id => { memberMap[id] = { error: lastErr, transient: isTransientError(lastErr) }; });
+            return { originBlocked: false, throttleSignal: true };
+        }
+
+        /* ── GROUP BATCH VERIFICATION with adaptive throttling + recursive retry ── */
         async function verifyBulk() {
             if (!csvData || csvData.length === 0) {
                 alert('Please upload a CSV file first');
@@ -736,79 +833,107 @@
             const bulkVerifyBtn = document.getElementById('bulkVerifyBtn');
             const progressDiv = document.getElementById('bulkProgress');
             const progressFill = document.getElementById('progressFill');
+            const progressText = progressDiv.querySelector('.progress-text');
             const resultsDiv = document.getElementById('bulkResults');
 
             bulkVerifyBtn.disabled = true;
             bulkVerifyBtn.innerHTML = '<span class="loader"></span>Processing...';
             progressDiv.style.display = 'block';
+            progressFill.style.width = '0%';
             resultsDiv.innerHTML = '';
 
-            const results = [];
-            let validCount = 0;
-            let errorCount = 0;
-            let skippedCount = 0;
+            const playersWithIds = csvData.filter(row => extractUSCFId(row) !== null);
+            const playersWithoutIds = csvData.filter(row => extractUSCFId(row) === null);
 
-            const playersWithIds = csvData.filter(row => {
-                const id = extractUSCFId(row);
-                return id !== null;
-            });
+            const uniqueIds = [...new Set(playersWithIds.map(row => extractUSCFId(row)))];
+            const memberMap = {};
+            let validCount = 0, errorCount = 0, skippedCount = 0;
+            let originBlocked = false;
 
-            const playersWithoutIds = csvData.filter(row => {
-                const id = extractUSCFId(row);
-                return id === null;
-            });
+            const large = uniqueIds.length > LARGE_ROSTER_THRESHOLD;
+            let batchSize = large ? LARGE_ROSTER_BATCH : BULK_BATCH_SIZE;
+            let pauseMs   = large ? LARGE_ROSTER_PAUSE : BATCH_PAUSE_MS;
 
-            console.log(`Processing ${playersWithIds.length} players with USCF IDs`);
-            console.log(`Skipping ${playersWithoutIds.length} players without USCF IDs`);
+            const setProgress = (done, label) => {
+                progressFill.style.width = (uniqueIds.length ? Math.round((done / uniqueIds.length) * 100) : 100) + '%';
+                if (progressText) progressText.textContent = label;
+            };
 
-            for (let i = 0; i < playersWithIds.length; i++) {
-                const row = playersWithIds[i];
-                const uscfId = extractUSCFId(row);
-                
-                const progress = ((i + 1) / playersWithIds.length) * 100;
-                progressFill.style.width = progress + '%';
-
-                let success = false;
-                let attempts = 0;
-                const maxAttempts = 3;
-
-                while (!success && attempts < maxAttempts) {
-                    attempts++;
-                    try {
-                        const data = await fetchUSCFDataWithRetry(uscfId);
-                        results.push({
-                            name: `${data.firstName} ${data.lastName}`,
-                            uscfId: data.id,
-                            status: data.status,
-                            expiration: data.expirationDate,
-                            state: data.stateRep,
-                            regular: getRating(data.ratings, 'R'),
-                            quick: getRating(data.ratings, 'Q'),
-                            blitz: getRating(data.ratings, 'B'),
-                            data: data
-                        });
-                        validCount++;
-                        success = true;
-                    } catch (error) {
-                        if (attempts >= maxAttempts) {
-                            results.push({
-                                name: row["Players Name (Last name, First name)"] || 'N/A',
-                                uscfId: uscfId,
-                                status: 'error',
-                                error: error.message
-                            });
-                            errorCount++;
-                        } else {
-                            console.log(`Retry ${attempts} for ID ${uscfId}`);
-                            await new Promise(resolve => setTimeout(resolve, 1000));
-                        }
-                    }
-                }
-
-                if (success) {
-                    await new Promise(resolve => setTimeout(resolve, 800));
+            // ── Adaptive main pass ──
+            let i = 0;
+            while (i < uniqueIds.length) {
+                const batch = uniqueIds.slice(i, i + batchSize);
+                const done = Math.min(i + batch.length, uniqueIds.length);
+                setProgress(done, `Verifying ${done} of ${uniqueIds.length} IDs…`);
+                const { originBlocked: blocked, throttleSignal } = await processBatch(batch, memberMap);
+                if (blocked) { originBlocked = true; break; }
+                i += batch.length;
+                if (i >= uniqueIds.length) break;
+                if (throttleSignal) {
+                    pauseMs = Math.min(MAX_PAUSE_MS, Math.max(pauseMs * 2, THROTTLE_BACKOFF_MS));
+                    batchSize = Math.max(6, Math.floor(batchSize / 2));
+                    setProgress(done, `USCF rate limit hit — cooling down ${Math.round(pauseMs / 1000)}s…`);
+                    await sleep(pauseMs);
+                } else {
+                    pauseMs = Math.max(BATCH_PAUSE_MS, Math.floor(pauseMs * 0.8));
+                    await sleep(pauseMs);
                 }
             }
+
+            // ── Recursive retry rounds (tiny batches, long pauses) ──
+            async function retryRound(ids, round) {
+                if (!ids.length || round > MAX_RETRY_ROUNDS || originBlocked) return;
+                const rBatch = Math.max(5, Math.ceil(LARGE_ROSTER_BATCH / Math.pow(2, round)));
+                setProgress(uniqueIds.length, `Retry round ${round}/${MAX_RETRY_ROUNDS} — re-checking ${ids.length} ID${ids.length === 1 ? '' : 's'}…`);
+                await sleep(RETRY_BASE_PAUSE_MS * round);
+                for (let j = 0; j < ids.length; j += rBatch) {
+                    const batch = ids.slice(j, j + rBatch);
+                    const { originBlocked: blocked, throttleSignal } = await processBatch(batch, memberMap);
+                    if (blocked) { originBlocked = true; return; }
+                    if (throttleSignal) await sleep(THROTTLE_BACKOFF_MS);
+                    else if (j + rBatch < ids.length) await sleep(BATCH_PAUSE_MS * 1.5);
+                }
+                const stillFailed = ids.filter(id => memberMap[id] && memberMap[id].transient);
+                if (stillFailed.length) await retryRound(stillFailed, round + 1);
+            }
+
+            if (!originBlocked) {
+                const failed = uniqueIds.filter(id => memberMap[id] && memberMap[id].transient);
+                if (failed.length) await retryRound(failed, 1);
+            }
+
+            if (originBlocked) {
+                resultsDiv.innerHTML = `<div class="result error" style="display:block"><h2>Worker blocked the request (403)</h2><p>Open this page from michesslions.com or http://localhost (not file://), or add this site's domain to the Worker's ALLOWED_HOSTNAMES.</p></div>`;
+                bulkVerifyBtn.disabled = false;
+                bulkVerifyBtn.innerHTML = 'Verify All Players';
+                progressDiv.style.display = 'none';
+                return;
+            }
+
+            // ── Build results in original row order ──
+            const results = [];
+            playersWithIds.forEach(row => {
+                const uscfId = extractUSCFId(row);
+                const m = memberMap[uscfId];
+                const rowName = row["Players Name (Last name, First name)"] || 'N/A';
+                if (!m || m.error) {
+                    results.push({ name: rowName, uscfId: uscfId, status: 'error', error: (m && m.error) || 'USCF ID not found' });
+                    errorCount++;
+                } else {
+                    results.push({
+                        name: `${m.firstName} ${m.lastName}`,
+                        uscfId: m.id || uscfId,
+                        status: m.status,
+                        expiration: m.expirationDate,
+                        state: m.stateRep,
+                        regular: getRating(m.ratings, 'R'),
+                        quick: getRating(m.ratings, 'Q'),
+                        blitz: getRating(m.ratings, 'B'),
+                        data: m
+                    });
+                    validCount++;
+                }
+            });
 
             playersWithoutIds.forEach(row => {
                 results.push({
@@ -820,26 +945,12 @@
                 skippedCount++;
             });
 
+            setProgress(uniqueIds.length, 'Done');
             displayBulkResults(results, validCount, errorCount, skippedCount);
-            
+
             bulkVerifyBtn.disabled = false;
             bulkVerifyBtn.innerHTML = 'Verify All Players';
             progressDiv.style.display = 'none';
-        }
-
-        async function fetchUSCFDataWithRetry(uscfId, retries = 3) {
-            for (let i = 0; i < retries; i++) {
-                try {
-                    const data = await fetchUSCFData(uscfId);
-                    if (data && data.id) {
-                        return data;
-                    }
-                } catch (error) {
-                    if (i === retries - 1) throw error;
-                    await new Promise(resolve => setTimeout(resolve, 1000));
-                }
-            }
-            throw new Error('Failed to fetch data after retries');
         }
 
         function extractUSCFId(row) {
@@ -851,7 +962,7 @@
         }
 
         function getRating(ratings, type) {
-            const rating = ratings.find(r => r.ratingSystem === type);
+            const rating = (ratings || []).find(r => r.ratingSystem === type);
             return rating && rating.rating ? rating.rating : '-';
         }
 
