@@ -265,6 +265,49 @@
         @keyframes slideIn { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-50px); } }
 
+        /* ── USCF MEMBERSHIP CHECKER ─────────────────────────── */
+        .membership-checker { max-width: 640px; margin: 0 auto 3rem; }
+        .checker-label {
+            display: block; font-size: .8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            color: #666; margin-bottom: .75rem;
+        }
+        .checker-row { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
+        .checker-input {
+            font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 500;
+            width: 260px; max-width: 100%; padding: .75rem 1rem;
+            border: 2px solid var(--text-color); border-radius: 0;
+            background: var(--bg-color); color: var(--text-color);
+            text-align: center; letter-spacing: 2px; outline: none;
+            -webkit-appearance: none; appearance: none;
+        }
+        .checker-input::placeholder { color: #999; font-weight: 400; letter-spacing: .5px; }
+        .checker-input:focus { box-shadow: 0 0 0 3px rgba(0,0,0,.12); }
+        .cta-button:disabled { opacity: .6; cursor: wait; }
+        .cta-button:disabled:hover { transform: none; box-shadow: none; color: var(--bg-color); }
+        .cta-button:disabled:hover::before { left: -100%; }
+        .checker-message {
+            display: none; margin: 1.25rem auto 0; padding: 1rem 1.25rem;
+            border: 2px solid var(--text-color); background: var(--gray-100);
+            font-size: .9rem; font-weight: 500; line-height: 1.6; text-align: left;
+        }
+        .checker-message.visible { display: block; animation: fadeIn .3s ease; }
+        .checker-message .msg-title {
+            display: block; font-size: 1.05rem; font-weight: 900;
+            text-transform: uppercase; letter-spacing: .5px; margin-bottom: .35rem;
+        }
+        .checker-message a { color: var(--text-color); font-weight: 700; }
+        .checker-message.success { background: var(--bg-color); }
+        .checker-message.expired { background: var(--text-color); color: var(--bg-color); }
+        .checker-message.expired a { color: var(--bg-color); }
+        @media (max-width: 768px) {
+            .membership-checker { margin-bottom: 2rem; }
+            .checker-row { flex-direction: column; align-items: center; }
+            .checker-input, .membership-checker .cta-button { width: 100%; max-width: 400px; }
+            .checker-message { font-size: .85rem; }
+            .checker-message .msg-title { font-size: .95rem; }
+        }
+
         /* ── RESPONSIVE ─────────────────────────────────────── */
         @media (max-width: 768px) {
             body { overflow-x: hidden; width: 100%; }
@@ -378,6 +421,17 @@
         <header class="header" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
             <h1>Register for Our Event(s)</h1>
         </header>
+
+        <!-- USCF Membership Checker: animates at 300ms, between header and cards -->
+        <div class="membership-checker" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <label class="checker-label" for="uscfIdInput">Check your USCF membership here before registering</label>
+            <div class="checker-row">
+                <input type="text" id="uscfIdInput" class="checker-input" placeholder="8-digit USCF ID"
+                       inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="checkerMessage">
+                <button class="cta-button" id="checkIdBtn"><span>Check ID</span></button>
+            </div>
+            <div class="checker-message" id="checkerMessage" role="status" aria-live="polite"></div>
+        </div>
 
         <!-- Cards: 2nd (400ms, 500ms, etc.) -->
         <div class="tournaments-grid" id="tournamentsGrid"></div>
@@ -513,6 +567,142 @@
         }
 
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        /* ── USCF MEMBERSHIP CHECKER ─────────────────────────────── */
+        const RATINGS_WORKER_URL = 'https://easy-ratings-pull.windsorchesslions.workers.dev/';
+        const EXPIRY_WARNING_DAYS = 30;
+
+        const uscfInput = document.getElementById('uscfIdInput');
+        const uscfBtn   = document.getElementById('checkIdBtn');
+        const uscfMsg   = document.getElementById('checkerMessage');
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+        function msgTitle(text) {
+            return `<strong class="msg-title">${text}</strong>`;
+        }
+        function showUscfMsg(html, type = '') {
+            uscfMsg.innerHTML = html;
+            uscfMsg.className = 'checker-message visible' + (type ? ' ' + type : '');
+        }
+        function clearUscfMsg() {
+            uscfMsg.innerHTML = '';
+            uscfMsg.className = 'checker-message';
+        }
+        function prettyDate(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        }
+
+        async function checkUscfMembership() {
+            const raw = uscfInput.value.trim();
+            clearUscfMsg();
+
+            // "N/A", "n/a", "N/a", "n/A" (or empty) → do nothing, no API call
+            if (raw === '' || /^n\/a$/i.test(raw)) return;
+
+            const id = raw.replace(/\s+/g, ''); // tolerate "1234 5678"
+            if (!/^\d{8}$/.test(id)) {
+                showUscfMsg(
+                    msgTitle(`Oops! "${escapeHtml(raw)}" is not a USCF ID.`) +
+                    'USCF IDs are <strong>8 digits long</strong> — please type it again!'
+                );
+                return;
+            }
+
+            uscfBtn.disabled = true;
+            uscfBtn.querySelector('span').textContent = 'Checking…';
+
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 12000);
+
+                const resp = await fetch(RATINGS_WORKER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids: [id] }),
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+                if (!resp.ok) throw new Error('Worker returned ' + resp.status);
+
+                const data = await resp.json();
+                const member = data.ratings && data.ratings[id];
+
+                if (!member) throw new Error('No data returned for ID');
+                if (member.error === 'Not found') {
+                    showUscfMsg(
+                        msgTitle(`Oops! ID "${id}" was not found.`) +
+                        'Please type it again or double-check your USCF ID!'
+                    );
+                    return;
+                }
+                if (member.error) throw new Error(member.error); // "Fetch failed", etc.
+
+                // Days until expiration — compare local midnight to local midnight
+                let daysLeft = null;
+                if (/^\d{4}-\d{2}-\d{2}$/.test(member.expirationDate || '')) {
+                    const [y, m, d] = member.expirationDate.split('-').map(Number);
+                    const exp = new Date(y, m - 1, d);
+                    const today = new Date(); today.setHours(0, 0, 0, 0);
+                    daysLeft = Math.round((exp - today) / 86400000);
+                }
+
+                const name = member.firstName ? escapeHtml(member.firstName) : '';
+                const dateStr = member.expirationDate ? prettyDate(member.expirationDate) : '';
+                const renewLink = '<a href="https://www.uschess.org/" target="_blank" rel="noopener">uschess.org</a>';
+
+                if (daysLeft !== null && daysLeft < 0) {
+                    // ── EXPIRED ──
+                    showUscfMsg(
+                        msgTitle(`✗ ID "${id}" has expired.`) +
+                        `It expired on <strong>${dateStr}</strong>. Please renew at ${renewLink} before the tournament — an active membership is required to play.`,
+                        'expired'
+                    );
+                } else if (member.status && member.status.toLowerCase() !== 'active') {
+                    // ── NOT ACTIVE ──
+                    showUscfMsg(
+                        msgTitle(`✗ ID "${id}" is not active.`) +
+                        `Please renew at ${renewLink} before the tournament — an active membership is required to play.`,
+                        'expired'
+                    );
+                } else if (daysLeft !== null && daysLeft <= EXPIRY_WARNING_DAYS) {
+                    // ── EXPIRING WITHIN 30 DAYS ──
+                    const when = daysLeft === 0 ? 'today' : daysLeft === 1 ? 'tomorrow' : `in ${daysLeft} days`;
+                    showUscfMsg(
+                        msgTitle(`⚠ ID "${id}" expires ${when}!`) +
+                        `That's less than 30 days away (<strong>${dateStr}</strong>). ` +
+                        (name ? `${name}, we` : 'We') + ` recommend renewing at ${renewLink} before it lapses so you can keep playing.`
+                    );
+                } else {
+                    // ── VALID ──
+                    showUscfMsg(
+                        msgTitle(`✓ ID "${id}" is valid!`) +
+                        (name ? `You're all set, ${name}. ` : `You're all set. `) +
+                        (dateStr
+                            ? `Your USCF membership is active until <strong>${dateStr}</strong> — you're good to register.`
+                            : `Your USCF membership is active — you're good to register.`),
+                        'success'
+                    );
+                }
+            } catch (err) {
+                console.error('USCF check failed:', err);
+                showUscfMsg(
+                    msgTitle(`We couldn't check ID "${id}" right now.`) +
+                    'Please try again in a moment.'
+                );
+            } finally {
+                uscfBtn.disabled = false;
+                uscfBtn.querySelector('span').textContent = 'Check ID';
+            }
+        }
+
+        uscfBtn.addEventListener('click', checkUscfMembership);
+        uscfInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); checkUscfMembership(); }
+        });
+        uscfInput.addEventListener('input', clearUscfMsg);
 
         /* ── NAVBAR JS ────────────────────────────────────────── */
         const navbar = document.getElementById('navbar');
