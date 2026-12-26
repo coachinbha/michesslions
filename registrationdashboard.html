@@ -979,8 +979,15 @@ AOS.init({ once: true, duration: 800 });
 /* ──────────────────────────────────────────
    CONFIGURATION
 ────────────────────────────────────────── */
-// UPDATE THIS with your NEW Cloudflare Worker URL
-const WORKER_URL = "https://dawn-butterfly-d457.windsorchesslions.workers.dev/"; 
+const WORKER_URL = "https://easy-ratings-pull.windsorchesslions.workers.dev/";
+
+/* Bulk verification tuning — gentle on USCF, resilient to throttling */
+const BULK_BATCH_SIZE      = 20;     // IDs per request
+const BATCH_PAUSE_MS       = 450;    // breather between batches so USCF isn't hammered
+const BATCH_ATTEMPTS       = 2;      // quick inline attempts per batch before deferring to a retry round
+const MAX_RETRY_ROUNDS     = 3;      // recursive passes over IDs that still failed transiently
+const RETRY_BASE_PAUSE_MS  = 1500;   // pause before each round, grows with round number
+const FETCH_TIMEOUT_MS     = 20000;  // client-side abort so a hung request can't freeze the UI
 
 /* ──────────────────────────────────────────
    MAIN NAV
@@ -1297,10 +1304,22 @@ if (fuzzyInput) {
     fuzzyInput.addEventListener('keypress', e => { if (e.key === 'Enter') verifyFuzzy(); });
 }
 
+/* Single-ID lookup via the consolidated Worker (POST {ids:[id]}) */
 async function fetchUSCFData(uscfId) {
-    const res = await fetch(`${WORKER_URL}?id=${uscfId}`);
-    if (!res.ok) { if (res.status === 404) throw new Error('USCF ID not found'); throw new Error(`API error: ${res.status}`); }
-    return await res.json();
+    const res = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: [uscfId] })
+    });
+    if (!res.ok) {
+        if (res.status === 404) throw new Error('USCF ID not found');
+        throw new Error(`API error: ${res.status}`);
+    }
+    const json = await res.json();
+    const member = json.ratings && json.ratings[uscfId];
+    if (!member || member.error === 'Not found') throw new Error('USCF ID not found');
+    if (member.error) throw new Error(member.error);
+    return member;
 }
 
 async function verifyUSCF() {
@@ -1409,7 +1428,7 @@ function renderError(container, msg) {
     container.innerHTML = `<div class="error-message"><div class="err-title">Error</div><p>${msg}</p></div>`;
 }
 
-/* ── Fuzzy Name Search (UPDATED TO USE WORKER) ── */
+/* ── Fuzzy Name Search (via consolidated Worker, POST {fuzzy}) ── */
 async function verifyFuzzy() {
     const name = document.getElementById('fuzzyName').value.trim();
     const resultDiv = document.getElementById('fuzzy-results');
@@ -1422,12 +1441,13 @@ async function verifyFuzzy() {
     resultDiv.innerHTML = '';
 
     try {
-        // UPDATED: Route through the Cloudflare Worker to bypass CORS
-        const url = `${WORKER_URL}?fuzzy=${encodeURIComponent(name)}`;
-        const res = await fetch(url);
+        const res = await fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fuzzy: name })
+        });
         if (!res.ok) throw new Error(`API error: ${res.status}`);
         const data = await res.json();
-        
         renderFuzzyResults(resultDiv, data, name);
     } catch (err) {
         renderError(resultDiv, `Unable to search. ${err.message}`);
@@ -1525,6 +1545,81 @@ function refreshBulkStatus() {
     }
 }
 
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* Permanent vs transient: only transient failures are worth retrying. */
+function isTransientError(msg) {
+    if (!msg) return true;
+    const m = String(msg).toLowerCase();
+    if (m.includes('not found')) return false;   // bad ID — permanent
+    if (m.includes('404')) return false;          // permanent
+    if (m.includes('403')) return false;          // Origin/config — permanent, retrying won't help
+    return true;                                  // Fetch failed / Upstream error / 429 / 5xx / timeout / network
+}
+
+/* One POST with a hard client-side timeout. Throws on non-2xx (with .status). */
+async function postIds(batch) {
+    const controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    try {
+        const res = await fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ids: batch }),
+            signal: controller.signal
+        });
+        if (!res.ok) {
+            const e = new Error(`API error: ${res.status}`);
+            e.status = res.status;
+            throw e;
+        }
+        const json = await res.json();
+        return json.ratings || {};
+    } finally {
+        clearTimeout(t);
+    }
+}
+
+/* Process one batch: a couple of quick inline attempts with backoff, then record
+   per-ID results. Returns true if the Worker blocked us on Origin (403) → stop. */
+async function processBatch(batch, memberMap) {
+    let lastErr = 'Fetch failed';
+    for (let attempt = 1; attempt <= BATCH_ATTEMPTS; attempt++) {
+        try {
+            const ratingsMap = await postIds(batch);
+            batch.forEach(id => {
+                const m = ratingsMap[id];
+                if (!m || m.error === 'Not found') {
+                    memberMap[id] = { error: 'USCF ID not found', transient: false };
+                } else if (m.error) {
+                    memberMap[id] = { error: m.error, transient: isTransientError(m.error) };
+                } else {
+                    memberMap[id] = m;   // full member object (no .transient → never retried)
+                }
+            });
+            return false;
+        } catch (err) {
+            lastErr = err.name === 'AbortError' ? 'Request timed out' : (err.message || 'Fetch failed');
+            if (err.status === 403) {
+                batch.forEach(id => { memberMap[id] = { error: 'Worker blocked (Origin/403)', transient: false }; });
+                return true;
+            }
+            if (err.status === 429) {
+                await sleep(RETRY_BASE_PAUSE_MS * 2);          // honor the rate limit, then retry
+            } else if (attempt < BATCH_ATTEMPTS) {
+                await sleep(700 * attempt);                    // short exponential-ish backoff
+            }
+        }
+    }
+    batch.forEach(id => { memberMap[id] = { error: lastErr, transient: isTransientError(lastErr) }; });
+    return false;
+}
+
+/* ── GROUP BATCH VERIFICATION with recursive retry of transient failures ──
+   1) Main pass: batches of 20 with a breather between them.
+   2) Recursive rounds: re-query ONLY IDs that failed transiently, with smaller
+      batches and longer pauses each round, until none remain or MAX_RETRY_ROUNDS.
+   Each round is a fresh Worker invocation (its own subrequest budget). */
 async function verifyBulk() {
     if (playersData.length === 0) { refreshBulkStatus(); return; }
 
@@ -1537,10 +1632,8 @@ async function verifyBulk() {
     btn.disabled = true;
     btn.innerHTML = '<span class="loader"></span> Processing…';
     progressDiv.classList.remove('hidden');
+    progressFill.style.width = '0%';
     resultsDiv.innerHTML = '';
-
-    const results = [];
-    let valid = 0, errors = 0, skipped = 0;
 
     const withIds = playersData.filter(p => {
         const id = p.uscfId ? p.uscfId.replace(/\D/g, '') : '';
@@ -1551,46 +1644,82 @@ async function verifyBulk() {
         return !(id.length >= 6 && id.length <= 8) && isRatedSection(p.section);
     });
 
-    for (let i = 0; i < withIds.length; i++) {
-        const player = withIds[i];
-        const uscfId = player.uscfId.replace(/\D/g, '');
-        const pct = Math.round(((i + 1) / withIds.length) * 100);
-        progressFill.style.width = pct + '%';
-        progressLabel.textContent = `Verifying ${i + 1} of ${withIds.length} — ${player.playerName}`;
+    const uniqueIds = [...new Set(withIds.map(p => p.uscfId.replace(/\D/g, '')))];
+    const memberMap = {};
+    let valid = 0, errors = 0, skipped = 0;
+    let originBlocked = false;
 
-        let success = false, attempts = 0;
-        while (!success && attempts < 3) {
-            attempts++;
-            try {
-                const data = await fetchUSCFData(uscfId);
-                results.push({
-                    name: player.playerName, section: player.section, uscfId: data.id, status: data.status,
-                    expiration: data.expirationDate, state: data.stateRep,
-                    regular: getRating(data.ratings, 'R'), quick: getRating(data.ratings, 'Q'), blitz: getRating(data.ratings, 'B')
-                });
-                valid++; success = true;
-            } catch (err) {
-                if (attempts >= 3) {
-                    results.push({ name: player.playerName, section: player.section, uscfId, status: 'error', error: err.message });
-                    errors++;
-                } else await sleep(1000);
-            }
-        }
-        if (success) await sleep(800);
+    const totalBatches = Math.ceil(uniqueIds.length / BULK_BATCH_SIZE);
+
+    // ── Main pass ──
+    for (let i = 0; i < uniqueIds.length; i += BULK_BATCH_SIZE) {
+        const batch = uniqueIds.slice(i, i + BULK_BATCH_SIZE);
+        const batchNum = Math.floor(i / BULK_BATCH_SIZE) + 1;
+        const done = Math.min(i + BULK_BATCH_SIZE, uniqueIds.length);
+        progressFill.style.width = Math.round((done / uniqueIds.length) * 100) + '%';
+        progressLabel.textContent = `Verifying ${done} of ${uniqueIds.length} IDs — batch ${batchNum}/${totalBatches}`;
+        if (await processBatch(batch, memberMap)) { originBlocked = true; break; }
+        if (i + BULK_BATCH_SIZE < uniqueIds.length) await sleep(BATCH_PAUSE_MS);
     }
+
+    // ── Recursive retry rounds (smaller batches, longer pauses) ──
+    async function retryRound(ids, round) {
+        if (!ids.length || round > MAX_RETRY_ROUNDS || originBlocked) return;
+        const batchSize = Math.max(5, Math.ceil(BULK_BATCH_SIZE / Math.pow(2, round))); // 10 → 5 → 5
+        progressLabel.textContent = `Retry round ${round}/${MAX_RETRY_ROUNDS} — re-checking ${ids.length} ID${ids.length === 1 ? '' : 's'}…`;
+        await sleep(RETRY_BASE_PAUSE_MS * round);
+        for (let i = 0; i < ids.length; i += batchSize) {
+            const batch = ids.slice(i, i + batchSize);
+            if (await processBatch(batch, memberMap)) { originBlocked = true; return; }
+            if (i + batchSize < ids.length) await sleep(BATCH_PAUSE_MS * 1.5);
+        }
+        const stillFailed = ids.filter(id => memberMap[id] && memberMap[id].transient);
+        if (stillFailed.length) await retryRound(stillFailed, round + 1);
+    }
+
+    if (!originBlocked) {
+        const failed = uniqueIds.filter(id => memberMap[id] && memberMap[id].transient);
+        if (failed.length) await retryRound(failed, 1);
+    }
+
+    // ── Origin block: clear, actionable message instead of a wall of errors ──
+    if (originBlocked) {
+        resultsDiv.innerHTML = `<div class="error-message"><div class="err-title">Worker blocked the request (403)</div><p>The Worker rejected the request because of its Origin check. Open the Hub from <strong>michesslions.com</strong> or <strong>http://localhost</strong> (not file://), or add this site's domain to the Worker's <code>ALLOWED_HOSTNAMES</code>.</p></div>`;
+        btn.disabled = false;
+        btn.innerHTML = 'Verify All Players from CSV';
+        progressDiv.classList.add('hidden');
+        return;
+    }
+
+    // ── Build result rows in original player order ──
+    const results = [];
+    withIds.forEach(player => {
+        const id = player.uscfId.replace(/\D/g, '');
+        const m = memberMap[id];
+        if (!m || m.error) {
+            results.push({ name: player.playerName, section: player.section, uscfId: id, status: 'error', error: (m && m.error) || 'USCF ID not found' });
+            errors++;
+        } else {
+            results.push({
+                name: player.playerName, section: player.section, uscfId: m.id || id, status: m.status,
+                expiration: m.expirationDate, state: m.stateRep,
+                regular: getRating(m.ratings, 'R'), quick: getRating(m.ratings, 'Q'), blitz: getRating(m.ratings, 'B')
+            });
+            valid++;
+        }
+    });
 
     ratedMissingId.forEach(player => {
         results.push({ name: player.playerName, section: player.section, uscfId: '—', status: 'flagged', error: '⚠ Rated section — USCF ID required' });
         skipped++;
     });
 
+    progressFill.style.width = '100%';
     renderBulkResults(resultsDiv, results, valid, errors, skipped);
     btn.disabled = false;
     btn.innerHTML = 'Verify All Players from CSV';
     progressDiv.classList.add('hidden');
 }
-
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function getRating(ratings, type) {
     const r = (ratings || []).find(r => r.ratingSystem === type);
